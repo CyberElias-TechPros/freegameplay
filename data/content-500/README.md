@@ -24,7 +24,7 @@ Complete library generated from the 500-topic content plan.
 
 ## Counts
 
-- 500 posts · ~470,000 words · avg ~940 words/post
+- 500 posts · ~630,000 words · avg ~1,260 words/post (min 671)
 - Tiers: Tier 1 = 38, Tier 2 = 244, Tier 3 = 192, Tier 4 = 26
 - Categories: roundups, alternatives, game-guides, browser-games, open-source, guides, seasonal, free-this-week
 
@@ -36,7 +36,8 @@ Complete library generated from the 500-topic content plan.
 - HTML stays within the sanitizer allowlist (`packages/shared/src/content-safety.ts`): `p, br, h2–h6, strong, b, em, i, u, s, blockquote, pre, code, ul, ol, li, a, img, figure, figcaption, table, thead, tbody, tr, th, td, hr, span, div, kbd`. No `script/style/form/SVG/embed`, no `h1` in body.
 - All internal `/blog/` links resolve to a slug in the library.
 - All categories, tags and authors resolve to definitions in `posts.json`.
-- Every roundup/alternatives post has 10–12 picks. Every post is ≥300 words.
+- Every roundup/alternatives post has 10–12 picks. Every post is ≥670 words (avg ~1,260).
+- Volatile facts on Tier-1 2025/2026 releases are baked in as `note` status fields in `game-db.mjs` (rendered as “Status note” in bodies) — GTA VI (out 2026-11-19), Battlefield 6 + REDSEC, ARC Raiders, EA FC 26, Split Fiction, Expedition 33, Phantom Blade Zero, Nightreign, Hades II, Black Myth: Wukong.
 - All 500 `publishedAt` dates are ISO 8601, unique, ascending with rank, and ≤ today (2026-11-27).
 
 ## Before publishing (verify)
