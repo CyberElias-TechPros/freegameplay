@@ -1,13 +1,13 @@
 rank,slug,title,tier,publish_week,published_at,words,reading_minutes,category,author,status
 1,best-free-pc-games-2026,Best free PC games 2026,1,1,2025-12-13T09:00:00.000Z,1155,6,roundups,freegameplay-team,Scheduled
 2,best-free-to-play-games-on-steam,Best free-to-play games on Steam,1,1,2025-12-13T09:30:00.000Z,1116,6,roundups,freegameplay-team,Scheduled
-3,free-games-on-the-epic-games-store-this-week,Free games on the Epic Games Store this week,1,1,2025-12-14T10:00:00.000Z,909,5,free-this-week,freegameplay-team,Scheduled
+3,free-games-on-the-epic-games-store-this-week,Free games on the Epic Games Store this week,1,1,2025-12-14T10:00:00.000Z,935,5,free-this-week,freegameplay-team,Scheduled
 4,best-free-browser-games,Best free browser games,1,1,2025-12-15T10:30:00.000Z,1027,5,roundups,freegameplay-team,Scheduled
-5,best-free-games-like-minecraft,Best free games like Minecraft,1,1,2025-12-15T11:00:00.000Z,1142,6,alternatives,freegameplay-team,Scheduled
-6,best-free-games-like-gta,Best free games like GTA,1,1,2025-12-16T11:30:00.000Z,1180,6,alternatives,freegameplay-team,Scheduled
-7,best-free-games-like-roblox,Best free games like Roblox,1,1,2025-12-17T12:00:00.000Z,1163,6,alternatives,freegameplay-team,Scheduled
-8,how-to-play-games-for-free-the-legal-way,How to play games for free the legal way,1,1,2025-12-17T12:30:00.000Z,856,4,guides,freegameplay-team,Scheduled
-9,are-free-games-safe-avoiding-fake-download-sites,Are free games safe? Avoiding fake download sites,1,1,2025-12-18T13:00:00.000Z,902,5,guides,freegameplay-team,Scheduled
+5,best-free-games-like-minecraft,Best free games like Minecraft,1,1,2025-12-15T11:00:00.000Z,1145,6,alternatives,freegameplay-team,Scheduled
+6,best-free-games-like-gta,Best free games like GTA,1,1,2025-12-16T11:30:00.000Z,1183,6,alternatives,freegameplay-team,Scheduled
+7,best-free-games-like-roblox,Best free games like Roblox,1,1,2025-12-17T12:00:00.000Z,1166,6,alternatives,freegameplay-team,Scheduled
+8,how-to-play-games-for-free-the-legal-way,How to play games for free the legal way,1,1,2025-12-17T12:30:00.000Z,882,4,guides,freegameplay-team,Scheduled
+9,are-free-games-safe-avoiding-fake-download-sites,Are free games safe? Avoiding fake download sites,1,1,2025-12-18T13:00:00.000Z,933,5,guides,freegameplay-team,Scheduled
 10,best-free-games-for-holiday-break-2026,Best free games for holiday break 2026,1,1,2025-12-19T13:30:00.000Z,1082,5,seasonal,freegameplay-team,Scheduled
 11,is-roblox-free-what-you-get-what-costs-and-how-to-start,"Is Roblox Free? What You Get, What Costs, and How to Start",1,2,2025-12-20T09:00:00.000Z,1459,7,game-guides,elias,Scheduled
 12,is-fortnite-free-what-you-get-what-costs-and-how-to-start,"Is Fortnite Free? What You Get, What Costs, and How to Start",1,2,2025-12-20T09:30:00.000Z,1441,7,game-guides,elias,Scheduled
@@ -69,25 +69,25 @@ rank,slug,title,tier,publish_week,published_at,words,reading_minutes,category,au
 68,best-free-games-to-play-with-friends,Best free games to play with friends,2,7,2026-01-28T12:30:00.000Z,1069,5,roundups,freegameplay-team,Scheduled
 69,best-free-vr-games,Best free VR games,2,7,2026-01-29T13:00:00.000Z,1127,6,roundups,freegameplay-team,Scheduled
 70,best-free-games-under-1gb,Best free games under 1GB,2,7,2026-01-30T13:30:00.000Z,1117,6,roundups,freegameplay-team,Scheduled
-71,best-free-games-like-fortnite,Best free games like Fortnite,2,8,2026-01-31T09:00:00.000Z,1126,6,alternatives,freegameplay-team,Scheduled
-72,best-free-games-like-among-us,Best free games like Among Us,2,8,2026-01-31T09:30:00.000Z,1122,6,alternatives,freegameplay-team,Scheduled
-73,best-free-games-like-genshin-impact,Best free games like Genshin Impact,2,8,2026-02-01T10:00:00.000Z,1129,6,alternatives,freegameplay-team,Scheduled
-74,best-free-games-like-stardew-valley,Best free games like Stardew Valley,2,8,2026-02-02T10:30:00.000Z,1136,6,alternatives,freegameplay-team,Scheduled
-75,best-free-games-like-elden-ring,Best free games like Elden Ring,2,8,2026-02-02T11:00:00.000Z,1148,6,alternatives,freegameplay-team,Scheduled
-76,best-free-games-like-call-of-duty,Best free games like Call of Duty,2,8,2026-02-03T11:30:00.000Z,1136,6,alternatives,freegameplay-team,Scheduled
-77,best-free-games-like-valorant,Best free games like Valorant,2,8,2026-02-04T12:00:00.000Z,1174,6,alternatives,freegameplay-team,Scheduled
-78,best-free-games-like-pokemon,Best free games like Pokemon,2,8,2026-02-04T12:30:00.000Z,1072,5,alternatives,freegameplay-team,Scheduled
-79,best-free-games-like-the-sims,Best free games like The Sims,2,8,2026-02-05T13:00:00.000Z,1129,6,alternatives,freegameplay-team,Scheduled
+71,best-free-games-like-fortnite,Best free games like Fortnite,2,8,2026-01-31T09:00:00.000Z,1129,6,alternatives,freegameplay-team,Scheduled
+72,best-free-games-like-among-us,Best free games like Among Us,2,8,2026-01-31T09:30:00.000Z,1125,6,alternatives,freegameplay-team,Scheduled
+73,best-free-games-like-genshin-impact,Best free games like Genshin Impact,2,8,2026-02-01T10:00:00.000Z,1132,6,alternatives,freegameplay-team,Scheduled
+74,best-free-games-like-stardew-valley,Best free games like Stardew Valley,2,8,2026-02-02T10:30:00.000Z,1139,6,alternatives,freegameplay-team,Scheduled
+75,best-free-games-like-elden-ring,Best free games like Elden Ring,2,8,2026-02-02T11:00:00.000Z,1151,6,alternatives,freegameplay-team,Scheduled
+76,best-free-games-like-call-of-duty,Best free games like Call of Duty,2,8,2026-02-03T11:30:00.000Z,1139,6,alternatives,freegameplay-team,Scheduled
+77,best-free-games-like-valorant,Best free games like Valorant,2,8,2026-02-04T12:00:00.000Z,1177,6,alternatives,freegameplay-team,Scheduled
+78,best-free-games-like-pokemon,Best free games like Pokemon,2,8,2026-02-04T12:30:00.000Z,1075,5,alternatives,freegameplay-team,Scheduled
+79,best-free-games-like-the-sims,Best free games like The Sims,2,8,2026-02-05T13:00:00.000Z,1132,6,alternatives,freegameplay-team,Scheduled
 80,best-free-games-for-steam-deck,Best free games for Steam Deck,2,8,2026-02-06T13:30:00.000Z,1200,6,roundups,freegameplay-team,Scheduled
 81,best-free-linux-games,Best free Linux games,2,9,2026-02-07T09:00:00.000Z,1070,5,roundups,freegameplay-team,Scheduled
 82,best-free-mac-games,Best free Mac games,2,9,2026-02-07T09:30:00.000Z,1046,5,roundups,freegameplay-team,Scheduled
-83,free-games-on-steam-weekend-and-promo-guide,Free games on Steam: weekend and promo guide,2,9,2026-02-08T10:00:00.000Z,814,4,free-this-week,freegameplay-team,Scheduled
-84,prime-gaming-free-games-this-month,Prime Gaming free games this month,2,9,2026-02-09T10:30:00.000Z,746,4,free-this-week,freegameplay-team,Scheduled
-85,gog-free-games-and-giveaways,GOG free games and giveaways,2,9,2026-02-09T11:00:00.000Z,710,4,guides,freegameplay-team,Scheduled
+83,free-games-on-steam-weekend-and-promo-guide,Free games on Steam: weekend and promo guide,2,9,2026-02-08T10:00:00.000Z,842,4,free-this-week,freegameplay-team,Scheduled
+84,prime-gaming-free-games-this-month,Prime Gaming free games this month,2,9,2026-02-09T10:30:00.000Z,772,4,free-this-week,freegameplay-team,Scheduled
+85,gog-free-games-and-giveaways,GOG free games and giveaways,2,9,2026-02-09T11:00:00.000Z,735,4,guides,freegameplay-team,Scheduled
 86,steam-free-demos-worth-trying,Steam free demos worth trying,2,9,2026-02-10T11:30:00.000Z,1226,6,roundups,freegameplay-team,Scheduled
-87,free-to-play-vs-pay-to-win-explained,Free-to-play vs pay-to-win explained,2,9,2026-02-11T12:00:00.000Z,807,4,guides,freegameplay-team,Scheduled
-88,what-does-free-to-play-really-mean,What does free-to-play really mean?,2,9,2026-02-11T12:30:00.000Z,813,4,guides,freegameplay-team,Scheduled
-89,cloud-gaming-free-tiers-compared,Cloud gaming free tiers compared,2,9,2026-02-12T13:00:00.000Z,775,4,guides,freegameplay-team,Scheduled
+87,free-to-play-vs-pay-to-win-explained,Free-to-play vs pay-to-win explained,2,9,2026-02-11T12:00:00.000Z,829,4,guides,freegameplay-team,Scheduled
+88,what-does-free-to-play-really-mean,What does free-to-play really mean?,2,9,2026-02-11T12:30:00.000Z,837,4,guides,freegameplay-team,Scheduled
+89,cloud-gaming-free-tiers-compared,Cloud gaming free tiers compared,2,9,2026-02-12T13:00:00.000Z,799,4,guides,freegameplay-team,Scheduled
 90,best-free-games-to-gift-test-before-you-buy,Best free games to gift-test before you buy,2,9,2026-02-13T13:30:00.000Z,1140,6,seasonal,freegameplay-team,Scheduled
 91,best-free-new-year-gaming-resolutions-games-to-start-2027,Best free new-year gaming resolutions: games to start 2027,2,10,2026-02-14T09:00:00.000Z,1106,6,seasonal,freegameplay-team,Scheduled
 92,best-free-games-to-play-with-a-slow-internet-connection,Best free games to play with a slow internet connection,2,10,2026-02-14T09:30:00.000Z,1093,5,roundups,freegameplay-team,Scheduled

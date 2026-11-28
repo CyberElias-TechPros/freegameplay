@@ -504,6 +504,7 @@ function alternativesBody(row, picks, relatedPosts) {
 <p>We picked free games that share the core experience: the same genre, the same feeling, or the same reason you play. Each pick explains what it shares, what is different, and where to get it officially.</p>
 <p>What makes a game great is rarely one thing. It is the loop, the feeling, the reason you keep coming back. The free games below capture those things in different ways. Start with the first one that matches your device and mood.</p>
 <blockquote><p><strong>Quick answer:</strong> You do not need to pay to get the experience you want. Start with the first pick that matches your device.</p></blockquote>
+<h2>The free alternatives</h2>
 ${pickHtml}
 <h2>Which should you start with?</h2>
 <ul><li><strong>Want the closest match?</strong> Start with the first pick. It shares the most with the game you love.</li><li><strong>Want instant play?</strong> Pick a browser game. No download.</li><li><strong>Want depth?</strong> Pick a free-to-play or open-source game. Hundreds of hours, free forever.</li><li><strong>Want to play with friends?</strong> Pick a multiplayer game and invite them.</li></ul>
@@ -518,9 +519,21 @@ ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }
 
+const QUICK_ANSWERS = {
+  3: "Yes — the Epic Games Store gives away full games free every week. Claim on the official store page and they are yours forever.",
+  8: "Yes — there are seven legitimate free routes (free-to-play, browser, open source, demos, free weekends, giveaways, free base games). This guide maps them all.",
+  9: "Never trust a download-site offer of a paid game for free — but every game is available safely from its official source. Here is how to tell the difference.",
+  83: "Steam free weekends are real and publisher-funded. Play the paid game free for the weekend, keep your progress, and buy on sale if you love it.",
+  84: "Prime Gaming gives real free games and loot every month with a Prime membership — claim them on gaming.amazon.com linked to your game accounts.",
+  85: "GOG gives away DRM-free games several times a year; once added to your library they are yours forever — no DRM, no expiry.",
+  87: "Pay-to-win sells power that wins matches; fair games sell cosmetics and convenience. Learn the five questions that expose the difference.",
+  88: "Free-to-play, freemium, battle pass, gacha and subscription are different models with different rules — here is how to read them in minutes.",
+  89: "Cloud gaming free tiers are real but limited (queues, caps, lower resolution). They shine for trying games — not for competitive play.",
+};
 function specialBody(row, relatedPosts) {
   const spec = SPECIAL_CONTENT[row.rank];
   if (!spec) return null;
+  const quick = QUICK_ANSWERS[row.rank] ? `<blockquote><p><strong>Quick answer:</strong> ${esc(QUICK_ANSWERS[row.rank])}</p></blockquote>` : "";
   const intro = spec.intro.map((p) => `<p>${esc(p)}</p>`).join("");
   const sections = spec.sections.map(([h, html]) => `<h2>${esc(h)}</h2>${html}`).join("");
   const specQs = new Set(spec.faqs.map(([q]) => q.toLowerCase()));
@@ -528,7 +541,7 @@ function specialBody(row, relatedPosts) {
   const faqs = merged.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
   const extra = (SPECIAL_EXTRA[row.rank] ?? []).map(([h, html]) => `<h2>${esc(h)}</h2>${html}`).join("");
   const checklist = `<h2>The 60-second checklist</h2><ol><li>Use the official source linked in this guide — never a download site.</li><li>Do it the minute you read it: claim the giveaway, start the free tier, install the demo.</li><li>Bookmark this page and the official page so you never hunt for them again.</li><li>Claim first, decide later — deciding is free.</li></ol>`;
-  return `${intro}${sections}${extra}${checklist}<h2>Frequently asked questions</h2>${faqs}${relatedHtml(relatedPosts)}${SAFETY_FOOTER}`;
+  return `${intro}${quick}${sections}${extra}${checklist}<h2>Frequently asked questions</h2>${faqs}${relatedHtml(relatedPosts)}${SAFETY_FOOTER}`;
 }
 
 // ── Main ──
