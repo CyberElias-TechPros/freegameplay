@@ -231,6 +231,39 @@ export function getAuthor(slug: string): { author: AuthorSummary; posts: Post[] 
   };
 }
 
+// ── Freshness helpers (sitemap lastmod) ──────────────────────────────────────
+
+function maxPublishedAt(posts: Post[]): string | null {
+  let max: string | null = null;
+  for (const p of posts) {
+    const d = p.publishedAt;
+    if (d && (max === null || d > max)) max = d;
+  }
+  return max;
+}
+
+/** Newest post date in a category (null when the category has no posts). */
+export function categoryUpdatedAt(slug: string): string | null {
+  const c = categoryBySlug.get(slug);
+  if (!c) return null;
+  return maxPublishedAt(ALL_POSTS.filter((p) => p.categoryId === c.id));
+}
+
+/** Newest post date carrying a tag (null when the tag has no posts). */
+export function tagUpdatedAt(slug: string): string | null {
+  return maxPublishedAt(ALL_POSTS.filter((p) => p.tags.some((t) => t.slug === slug)));
+}
+
+/** Newest post date by an author (null when no posts). */
+export function authorUpdatedAt(slug: string): string | null {
+  return maxPublishedAt(ALL_POSTS.filter((p) => p.authorSlug === slug));
+}
+
+/** Newest post date across the whole library. */
+export function latestUpdatedAt(): string | null {
+  return maxPublishedAt(ALL_POSTS);
+}
+
 // ── Search (server-side, titles/excerpts/tags) ───────────────────────────────
 
 export function searchPosts(rawQuery: string, limit = 8): SearchHit[] {

@@ -28,7 +28,10 @@ export function apiBase(): string {
 }
 
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  // In production builds, never emit localhost URLs into sitemaps/canonical/OG:
+  // fall back to the canonical domain (documented in .env.example).
+  const fallback = process.env.NODE_ENV === "production" ? "https://freegameplay.site" : "http://localhost:3000";
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? fallback).replace(/\/+$/, "");
 }
 
 export class ApiError extends Error {
