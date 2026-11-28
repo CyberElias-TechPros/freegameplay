@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { q, siteUrl, resolveMedia } from "@/lib/api";
+import { latestPosts, allCategories, listTags } from "@/lib/content";
 import { Reveal, SectionHead, EmptyState } from "@/components/primitives";
 import { GameCard, GuideCard, PostList, Ticker } from "@/components/cards";
 import { AdUnit } from "@/components/ads";
@@ -28,39 +29,50 @@ function tickerItems(labels: string[]): { label: string; href: string }[] {
 }
 
 export default async function HomePage() {
+  // Backend still serves games/guides/site settings. If it is down, the
+  // 500-post library (frontend-local) still renders — only game sections hide.
   let home;
   try {
     home = await q.home();
   } catch {
-    return (
-      <div className="section" style={{ paddingTop: 160 }}>
-        <div className="container">
-          <EmptyState
-            code="NO_SIGNAL"
-            title="We couldn’t load this page"
-            note="Please refresh or try again shortly. Your saved local scores are not affected."
-          />
-        </div>
-      </div>
-    );
+    home = {
+      site: null,
+      stats: null,
+      featuredGames: [],
+      latestGames: [],
+      latestGuides: [],
+      categories: [],
+      tags: [],
+    };
   }
+  const localPosts = latestPosts(5);
+  const localCategories = allCategories();
+  const localTags = listTags();
 
-  const { site, stats, featuredGames, latestGames, latestPosts, latestGuides, categories, tags } = home;
+  const { site, stats, featuredGames, latestGames, latestGuides } = home;
   const hero = featuredGames[0] ?? latestGames[0] ?? null;
   const heroImage = resolveMedia(hero?.coverUrl ?? null);
 
+  const siteSafe = site ?? {
+    name: "FreeGameplay",
+    tagline: "Free to play, right now",
+    description: "A hand-curated arcade of free browser games with deep guides, reviews and writing. No downloads, no paywalls, no fluff.",
+  };
+  const statsSafe = stats ?? { games: 0, playableNow: 0, guides: 0, posts: 500 };
   const hudStats = [
-    { value: String(stats.games), label: "games" },
-    { value: String(stats.playableNow), label: "playable now" },
-    { value: String(stats.guides), label: "guides" },
-    { value: String(stats.posts), label: "articles" },
+    { value: String(statsSafe.games), label: "games" },
+    { value: String(statsSafe.playableNow), label: "playable now" },
+    { value: String(statsSafe.guides), label: "guides" },
+    { value: String(Math.max(statsSafe.posts, 500)), label: "articles" },
   ];
+  const categories = localCategories;
+  const tags = localTags;
 
   return (
     <>
       <JsonLd
         data={{
-          ...siteLd(site.name, siteUrl(), site.description ?? "Free browser games, guides and writing."),
+          ...siteLd(siteSafe.name, siteUrl(), siteSafe.description ?? "Free browser games, guides and writing."),
           potentialAction: {
             "@type": "SearchAction",
             target: `${siteUrl()}/search?q={search_term_string}`,
@@ -81,14 +93,14 @@ export default async function HomePage() {
 
         <div className="container hero-inner">
           <div>
-            <p className="hero-kicker">{site.tagline ?? "Free to play, right now"}</p>
+            <p className="hero-kicker">{siteSafe.tagline ?? "Free to play, right now"}</p>
             <h1 className="hero-title">
               <span className="line">Free</span>
               <span className="line thin">Game</span>
               <span className="line volt">play</span>
             </h1>
             <p className="hero-sub">
-              {site.description ??
+              {siteSafe.description ??
                 "A hand-curated arcade of free browser games with deep guides, reviews and writing. No downloads, no paywalls, no fluff."}
             </p>
             <div className="hero-ctas">
@@ -196,12 +208,12 @@ export default async function HomePage() {
       ) : null}
 
       {/* ── Latest writing ───────────────────────────────────────────────── */}
-      {latestPosts.length > 0 ? (
+      {localPosts.length > 0 ? (
         <section className="section" style={{ paddingTop: 0 }}>
           <div className="container">
-            <SectionHead index="03 / Read" title="From the blog" thin={`${latestPosts.length}`} link="/blog" linkLabel="All posts" />
+            <SectionHead index="03 / Read" title="From the blog" thin={`${localPosts.length}`} link="/blog" linkLabel="All posts" />
             <Reveal>
-              <PostList posts={latestPosts.slice(0, 5)} />
+              <PostList posts={localPosts} />
             </Reveal>
           </div>
         </section>

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { q } from "@/lib/api";
+import { allCategories, categoryPostCount } from "@/lib/content";
 import { Reveal, SectionHead, EmptyState } from "@/components/primitives";
 import { AdUnit } from "@/components/ads";
 
@@ -12,22 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function CategoriesPage() {
-  let cats;
-  try {
-    cats = (await q.categories()).items;
-  } catch {
-    return (
-      <div className="section" style={{ paddingTop: 160 }}>
-        <div className="container">
-          <EmptyState
-            code="NO_SIGNAL"
-            title="We couldn’t load this page"
-            note="Please refresh or try again shortly. Your saved local scores are not affected."
-          />
-        </div>
-      </div>
-    );
-  }
+  const cats = allCategories().map((c) => ({ ...c, count: categoryPostCount(c.slug) }));
 
   return (
     <div className="section" style={{ paddingTop: 140 }}>
@@ -47,7 +32,7 @@ export default async function CategoriesPage() {
               </div>
               <div className="index-side">
                 <span>
-                  <b>view</b> →
+                  <b>{c.count}</b> posts
                 </span>
               </div>
             </div>

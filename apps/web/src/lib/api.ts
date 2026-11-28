@@ -13,10 +13,9 @@ import type {
   GamesListPayload,
   Guide,
   HomePayload,
+  Post,
   LeaderboardPayload,
   Page,
-  Post,
-  PostsListPayload,
   SearchHit,
   SearchPayload,
   SubmitScorePayload,
@@ -29,7 +28,10 @@ export function apiBase(): string {
 }
 
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
+  // In production builds, never emit localhost URLs into sitemaps/canonical/OG:
+  // fall back to the canonical domain (documented in .env.example).
+  const fallback = process.env.NODE_ENV === "production" ? "https://freegameplay.site" : "http://localhost:3000";
+  return (process.env.NEXT_PUBLIC_SITE_URL ?? fallback).replace(/\/+$/, "");
 }
 
 export class ApiError extends Error {
@@ -62,9 +64,6 @@ export const q = {
   games: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
     get<GamesListPayload>(`/api/content/games${query(params)}`, revalidate),
   game: (slug: string) => get<DetailPayload<Game>>(`/api/content/games/${encodeURIComponent(slug)}`, 300),
-  posts: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
-    get<PostsListPayload>(`/api/content/posts${query(params)}`, revalidate),
-  post: (slug: string) => get<DetailPayload<Post>>(`/api/content/posts/${encodeURIComponent(slug)}`, 300),
   guides: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
     get<{ items: Guide[]; total: number; page: number; pageSize: number; pages: number }>(
       `/api/content/guides${query(params)}`,

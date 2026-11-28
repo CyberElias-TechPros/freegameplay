@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { q } from "@/lib/api";
+import { listPosts } from "@/lib/content";
 import { PostList } from "@/components/cards";
 import { Reveal, SectionHead, EmptyState, Pagination } from "@/components/primitives";
 import { AdUnit } from "@/components/ads";
@@ -23,22 +23,7 @@ export default async function BlogPage({
   const page = Math.max(1, Number(params.page ?? 1) || 1);
   const category = params.category ?? undefined;
 
-  let data;
-  try {
-    data = await q.posts({ page: String(page), pageSize: String(PAGE_SIZE), category });
-  } catch {
-    return (
-      <div className="section" style={{ paddingTop: 160 }}>
-        <div className="container">
-          <EmptyState
-            code="NO_SIGNAL"
-            title="We couldn’t load this page"
-            note="Please refresh or try again shortly. Your saved local scores are not affected."
-          />
-        </div>
-      </div>
-    );
-  }
+  const data = listPosts({ page, pageSize: PAGE_SIZE, category });
 
   return (
     <div className="section" style={{ paddingTop: 140 }}>

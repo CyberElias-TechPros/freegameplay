@@ -1,0 +1,501 @@
+rank,slug,title,tier,publish_week,published_at,words,reading_minutes,category,author,status
+1,best-free-pc-games-2026,Best free PC games 2026,1,1,2025-12-13T09:00:00.000Z,1025,5,roundups,freegameplay-team,Scheduled
+2,best-free-to-play-games-on-steam,Best free-to-play games on Steam,1,1,2025-12-13T09:30:00.000Z,1010,5,roundups,freegameplay-team,Scheduled
+3,free-games-on-the-epic-games-store-this-week,Free games on the Epic Games Store this week,1,1,2025-12-14T10:00:00.000Z,514,3,free-this-week,freegameplay-team,Scheduled
+4,best-free-browser-games,Best free browser games,1,1,2025-12-15T10:30:00.000Z,940,5,roundups,freegameplay-team,Scheduled
+5,best-free-games-like-minecraft,Best free games like Minecraft,1,1,2025-12-15T11:00:00.000Z,991,5,alternatives,freegameplay-team,Scheduled
+6,best-free-games-like-gta,Best free games like GTA,1,1,2025-12-16T11:30:00.000Z,1058,5,alternatives,freegameplay-team,Scheduled
+7,best-free-games-like-roblox,Best free games like Roblox,1,1,2025-12-17T12:00:00.000Z,1007,5,alternatives,freegameplay-team,Scheduled
+8,how-to-play-games-for-free-the-legal-way,How to play games for free the legal way,1,1,2025-12-17T12:30:00.000Z,488,2,guides,freegameplay-team,Scheduled
+9,are-free-games-safe-avoiding-fake-download-sites,Are free games safe? Avoiding fake download sites,1,1,2025-12-18T13:00:00.000Z,534,3,guides,freegameplay-team,Scheduled
+10,best-free-games-for-holiday-break-2026,Best free games for holiday break 2026,1,1,2025-12-19T13:30:00.000Z,926,5,seasonal,freegameplay-team,Scheduled
+11,is-roblox-free-what-you-get-what-costs-and-how-to-start,"Is Roblox Free? What You Get, What Costs, and How to Start",1,2,2025-12-20T09:00:00.000Z,1101,6,game-guides,elias,Scheduled
+12,is-fortnite-free-what-you-get-what-costs-and-how-to-start,"Is Fortnite Free? What You Get, What Costs, and How to Start",1,2,2025-12-20T09:30:00.000Z,1077,5,game-guides,elias,Scheduled
+13,is-counter-strike-2-free-what-you-get-what-costs-and-how-to-start,"Is Counter-Strike 2 Free? What You Get, What Costs, and How to Start",1,2,2025-12-21T10:00:00.000Z,1200,6,game-guides,elias,Scheduled
+14,is-dota-2-free-what-you-get-what-costs-and-how-to-start,"Is Dota 2 Free? What You Get, What Costs, and How to Start",1,2,2025-12-22T10:30:00.000Z,1140,6,game-guides,elias,Scheduled
+15,is-league-of-legends-free-what-you-get-what-costs-and-how-to-start,"Is League of Legends Free? What You Get, What Costs, and How to Start",1,2,2025-12-22T11:00:00.000Z,1148,6,game-guides,elias,Scheduled
+16,is-valorant-free-what-you-get-what-costs-and-how-to-start,"Is Valorant Free? What You Get, What Costs, and How to Start",1,2,2025-12-23T11:30:00.000Z,1182,6,game-guides,elias,Scheduled
+17,is-apex-legends-free-what-you-get-what-costs-and-how-to-start,"Is Apex Legends Free? What You Get, What Costs, and How to Start",1,2,2025-12-24T12:00:00.000Z,1054,5,game-guides,elias,Scheduled
+18,is-marvel-rivals-free-what-you-get-what-costs-and-how-to-start,"Is Marvel Rivals Free? What You Get, What Costs, and How to Start",1,2,2025-12-24T12:30:00.000Z,1032,5,game-guides,elias,Scheduled
+19,is-genshin-impact-free-what-you-get-what-costs-and-how-to-start,"Is Genshin Impact Free? What You Get, What Costs, and How to Start",1,2,2025-12-25T13:00:00.000Z,1145,6,game-guides,elias,Scheduled
+20,is-warframe-free-what-you-get-what-costs-and-how-to-start,"Is Warframe Free? What You Get, What Costs, and How to Start",1,2,2025-12-26T13:30:00.000Z,1035,5,game-guides,elias,Scheduled
+21,is-free-fire-free-what-you-get-what-costs-and-how-to-start,"Is Free Fire Free? What You Get, What Costs, and How to Start",1,3,2025-12-27T09:00:00.000Z,1076,5,game-guides,elias,Scheduled
+22,is-bongo-cat-free-what-you-get-what-costs-and-how-to-start,"Is Bongo Cat Free? What You Get, What Costs, and How to Start",1,3,2025-12-27T09:30:00.000Z,1033,5,game-guides,elias,Scheduled
+23,how-to-play-wordle-free-in-your-browser-tips-and-similar-games,How to Play Wordle Free in Your Browser: Tips and Similar Games,1,3,2025-12-28T10:00:00.000Z,742,4,browser-games,elias,Scheduled
+24,how-to-play-nyt-connections-free-in-your-browser-tips-and-similar-games,How to Play NYT Connections Free in Your Browser: Tips and Similar Games,1,3,2025-12-29T10:30:00.000Z,740,4,browser-games,elias,Scheduled
+25,how-to-play-solitaire-free-in-your-browser-tips-and-similar-games,How to Play Solitaire Free in Your Browser: Tips and Similar Games,1,3,2025-12-29T11:00:00.000Z,756,4,browser-games,elias,Scheduled
+26,how-to-play-snake-game-free-in-your-browser-tips-and-similar-games,How to Play Snake Game Free in Your Browser: Tips and Similar Games,1,3,2025-12-30T11:30:00.000Z,686,3,browser-games,elias,Scheduled
+27,how-to-play-polytrack-free-in-your-browser-tips-and-similar-games,How to Play Polytrack Free in Your Browser: Tips and Similar Games,1,3,2025-12-31T12:00:00.000Z,734,4,browser-games,elias,Scheduled
+28,how-to-play-waffle-game-free-in-your-browser-tips-and-similar-games,How to Play Waffle Game Free in Your Browser: Tips and Similar Games,1,3,2025-12-31T12:30:00.000Z,747,4,browser-games,elias,Scheduled
+29,how-to-play-poki-top-games-free-in-your-browser-tips-and-similar-games,How to Play Poki top games Free in Your Browser: Tips and Similar Games,1,3,2026-01-01T13:00:00.000Z,737,4,browser-games,elias,Scheduled
+30,is-grand-theft-auto-vi-free-demos-trials-free-weekends-and-free-alternatives,"Is Grand Theft Auto VI Free? Demos, Trials, Free Weekends, and Free Alternatives",1,3,2026-01-02T13:30:00.000Z,980,5,game-guides,elias,Scheduled
+31,is-grand-theft-auto-v-free-demos-trials-free-weekends-and-free-alternatives,"Is Grand Theft Auto V Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-03T09:00:00.000Z,969,5,game-guides,elias,Scheduled
+32,is-minecraft-free-demos-trials-free-weekends-and-free-alternatives,"Is Minecraft Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-03T09:30:00.000Z,875,4,game-guides,elias,Scheduled
+33,is-ea-sports-fc-26-free-demos-trials-free-weekends-and-free-alternatives,"Is EA Sports FC 26 Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-04T10:00:00.000Z,933,5,game-guides,elias,Scheduled
+34,is-arc-raiders-free-demos-trials-free-weekends-and-free-alternatives,"Is ARC Raiders Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-05T10:30:00.000Z,907,5,game-guides,elias,Scheduled
+35,is-battlefield-6-free-demos-trials-free-weekends-and-free-alternatives,"Is Battlefield 6 Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-05T11:00:00.000Z,974,5,game-guides,elias,Scheduled
+36,is-split-fiction-free-demos-trials-free-weekends-and-free-alternatives,"Is Split Fiction Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-06T11:30:00.000Z,902,5,game-guides,elias,Scheduled
+37,is-clair-obscur-expedition-33-free-demos-trials-free-weekends-and-free-alternatives,"Is Clair Obscur: Expedition 33 Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-07T12:00:00.000Z,970,5,game-guides,elias,Scheduled
+38,is-phantom-blade-zero-free-demos-trials-free-weekends-and-free-alternatives,"Is Phantom Blade Zero Free? Demos, Trials, Free Weekends, and Free Alternatives",1,4,2026-01-07T12:30:00.000Z,945,5,game-guides,elias,Scheduled
+39,best-free-open-source-games,Best free open-source games,2,4,2026-01-08T13:00:00.000Z,1031,5,roundups,freegameplay-team,Scheduled
+40,best-free-mmorpgs,Best free MMORPGs,2,4,2026-01-09T13:30:00.000Z,990,5,roundups,freegameplay-team,Scheduled
+41,best-free-fps-games,Best free FPS games,2,5,2026-01-10T09:00:00.000Z,911,5,roundups,freegameplay-team,Scheduled
+42,best-free-battle-royale-games,Best free battle royale games,2,5,2026-01-10T09:30:00.000Z,921,5,roundups,freegameplay-team,Scheduled
+43,best-free-rpgs,Best free RPGs,2,5,2026-01-11T10:00:00.000Z,940,5,roundups,freegameplay-team,Scheduled
+44,best-free-strategy-games,Best free strategy games,2,5,2026-01-12T10:30:00.000Z,920,5,roundups,freegameplay-team,Scheduled
+45,best-free-games-for-low-end-pcs,Best free games for low-end PCs,2,5,2026-01-12T11:00:00.000Z,894,4,roundups,freegameplay-team,Scheduled
+46,best-free-offline-games,Best free offline games,2,5,2026-01-13T11:30:00.000Z,890,4,roundups,freegameplay-team,Scheduled
+47,best-free-co-op-games,Best free co-op games,2,5,2026-01-14T12:00:00.000Z,1092,5,roundups,freegameplay-team,Scheduled
+48,best-free-games-on-ps5,Best free games on PS5,2,5,2026-01-14T12:30:00.000Z,927,5,roundups,freegameplay-team,Scheduled
+49,best-free-xbox-games,Best free Xbox games,2,5,2026-01-15T13:00:00.000Z,925,5,roundups,freegameplay-team,Scheduled
+50,best-free-nintendo-switch-games,Best free Nintendo Switch games,2,5,2026-01-16T13:30:00.000Z,1065,5,roundups,freegameplay-team,Scheduled
+51,best-free-android-games,Best free Android games,2,6,2026-01-17T09:00:00.000Z,903,5,roundups,freegameplay-team,Scheduled
+52,best-free-iphone-and-ipad-games,Best free iPhone and iPad games,2,6,2026-01-17T09:30:00.000Z,907,5,roundups,freegameplay-team,Scheduled
+53,best-free-racing-games,Best free racing games,2,6,2026-01-18T10:00:00.000Z,1035,5,roundups,freegameplay-team,Scheduled
+54,best-free-horror-games,Best free horror games,2,6,2026-01-19T10:30:00.000Z,1188,6,roundups,freegameplay-team,Scheduled
+55,best-free-puzzle-games,Best free puzzle games,2,6,2026-01-19T11:00:00.000Z,870,4,roundups,freegameplay-team,Scheduled
+56,best-free-simulation-games,Best free simulation games,2,6,2026-01-20T11:30:00.000Z,1105,6,roundups,freegameplay-team,Scheduled
+57,best-free-survival-games,Best free survival games,2,6,2026-01-21T12:00:00.000Z,1122,6,roundups,freegameplay-team,Scheduled
+58,best-free-sandbox-games,Best free sandbox games,2,6,2026-01-21T12:30:00.000Z,1095,5,roundups,freegameplay-team,Scheduled
+59,best-free-card-games,Best free card games,2,6,2026-01-22T13:00:00.000Z,1046,5,roundups,freegameplay-team,Scheduled
+60,best-free-fighting-games,Best free fighting games,2,6,2026-01-23T13:30:00.000Z,1108,6,roundups,freegameplay-team,Scheduled
+61,best-free-sports-games,Best free sports games,2,7,2026-01-24T09:00:00.000Z,1106,6,roundups,freegameplay-team,Scheduled
+62,best-free-moba-games,Best free MOBA games,2,7,2026-01-24T09:30:00.000Z,1029,5,roundups,freegameplay-team,Scheduled
+63,best-free-extraction-shooters,Best free extraction shooters,2,7,2026-01-25T10:00:00.000Z,1132,6,roundups,freegameplay-team,Scheduled
+64,best-free-roguelikes,Best free roguelikes,2,7,2026-01-26T10:30:00.000Z,1073,5,roundups,freegameplay-team,Scheduled
+65,best-free-visual-novels,Best free visual novels,2,7,2026-01-26T11:00:00.000Z,1083,5,roundups,freegameplay-team,Scheduled
+66,best-free-indie-games-on-itch-io,Best free indie games on itch.io,2,7,2026-01-27T11:30:00.000Z,957,5,roundups,freegameplay-team,Scheduled
+67,best-free-games-for-kids,Best free games for kids,2,7,2026-01-28T12:00:00.000Z,956,5,roundups,freegameplay-team,Scheduled
+68,best-free-games-to-play-with-friends,Best free games to play with friends,2,7,2026-01-28T12:30:00.000Z,918,5,roundups,freegameplay-team,Scheduled
+69,best-free-vr-games,Best free VR games,2,7,2026-01-29T13:00:00.000Z,1040,5,roundups,freegameplay-team,Scheduled
+70,best-free-games-under-1gb,Best free games under 1GB,2,7,2026-01-30T13:30:00.000Z,961,5,roundups,freegameplay-team,Scheduled
+71,best-free-games-like-fortnite,Best free games like Fortnite,2,8,2026-01-31T09:00:00.000Z,1004,5,alternatives,freegameplay-team,Scheduled
+72,best-free-games-like-among-us,Best free games like Among Us,2,8,2026-01-31T09:30:00.000Z,966,5,alternatives,freegameplay-team,Scheduled
+73,best-free-games-like-genshin-impact,Best free games like Genshin Impact,2,8,2026-02-01T10:00:00.000Z,999,5,alternatives,freegameplay-team,Scheduled
+74,best-free-games-like-stardew-valley,Best free games like Stardew Valley,2,8,2026-02-02T10:30:00.000Z,995,5,alternatives,freegameplay-team,Scheduled
+75,best-free-games-like-elden-ring,Best free games like Elden Ring,2,8,2026-02-02T11:00:00.000Z,997,5,alternatives,freegameplay-team,Scheduled
+76,best-free-games-like-call-of-duty,Best free games like Call of Duty,2,8,2026-02-03T11:30:00.000Z,1010,5,alternatives,freegameplay-team,Scheduled
+77,best-free-games-like-valorant,Best free games like Valorant,2,8,2026-02-04T12:00:00.000Z,1014,5,alternatives,freegameplay-team,Scheduled
+78,best-free-games-like-pokemon,Best free games like Pokemon,2,8,2026-02-04T12:30:00.000Z,942,5,alternatives,freegameplay-team,Scheduled
+79,best-free-games-like-the-sims,Best free games like The Sims,2,8,2026-02-05T13:00:00.000Z,988,5,alternatives,freegameplay-team,Scheduled
+80,best-free-games-for-steam-deck,Best free games for Steam Deck,2,8,2026-02-06T13:30:00.000Z,1044,5,roundups,freegameplay-team,Scheduled
+81,best-free-linux-games,Best free Linux games,2,9,2026-02-07T09:00:00.000Z,940,5,roundups,freegameplay-team,Scheduled
+82,best-free-mac-games,Best free Mac games,2,9,2026-02-07T09:30:00.000Z,940,5,roundups,freegameplay-team,Scheduled
+83,free-games-on-steam-weekend-and-promo-guide,Free games on Steam: weekend and promo guide,2,9,2026-02-08T10:00:00.000Z,428,2,free-this-week,freegameplay-team,Scheduled
+84,prime-gaming-free-games-this-month,Prime Gaming free games this month,2,9,2026-02-09T10:30:00.000Z,381,2,free-this-week,freegameplay-team,Scheduled
+85,gog-free-games-and-giveaways,GOG free games and giveaways,2,9,2026-02-09T11:00:00.000Z,324,2,guides,freegameplay-team,Scheduled
+86,steam-free-demos-worth-trying,Steam free demos worth trying,2,9,2026-02-10T11:30:00.000Z,1096,5,roundups,freegameplay-team,Scheduled
+87,free-to-play-vs-pay-to-win-explained,Free-to-play vs pay-to-win explained,2,9,2026-02-11T12:00:00.000Z,440,2,guides,freegameplay-team,Scheduled
+88,what-does-free-to-play-really-mean,What does free-to-play really mean?,2,9,2026-02-11T12:30:00.000Z,448,2,guides,freegameplay-team,Scheduled
+89,cloud-gaming-free-tiers-compared,Cloud gaming free tiers compared,2,9,2026-02-12T13:00:00.000Z,410,2,guides,freegameplay-team,Scheduled
+90,best-free-games-to-gift-test-before-you-buy,Best free games to gift-test before you buy,2,9,2026-02-13T13:30:00.000Z,984,5,seasonal,freegameplay-team,Scheduled
+91,best-free-new-year-gaming-resolutions-games-to-start-2027,Best free new-year gaming resolutions: games to start 2027,2,10,2026-02-14T09:00:00.000Z,976,5,seasonal,freegameplay-team,Scheduled
+92,best-free-games-to-play-with-a-slow-internet-connection,Best free games to play with a slow internet connection,2,10,2026-02-14T09:30:00.000Z,987,5,roundups,freegameplay-team,Scheduled
+93,best-free-multiplayer-games-for-2-players-on-one-pc,Best free multiplayer games for 2 players on one PC,2,10,2026-02-15T10:00:00.000Z,1019,5,roundups,freegameplay-team,Scheduled
+94,best-free-city-builders,Best free city builders,2,10,2026-02-16T10:30:00.000Z,1137,6,roundups,freegameplay-team,Scheduled
+95,best-free-tower-defense-games,Best free tower defense games,2,10,2026-02-16T11:00:00.000Z,1086,5,roundups,freegameplay-team,Scheduled
+96,best-free-idle-and-clicker-games,Best free idle and clicker games,2,10,2026-02-17T11:30:00.000Z,1063,5,roundups,freegameplay-team,Scheduled
+97,best-free-word-and-trivia-games,Best free word and trivia games,2,10,2026-02-18T12:00:00.000Z,1076,5,roundups,freegameplay-team,Scheduled
+98,best-free-platformers,Best free platformers,2,10,2026-02-18T12:30:00.000Z,1177,6,roundups,freegameplay-team,Scheduled
+99,best-free-space-games,Best free space games,2,10,2026-02-19T13:00:00.000Z,1134,6,roundups,freegameplay-team,Scheduled
+100,best-free-medieval-games,Best free medieval games,2,10,2026-02-20T13:30:00.000Z,1084,5,roundups,freegameplay-team,Scheduled
+101,best-free-zombie-games,Best free zombie games,2,11,2026-02-21T09:00:00.000Z,1122,6,roundups,freegameplay-team,Scheduled
+102,best-free-anime-style-games,Best free anime-style games,2,11,2026-02-21T09:30:00.000Z,1087,5,roundups,freegameplay-team,Scheduled
+103,best-free-pixel-art-games,Best free pixel art games,2,11,2026-02-22T10:00:00.000Z,1111,6,roundups,freegameplay-team,Scheduled
+104,best-free-cozy-games,Best free cozy games,2,11,2026-02-23T10:30:00.000Z,1137,6,roundups,freegameplay-team,Scheduled
+105,best-free-story-driven-games,Best free story-driven games,2,11,2026-02-23T11:00:00.000Z,1075,5,roundups,freegameplay-team,Scheduled
+106,best-free-hero-shooters,Best free hero shooters,2,11,2026-02-24T11:30:00.000Z,1047,5,roundups,freegameplay-team,Scheduled
+107,best-free-auto-battlers,Best free auto battlers,2,11,2026-02-25T12:00:00.000Z,1097,5,roundups,freegameplay-team,Scheduled
+108,best-free-rhythm-games,Best free rhythm games,2,11,2026-02-25T12:30:00.000Z,1095,5,roundups,freegameplay-team,Scheduled
+109,best-free-party-games,Best free party games,2,11,2026-02-26T13:00:00.000Z,1044,5,roundups,freegameplay-team,Scheduled
+110,best-free-football-soccer-games,Best free football (soccer) games,2,11,2026-02-27T13:30:00.000Z,1108,6,roundups,freegameplay-team,Scheduled
+111,best-free-basketball-games,Best free basketball games,2,12,2026-02-28T09:00:00.000Z,1106,6,roundups,freegameplay-team,Scheduled
+112,best-free-open-world-games,Best free open-world games,2,12,2026-02-28T09:30:00.000Z,1162,6,roundups,freegameplay-team,Scheduled
+113,best-free-turn-based-games,Best free turn-based games,2,12,2026-03-01T10:00:00.000Z,1103,6,roundups,freegameplay-team,Scheduled
+114,best-free-metroidvanias,Best free Metroidvanias,2,12,2026-03-02T10:30:00.000Z,1155,6,roundups,freegameplay-team,Scheduled
+115,best-free-crafting-games,Best free crafting games,2,12,2026-03-02T11:00:00.000Z,1122,6,roundups,freegameplay-team,Scheduled
+116,best-free-fishing-and-farming-games,Best free fishing and farming games,2,12,2026-03-03T11:30:00.000Z,1065,5,roundups,freegameplay-team,Scheduled
+117,is-call-of-duty-warzone-free-what-you-get-what-costs-and-how-to-start,"Is Call of Duty: Warzone Free? What You Get, What Costs, and How to Start",2,12,2026-03-04T12:00:00.000Z,1072,5,game-guides,elias,Scheduled
+118,is-honkai-star-rail-free-what-you-get-what-costs-and-how-to-start,"Is Honkai: Star Rail Free? What You Get, What Costs, and How to Start",2,12,2026-03-04T12:30:00.000Z,1127,6,game-guides,elias,Scheduled
+119,is-zenless-zone-zero-free-what-you-get-what-costs-and-how-to-start,"Is Zenless Zone Zero Free? What You Get, What Costs, and How to Start",2,12,2026-03-05T13:00:00.000Z,1132,6,game-guides,elias,Scheduled
+120,is-wuthering-waves-free-what-you-get-what-costs-and-how-to-start,"Is Wuthering Waves Free? What You Get, What Costs, and How to Start",2,12,2026-03-06T13:30:00.000Z,1125,6,game-guides,elias,Scheduled
+121,is-path-of-exile-free-what-you-get-what-costs-and-how-to-start,"Is Path of Exile Free? What You Get, What Costs, and How to Start",2,13,2026-03-07T09:00:00.000Z,1139,6,game-guides,elias,Scheduled
+122,is-path-of-exile-2-free-what-you-get-what-costs-and-how-to-start,"Is Path of Exile 2 Free? What You Get, What Costs, and How to Start",2,13,2026-03-07T09:30:00.000Z,1155,6,game-guides,elias,Scheduled
+123,is-destiny-2-free-what-you-get-what-costs-and-how-to-start,"Is Destiny 2 Free? What You Get, What Costs, and How to Start",2,13,2026-03-08T10:00:00.000Z,1027,5,game-guides,elias,Scheduled
+124,is-team-fortress-2-free-what-you-get-what-costs-and-how-to-start,"Is Team Fortress 2 Free? What You Get, What Costs, and How to Start",2,13,2026-03-09T10:30:00.000Z,1191,6,game-guides,elias,Scheduled
+125,is-overwatch-2-free-what-you-get-what-costs-and-how-to-start,"Is Overwatch 2 Free? What You Get, What Costs, and How to Start",2,13,2026-03-09T11:00:00.000Z,1030,5,game-guides,elias,Scheduled
+126,is-rocket-league-free-what-you-get-what-costs-and-how-to-start,"Is Rocket League Free? What You Get, What Costs, and How to Start",2,13,2026-03-10T11:30:00.000Z,1096,5,game-guides,elias,Scheduled
+127,is-fall-guys-free-what-you-get-what-costs-and-how-to-start,"Is Fall Guys Free? What You Get, What Costs, and How to Start",2,13,2026-03-11T12:00:00.000Z,1008,5,game-guides,elias,Scheduled
+128,is-brawlhalla-free-what-you-get-what-costs-and-how-to-start,"Is Brawlhalla Free? What You Get, What Costs, and How to Start",2,13,2026-03-11T12:30:00.000Z,1044,5,game-guides,elias,Scheduled
+129,is-war-thunder-free-what-you-get-what-costs-and-how-to-start,"Is War Thunder Free? What You Get, What Costs, and How to Start",2,13,2026-03-12T13:00:00.000Z,1016,5,game-guides,elias,Scheduled
+130,is-world-of-tanks-free-what-you-get-what-costs-and-how-to-start,"Is World of Tanks Free? What You Get, What Costs, and How to Start",2,13,2026-03-13T13:30:00.000Z,1018,5,game-guides,elias,Scheduled
+131,is-world-of-warships-free-what-you-get-what-costs-and-how-to-start,"Is World of Warships Free? What You Get, What Costs, and How to Start",2,14,2026-03-14T09:00:00.000Z,1012,5,game-guides,elias,Scheduled
+132,is-the-finals-free-what-you-get-what-costs-and-how-to-start,"Is THE FINALS Free? What You Get, What Costs, and How to Start",2,14,2026-03-14T09:30:00.000Z,1178,6,game-guides,elias,Scheduled
+133,is-delta-force-free-what-you-get-what-costs-and-how-to-start,"Is Delta Force Free? What You Get, What Costs, and How to Start",2,14,2026-03-15T10:00:00.000Z,1172,6,game-guides,elias,Scheduled
+134,is-naraka-bladepoint-free-what-you-get-what-costs-and-how-to-start,"Is Naraka: Bladepoint Free? What You Get, What Costs, and How to Start",2,14,2026-03-16T10:30:00.000Z,1034,5,game-guides,elias,Scheduled
+135,is-lost-ark-free-what-you-get-what-costs-and-how-to-start,"Is Lost Ark Free? What You Get, What Costs, and How to Start",2,14,2026-03-16T11:00:00.000Z,1092,5,game-guides,elias,Scheduled
+136,is-albion-online-free-what-you-get-what-costs-and-how-to-start,"Is Albion Online Free? What You Get, What Costs, and How to Start",2,14,2026-03-17T11:30:00.000Z,1093,5,game-guides,elias,Scheduled
+137,is-runescape-free-what-you-get-what-costs-and-how-to-start,"Is RuneScape Free? What You Get, What Costs, and How to Start",2,14,2026-03-18T12:00:00.000Z,1087,5,game-guides,elias,Scheduled
+138,is-old-school-runescape-free-what-you-get-what-costs-and-how-to-start,"Is Old School RuneScape Free? What You Get, What Costs, and How to Start",2,14,2026-03-18T12:30:00.000Z,1088,5,game-guides,elias,Scheduled
+139,is-black-desert-online-free-what-you-get-what-costs-and-how-to-start,"Is Black Desert Online Free? What You Get, What Costs, and How to Start",2,14,2026-03-19T13:00:00.000Z,1103,6,game-guides,elias,Scheduled
+140,is-throne-and-liberty-free-what-you-get-what-costs-and-how-to-start,"Is Throne and Liberty Free? What You Get, What Costs, and How to Start",2,14,2026-03-20T13:30:00.000Z,1100,6,game-guides,elias,Scheduled
+141,is-smite-2-free-what-you-get-what-costs-and-how-to-start,"Is Smite 2 Free? What You Get, What Costs, and How to Start",2,15,2026-03-21T09:00:00.000Z,1104,6,game-guides,elias,Scheduled
+142,is-paladins-free-what-you-get-what-costs-and-how-to-start,"Is Paladins Free? What You Get, What Costs, and How to Start",2,15,2026-03-21T09:30:00.000Z,1014,5,game-guides,elias,Scheduled
+143,is-brawl-stars-free-what-you-get-what-costs-and-how-to-start,"Is Brawl Stars Free? What You Get, What Costs, and How to Start",2,15,2026-03-22T10:00:00.000Z,1022,5,game-guides,elias,Scheduled
+144,is-clash-royale-free-what-you-get-what-costs-and-how-to-start,"Is Clash Royale Free? What You Get, What Costs, and How to Start",2,15,2026-03-23T10:30:00.000Z,1017,5,game-guides,elias,Scheduled
+145,is-clash-of-clans-free-what-you-get-what-costs-and-how-to-start,"Is Clash of Clans Free? What You Get, What Costs, and How to Start",2,15,2026-03-23T11:00:00.000Z,1038,5,game-guides,elias,Scheduled
+146,is-pubg-battlegrounds-free-what-you-get-what-costs-and-how-to-start,"Is PUBG: Battlegrounds Free? What You Get, What Costs, and How to Start",2,15,2026-03-24T11:30:00.000Z,1030,5,game-guides,elias,Scheduled
+147,is-pubg-mobile-free-what-you-get-what-costs-and-how-to-start,"Is PUBG Mobile Free? What You Get, What Costs, and How to Start",2,15,2026-03-25T12:00:00.000Z,1064,5,game-guides,elias,Scheduled
+148,is-call-of-duty-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Call of Duty: Mobile Free? What You Get, What Costs, and How to Start",2,15,2026-03-25T12:30:00.000Z,1187,6,game-guides,elias,Scheduled
+149,is-mobile-legends-bang-bang-free-what-you-get-what-costs-and-how-to-start,"Is Mobile Legends: Bang Bang Free? What You Get, What Costs, and How to Start",2,15,2026-03-26T13:00:00.000Z,1100,6,game-guides,elias,Scheduled
+150,is-honor-of-kings-free-what-you-get-what-costs-and-how-to-start,"Is Honor of Kings Free? What You Get, What Costs, and How to Start",2,15,2026-03-27T13:30:00.000Z,1096,5,game-guides,elias,Scheduled
+151,is-pokemon-go-free-what-you-get-what-costs-and-how-to-start,"Is Pokemon GO Free? What You Get, What Costs, and How to Start",2,16,2026-03-28T09:00:00.000Z,1020,5,game-guides,elias,Scheduled
+152,is-pokemon-tcg-pocket-free-what-you-get-what-costs-and-how-to-start,"Is Pokemon TCG Pocket Free? What You Get, What Costs, and How to Start",2,16,2026-03-28T09:30:00.000Z,1077,5,game-guides,elias,Scheduled
+153,is-pokemon-unite-free-what-you-get-what-costs-and-how-to-start,"Is Pokemon Unite Free? What You Get, What Costs, and How to Start",2,16,2026-03-29T10:00:00.000Z,1086,5,game-guides,elias,Scheduled
+154,is-candy-crush-saga-free-what-you-get-what-costs-and-how-to-start,"Is Candy Crush Saga Free? What You Get, What Costs, and How to Start",2,16,2026-03-30T10:30:00.000Z,1030,5,game-guides,elias,Scheduled
+155,is-subway-surfers-free-what-you-get-what-costs-and-how-to-start,"Is Subway Surfers Free? What You Get, What Costs, and How to Start",2,16,2026-03-30T11:00:00.000Z,1019,5,game-guides,elias,Scheduled
+156,is-diablo-immortal-free-what-you-get-what-costs-and-how-to-start,"Is Diablo Immortal Free? What You Get, What Costs, and How to Start",2,16,2026-03-31T11:30:00.000Z,1107,6,game-guides,elias,Scheduled
+157,is-hearthstone-free-what-you-get-what-costs-and-how-to-start,"Is Hearthstone Free? What You Get, What Costs, and How to Start",2,16,2026-04-01T12:00:00.000Z,1077,5,game-guides,elias,Scheduled
+158,is-legends-of-runeterra-free-what-you-get-what-costs-and-how-to-start,"Is Legends of Runeterra Free? What You Get, What Costs, and How to Start",2,16,2026-04-01T12:30:00.000Z,1109,6,game-guides,elias,Scheduled
+159,is-marvel-snap-free-what-you-get-what-costs-and-how-to-start,"Is Marvel Snap Free? What You Get, What Costs, and How to Start",2,16,2026-04-02T13:00:00.000Z,1084,5,game-guides,elias,Scheduled
+160,is-yu-gi-oh-master-duel-free-what-you-get-what-costs-and-how-to-start,"Is Yu-Gi-Oh! Master Duel Free? What You Get, What Costs, and How to Start",2,16,2026-04-03T13:30:00.000Z,1100,6,game-guides,elias,Scheduled
+161,is-magic-the-gathering-arena-free-what-you-get-what-costs-and-how-to-start,"Is Magic: The Gathering Arena Free? What You Get, What Costs, and How to Start",2,17,2026-04-04T09:00:00.000Z,1125,6,game-guides,elias,Scheduled
+162,is-teamfight-tactics-free-what-you-get-what-costs-and-how-to-start,"Is Teamfight Tactics Free? What You Get, What Costs, and How to Start",2,17,2026-04-04T09:30:00.000Z,1013,5,game-guides,elias,Scheduled
+163,is-rainbow-six-siege-x-free-what-you-get-what-costs-and-how-to-start,"Is Rainbow Six Siege X Free? What You Get, What Costs, and How to Start",2,17,2026-04-05T10:00:00.000Z,1189,6,game-guides,elias,Scheduled
+164,is-splitgate-2-free-what-you-get-what-costs-and-how-to-start,"Is Splitgate 2 Free? What You Get, What Costs, and How to Start",2,17,2026-04-06T10:30:00.000Z,1152,6,game-guides,elias,Scheduled
+165,is-predecessor-free-what-you-get-what-costs-and-how-to-start,"Is Predecessor Free? What You Get, What Costs, and How to Start",2,17,2026-04-06T11:00:00.000Z,1095,5,game-guides,elias,Scheduled
+166,is-deadlock-free-what-you-get-what-costs-and-how-to-start,"Is Deadlock Free? What You Get, What Costs, and How to Start",2,17,2026-04-07T11:30:00.000Z,1022,5,game-guides,elias,Scheduled
+167,is-eve-online-free-what-you-get-what-costs-and-how-to-start,"Is EVE Online Free? What You Get, What Costs, and How to Start",2,17,2026-04-08T12:00:00.000Z,1090,5,game-guides,elias,Scheduled
+168,is-star-trek-online-free-what-you-get-what-costs-and-how-to-start,"Is Star Trek Online Free? What You Get, What Costs, and How to Start",2,17,2026-04-08T12:30:00.000Z,1103,6,game-guides,elias,Scheduled
+169,is-neverwinter-free-what-you-get-what-costs-and-how-to-start,"Is Neverwinter Free? What You Get, What Costs, and How to Start",2,17,2026-04-09T13:00:00.000Z,1072,5,game-guides,elias,Scheduled
+170,is-guild-wars-2-free-what-you-get-what-costs-and-how-to-start,"Is Guild Wars 2 Free? What You Get, What Costs, and How to Start",2,17,2026-04-10T13:30:00.000Z,1099,5,game-guides,elias,Scheduled
+171,is-final-fantasy-xiv-free-trial-free-what-you-get-what-costs-and-how-to-start,"Is Final Fantasy XIV (free trial) Free? What You Get, What Costs, and How to Start",2,18,2026-04-11T09:00:00.000Z,1165,6,game-guides,elias,Scheduled
+172,is-tibia-free-what-you-get-what-costs-and-how-to-start,"Is Tibia Free? What You Get, What Costs, and How to Start",2,18,2026-04-11T09:30:00.000Z,1067,5,game-guides,elias,Scheduled
+173,is-maplestory-free-what-you-get-what-costs-and-how-to-start,"Is MapleStory Free? What You Get, What Costs, and How to Start",2,18,2026-04-12T10:00:00.000Z,1052,5,game-guides,elias,Scheduled
+174,is-dofus-free-what-you-get-what-costs-and-how-to-start,"Is Dofus Free? What You Get, What Costs, and How to Start",2,18,2026-04-13T10:30:00.000Z,1054,5,game-guides,elias,Scheduled
+175,is-crossout-free-what-you-get-what-costs-and-how-to-start,"Is Crossout Free? What You Get, What Costs, and How to Start",2,18,2026-04-13T11:00:00.000Z,990,5,game-guides,elias,Scheduled
+176,is-enlisted-free-what-you-get-what-costs-and-how-to-start,"Is Enlisted Free? What You Get, What Costs, and How to Start",2,18,2026-04-14T11:30:00.000Z,1126,6,game-guides,elias,Scheduled
+177,is-unturned-free-what-you-get-what-costs-and-how-to-start,"Is Unturned Free? What You Get, What Costs, and How to Start",2,18,2026-04-15T12:00:00.000Z,1070,5,game-guides,elias,Scheduled
+178,is-realm-of-the-mad-god-free-what-you-get-what-costs-and-how-to-start,"Is Realm of the Mad God Free? What You Get, What Costs, and How to Start",2,18,2026-04-15T12:30:00.000Z,1052,5,game-guides,elias,Scheduled
+179,is-holocure-free-what-you-get-what-costs-and-how-to-start,"Is HoloCure Free? What You Get, What Costs, and How to Start",2,18,2026-04-16T13:00:00.000Z,993,5,game-guides,elias,Scheduled
+180,is-dauntless-free-what-you-get-what-costs-and-how-to-start,"Is Dauntless Free? What You Get, What Costs, and How to Start",2,18,2026-04-17T13:30:00.000Z,1024,5,game-guides,elias,Scheduled
+181,is-tower-of-fantasy-free-what-you-get-what-costs-and-how-to-start,"Is Tower of Fantasy Free? What You Get, What Costs, and How to Start",2,19,2026-04-18T09:00:00.000Z,1127,6,game-guides,elias,Scheduled
+182,is-blue-protocol-star-resonance-free-what-you-get-what-costs-and-how-to-start,"Is Blue Protocol: Star Resonance Free? What You Get, What Costs, and How to Start",2,19,2026-04-18T09:30:00.000Z,1142,6,game-guides,elias,Scheduled
+183,is-infinity-nikki-free-what-you-get-what-costs-and-how-to-start,"Is Infinity Nikki Free? What You Get, What Costs, and How to Start",2,19,2026-04-19T10:00:00.000Z,1043,5,game-guides,elias,Scheduled
+184,is-honkai-impact-3rd-free-what-you-get-what-costs-and-how-to-start,"Is Honkai Impact 3rd Free? What You Get, What Costs, and How to Start",2,19,2026-04-20T10:30:00.000Z,1118,6,game-guides,elias,Scheduled
+185,is-arknights-free-what-you-get-what-costs-and-how-to-start,"Is Arknights Free? What You Get, What Costs, and How to Start",2,19,2026-04-20T11:00:00.000Z,1011,5,game-guides,elias,Scheduled
+186,is-arknights-endfield-free-what-you-get-what-costs-and-how-to-start,"Is Arknights: Endfield Free? What You Get, What Costs, and How to Start",2,19,2026-04-21T11:30:00.000Z,1090,5,game-guides,elias,Scheduled
+187,is-fate-grand-order-free-what-you-get-what-costs-and-how-to-start,"Is Fate/Grand Order Free? What You Get, What Costs, and How to Start",2,19,2026-04-22T12:00:00.000Z,1083,5,game-guides,elias,Scheduled
+188,is-raid-shadow-legends-free-what-you-get-what-costs-and-how-to-start,"Is Raid: Shadow Legends Free? What You Get, What Costs, and How to Start",2,19,2026-04-22T12:30:00.000Z,1101,6,game-guides,elias,Scheduled
+189,is-rise-of-kingdoms-free-what-you-get-what-costs-and-how-to-start,"Is Rise of Kingdoms Free? What You Get, What Costs, and How to Start",2,19,2026-04-23T13:00:00.000Z,1061,5,game-guides,elias,Scheduled
+190,is-lords-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Lords Mobile Free? What You Get, What Costs, and How to Start",2,19,2026-04-24T13:30:00.000Z,1042,5,game-guides,elias,Scheduled
+191,is-whiteout-survival-free-what-you-get-what-costs-and-how-to-start,"Is Whiteout Survival Free? What You Get, What Costs, and How to Start",2,20,2026-04-25T09:00:00.000Z,1047,5,game-guides,elias,Scheduled
+192,is-last-war-survival-free-what-you-get-what-costs-and-how-to-start,"Is Last War: Survival Free? What You Get, What Costs, and How to Start",2,20,2026-04-25T09:30:00.000Z,1058,5,game-guides,elias,Scheduled
+193,is-royal-match-free-what-you-get-what-costs-and-how-to-start,"Is Royal Match Free? What You Get, What Costs, and How to Start",2,20,2026-04-26T10:00:00.000Z,1017,5,game-guides,elias,Scheduled
+194,is-coin-master-free-what-you-get-what-costs-and-how-to-start,"Is Coin Master Free? What You Get, What Costs, and How to Start",2,20,2026-04-27T10:30:00.000Z,1018,5,game-guides,elias,Scheduled
+195,is-monopoly-go-free-what-you-get-what-costs-and-how-to-start,"Is Monopoly GO Free? What You Get, What Costs, and How to Start",2,20,2026-04-27T11:00:00.000Z,1013,5,game-guides,elias,Scheduled
+196,is-among-us-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Among Us (mobile) Free? What You Get, What Costs, and How to Start",2,20,2026-04-28T11:30:00.000Z,1009,5,game-guides,elias,Scheduled
+197,is-stumble-guys-free-what-you-get-what-costs-and-how-to-start,"Is Stumble Guys Free? What You Get, What Costs, and How to Start",2,20,2026-04-29T12:00:00.000Z,1033,5,game-guides,elias,Scheduled
+198,is-township-free-what-you-get-what-costs-and-how-to-start,"Is Township Free? What You Get, What Costs, and How to Start",2,20,2026-04-29T12:30:00.000Z,1011,5,game-guides,elias,Scheduled
+199,is-hay-day-free-what-you-get-what-costs-and-how-to-start,"Is Hay Day Free? What You Get, What Costs, and How to Start",2,20,2026-04-30T13:00:00.000Z,1024,5,game-guides,elias,Scheduled
+200,is-genshin-like-tarisland-free-what-you-get-what-costs-and-how-to-start,"Is Genshin-like: Tarisland Free? What You Get, What Costs, and How to Start",2,20,2026-05-01T13:30:00.000Z,1085,5,game-guides,elias,Scheduled
+201,is-marvel-contest-of-champions-free-what-you-get-what-costs-and-how-to-start,"Is Marvel Contest of Champions Free? What You Get, What Costs, and How to Start",2,21,2026-05-02T09:00:00.000Z,1062,5,game-guides,elias,Scheduled
+202,is-mortal-kombat-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Mortal Kombat Mobile Free? What You Get, What Costs, and How to Start",2,21,2026-05-02T09:30:00.000Z,1049,5,game-guides,elias,Scheduled
+203,is-efootball-free-what-you-get-what-costs-and-how-to-start,"Is eFootball Free? What You Get, What Costs, and How to Start",2,21,2026-05-03T10:00:00.000Z,1027,5,game-guides,elias,Scheduled
+204,is-ea-sports-fc-mobile-free-what-you-get-what-costs-and-how-to-start,"Is EA Sports FC Mobile Free? What You Get, What Costs, and How to Start",2,21,2026-05-04T10:30:00.000Z,1061,5,game-guides,elias,Scheduled
+205,is-rocket-league-sideswipe-free-what-you-get-what-costs-and-how-to-start,"Is Rocket League Sideswipe Free? What You Get, What Costs, and How to Start",2,21,2026-05-04T11:00:00.000Z,1100,6,game-guides,elias,Scheduled
+206,is-asphalt-legends-unite-free-what-you-get-what-costs-and-how-to-start,"Is Asphalt Legends Unite Free? What You Get, What Costs, and How to Start",2,21,2026-05-05T11:30:00.000Z,1096,5,game-guides,elias,Scheduled
+207,is-trackmania-free-starter-free-what-you-get-what-costs-and-how-to-start,"Is Trackmania (free starter) Free? What You Get, What Costs, and How to Start",2,21,2026-05-06T12:00:00.000Z,1091,5,game-guides,elias,Scheduled
+208,is-forza-street-free-what-you-get-what-costs-and-how-to-start,"Is Forza Street Free? What You Get, What Costs, and How to Start",2,21,2026-05-06T12:30:00.000Z,1132,6,game-guides,elias,Scheduled
+209,is-heroes-of-the-storm-free-what-you-get-what-costs-and-how-to-start,"Is Heroes of the Storm Free? What You Get, What Costs, and How to Start",2,21,2026-05-07T13:00:00.000Z,1129,6,game-guides,elias,Scheduled
+210,is-wild-rift-free-what-you-get-what-costs-and-how-to-start,"Is Wild Rift Free? What You Get, What Costs, and How to Start",2,21,2026-05-08T13:30:00.000Z,1095,5,game-guides,elias,Scheduled
+211,is-smite-free-what-you-get-what-costs-and-how-to-start,"Is Smite Free? What You Get, What Costs, and How to Start",2,22,2026-05-09T09:00:00.000Z,1090,5,game-guides,elias,Scheduled
+212,is-paladins-champions-free-what-you-get-what-costs-and-how-to-start,"Is Paladins Champions Free? What You Get, What Costs, and How to Start",2,22,2026-05-09T09:30:00.000Z,1042,5,game-guides,elias,Scheduled
+213,is-spectre-divide-free-what-you-get-what-costs-and-how-to-start,"Is Spectre Divide Free? What You Get, What Costs, and How to Start",2,22,2026-05-10T10:00:00.000Z,1163,6,game-guides,elias,Scheduled
+214,is-strinova-free-what-you-get-what-costs-and-how-to-start,"Is Strinova Free? What You Get, What Costs, and How to Start",2,22,2026-05-11T10:30:00.000Z,984,5,game-guides,elias,Scheduled
+215,is-xdefiant-legacy-free-what-you-get-what-costs-and-how-to-start,"Is XDefiant (legacy) Free? What You Get, What Costs, and How to Start",2,22,2026-05-11T11:00:00.000Z,1213,6,game-guides,elias,Scheduled
+216,is-halo-infinite-multiplayer-free-what-you-get-what-costs-and-how-to-start,"Is Halo Infinite Multiplayer Free? What You Get, What Costs, and How to Start",2,22,2026-05-12T11:30:00.000Z,1171,6,game-guides,elias,Scheduled
+217,is-battlefield-6-redsec-free-what-you-get-what-costs-and-how-to-start,"Is Battlefield 6 REDSEC Free? What You Get, What Costs, and How to Start",2,22,2026-05-13T12:00:00.000Z,1049,5,game-guides,elias,Scheduled
+218,is-gundam-evolution-legacy-free-what-you-get-what-costs-and-how-to-start,"Is Gundam Evolution (legacy) Free? What You Get, What Costs, and How to Start",2,22,2026-05-13T12:30:00.000Z,1069,5,game-guides,elias,Scheduled
+219,is-dead-island-survivors-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Dead Island: Survivors (mobile) Free? What You Get, What Costs, and How to Start",2,22,2026-05-14T13:00:00.000Z,1116,6,game-guides,elias,Scheduled
+220,is-last-epoch-demo-free-trial-free-what-you-get-what-costs-and-how-to-start,"Is Last Epoch (demo/free trial) Free? What You Get, What Costs, and How to Start",2,22,2026-05-15T13:30:00.000Z,1148,6,game-guides,elias,Scheduled
+221,is-torchlight-infinite-free-what-you-get-what-costs-and-how-to-start,"Is Torchlight Infinite Free? What You Get, What Costs, and How to Start",2,23,2026-05-16T09:00:00.000Z,1107,6,game-guides,elias,Scheduled
+222,is-grim-dawn-demo-free-what-you-get-what-costs-and-how-to-start,"Is Grim Dawn (demo) Free? What You Get, What Costs, and How to Start",2,23,2026-05-16T09:30:00.000Z,1114,6,game-guides,elias,Scheduled
+223,is-tarkov-arena-free-what-you-get-what-costs-and-how-to-start,"Is Tarkov Arena Free? What You Get, What Costs, and How to Start",2,23,2026-05-17T10:00:00.000Z,1163,6,game-guides,elias,Scheduled
+224,is-vindictus-defying-fate-free-what-you-get-what-costs-and-how-to-start,"Is Vindictus: Defying Fate Free? What You Get, What Costs, and How to Start",2,23,2026-05-18T10:30:00.000Z,1119,6,game-guides,elias,Scheduled
+225,is-ragnarok-online-free-what-you-get-what-costs-and-how-to-start,"Is Ragnarok Online Free? What You Get, What Costs, and How to Start",2,23,2026-05-18T11:00:00.000Z,1061,5,game-guides,elias,Scheduled
+226,is-elsword-free-what-you-get-what-costs-and-how-to-start,"Is Elsword Free? What You Get, What Costs, and How to Start",2,23,2026-05-19T11:30:00.000Z,1036,5,game-guides,elias,Scheduled
+227,is-wakfu-free-what-you-get-what-costs-and-how-to-start,"Is Wakfu Free? What You Get, What Costs, and How to Start",2,23,2026-05-20T12:00:00.000Z,1046,5,game-guides,elias,Scheduled
+228,is-trove-free-what-you-get-what-costs-and-how-to-start,"Is Trove Free? What You Get, What Costs, and How to Start",2,23,2026-05-20T12:30:00.000Z,1007,5,game-guides,elias,Scheduled
+229,is-skullgirls-mobile-free-what-you-get-what-costs-and-how-to-start,"Is Skullgirls Mobile Free? What You Get, What Costs, and How to Start",2,23,2026-05-21T13:00:00.000Z,1026,5,game-guides,elias,Scheduled
+230,is-fortnite-creative-uefn-islands-free-what-you-get-what-costs-and-how-to-start,"Is Fortnite Creative / UEFN Islands Free? What You Get, What Costs, and How to Start",2,23,2026-05-22T13:30:00.000Z,1064,5,game-guides,elias,Scheduled
+231,is-fortnite-lego-fortnite-free-what-you-get-what-costs-and-how-to-start,"Is Fortnite: Lego Fortnite Free? What You Get, What Costs, and How to Start",2,24,2026-05-23T09:00:00.000Z,1086,5,game-guides,elias,Scheduled
+232,is-fortnite-festival-free-what-you-get-what-costs-and-how-to-start,"Is Fortnite Festival Free? What You Get, What Costs, and How to Start",2,24,2026-05-23T09:30:00.000Z,983,5,game-guides,elias,Scheduled
+233,is-rocket-racing-free-what-you-get-what-costs-and-how-to-start,"Is Rocket Racing Free? What You Get, What Costs, and How to Start",2,24,2026-05-24T10:00:00.000Z,1060,5,game-guides,elias,Scheduled
+234,how-to-play-nyt-strands-free-in-your-browser-tips-and-similar-games,How to Play NYT Strands Free in Your Browser: Tips and Similar Games,2,24,2026-05-25T10:30:00.000Z,741,4,browser-games,elias,Scheduled
+235,how-to-play-mahjong-solitaire-free-in-your-browser-tips-and-similar-games,How to Play Mahjong Solitaire Free in Your Browser: Tips and Similar Games,2,24,2026-05-25T11:00:00.000Z,719,4,browser-games,elias,Scheduled
+236,how-to-play-sudoku-free-in-your-browser-tips-and-similar-games,How to Play Sudoku Free in Your Browser: Tips and Similar Games,2,24,2026-05-26T11:30:00.000Z,714,4,browser-games,elias,Scheduled
+237,how-to-play-minesweeper-free-in-your-browser-tips-and-similar-games,How to Play Minesweeper Free in Your Browser: Tips and Similar Games,2,24,2026-05-27T12:00:00.000Z,707,4,browser-games,elias,Scheduled
+238,how-to-play-2048-free-in-your-browser-tips-and-similar-games,How to Play 2048 Free in Your Browser: Tips and Similar Games,2,24,2026-05-27T12:30:00.000Z,707,4,browser-games,elias,Scheduled
+239,how-to-play-slither-io-free-in-your-browser-tips-and-similar-games,How to Play Slither.io Free in Your Browser: Tips and Similar Games,2,24,2026-05-28T13:00:00.000Z,694,3,browser-games,elias,Scheduled
+240,how-to-play-agar-io-free-in-your-browser-tips-and-similar-games,How to Play Agar.io Free in Your Browser: Tips and Similar Games,2,24,2026-05-29T13:30:00.000Z,694,3,browser-games,elias,Scheduled
+241,how-to-play-krunker-free-in-your-browser-tips-and-similar-games,How to Play Krunker Free in Your Browser: Tips and Similar Games,2,25,2026-05-30T09:00:00.000Z,826,4,browser-games,elias,Scheduled
+242,how-to-play-shell-shockers-free-in-your-browser-tips-and-similar-games,How to Play Shell Shockers Free in Your Browser: Tips and Similar Games,2,25,2026-05-30T09:30:00.000Z,830,4,browser-games,elias,Scheduled
+243,how-to-play-skribbl-io-free-in-your-browser-tips-and-similar-games,How to Play Skribbl.io Free in Your Browser: Tips and Similar Games,2,25,2026-05-31T10:00:00.000Z,673,3,browser-games,elias,Scheduled
+244,how-to-play-gartic-phone-free-in-your-browser-tips-and-similar-games,How to Play Gartic Phone Free in Your Browser: Tips and Similar Games,2,25,2026-06-01T10:30:00.000Z,682,3,browser-games,elias,Scheduled
+245,how-to-play-geoguessr-free-tier-free-in-your-browser-tips-and-similar-games,How to Play GeoGuessr (free tier) Free in Your Browser: Tips and Similar Games,2,25,2026-06-01T11:00:00.000Z,728,4,browser-games,elias,Scheduled
+246,how-to-play-cookie-clicker-free-in-your-browser-tips-and-similar-games,How to Play Cookie Clicker Free in Your Browser: Tips and Similar Games,2,25,2026-06-02T11:30:00.000Z,709,4,browser-games,elias,Scheduled
+247,how-to-play-universal-paperclips-free-in-your-browser-tips-and-similar-games,How to Play Universal Paperclips Free in Your Browser: Tips and Similar Games,2,25,2026-06-03T12:00:00.000Z,713,4,browser-games,elias,Scheduled
+248,how-to-play-slope-free-in-your-browser-tips-and-similar-games,How to Play Slope Free in Your Browser: Tips and Similar Games,2,25,2026-06-03T12:30:00.000Z,669,3,browser-games,elias,Scheduled
+249,how-to-play-run-3-free-in-your-browser-tips-and-similar-games,How to Play Run 3 Free in Your Browser: Tips and Similar Games,2,25,2026-06-04T13:00:00.000Z,682,3,browser-games,elias,Scheduled
+250,how-to-play-retro-bowl-free-in-your-browser-tips-and-similar-games,How to Play Retro Bowl Free in Your Browser: Tips and Similar Games,2,25,2026-06-05T13:30:00.000Z,729,4,browser-games,elias,Scheduled
+251,how-to-play-drift-hunters-free-in-your-browser-tips-and-similar-games,How to Play Drift Hunters Free in Your Browser: Tips and Similar Games,2,26,2026-06-06T09:00:00.000Z,731,4,browser-games,elias,Scheduled
+252,how-to-play-moto-x3m-free-in-your-browser-tips-and-similar-games,How to Play Moto X3M Free in Your Browser: Tips and Similar Games,2,26,2026-06-06T09:30:00.000Z,733,4,browser-games,elias,Scheduled
+253,how-to-play-tiny-fishing-free-in-your-browser-tips-and-similar-games,How to Play Tiny Fishing Free in Your Browser: Tips and Similar Games,2,26,2026-06-07T10:00:00.000Z,701,4,browser-games,elias,Scheduled
+254,how-to-play-wordle-alternatives-quordle-octordle-worldle-free-in-your-browser-tips-and-similar-g,"How to Play Wordle alternatives (Quordle, Octordle, Worldle) Free in Your Browser: Tips and Similar Games",2,26,2026-06-08T10:30:00.000Z,767,4,browser-games,elias,Scheduled
+255,how-to-play-chess-free-online-free-in-your-browser-tips-and-similar-games,How to Play Chess (free online) Free in Your Browser: Tips and Similar Games,2,26,2026-06-08T11:00:00.000Z,701,4,browser-games,elias,Scheduled
+256,how-to-play-crazygames-top-games-free-in-your-browser-tips-and-similar-games,How to Play Crazygames top games Free in Your Browser: Tips and Similar Games,2,26,2026-06-09T11:30:00.000Z,730,4,browser-games,elias,Scheduled
+257,how-to-play-tetris-free-browser-versions-free-in-your-browser-tips-and-similar-games,How to Play Tetris (free browser versions) Free in Your Browser: Tips and Similar Games,2,26,2026-06-10T12:00:00.000Z,723,4,browser-games,elias,Scheduled
+258,how-to-play-flappy-bird-clones-free-in-your-browser-tips-and-similar-games,How to Play Flappy Bird clones Free in Your Browser: Tips and Similar Games,2,26,2026-06-10T12:30:00.000Z,692,3,browser-games,elias,Scheduled
+259,how-to-play-pac-man-free-browser-versions-free-in-your-browser-tips-and-similar-games,How to Play Pac-Man (free browser versions) Free in Your Browser: Tips and Similar Games,2,26,2026-06-11T13:00:00.000Z,700,4,browser-games,elias,Scheduled
+260,how-to-play-doodle-jump-free-in-your-browser-tips-and-similar-games,How to Play Doodle Jump Free in Your Browser: Tips and Similar Games,2,26,2026-06-12T13:30:00.000Z,683,3,browser-games,elias,Scheduled
+261,how-to-play-little-alchemy-2-free-in-your-browser-tips-and-similar-games,How to Play Little Alchemy 2 Free in Your Browser: Tips and Similar Games,2,27,2026-06-13T09:00:00.000Z,736,4,browser-games,elias,Scheduled
+262,how-to-play-bloxd-io-free-in-your-browser-tips-and-similar-games,How to Play Bloxd.io Free in Your Browser: Tips and Similar Games,2,27,2026-06-13T09:30:00.000Z,747,4,browser-games,elias,Scheduled
+263,how-to-play-zombs-royale-free-in-your-browser-tips-and-similar-games,How to Play Zombs Royale Free in Your Browser: Tips and Similar Games,2,27,2026-06-14T10:00:00.000Z,700,4,browser-games,elias,Scheduled
+264,how-to-play-surviv-io-style-games-free-in-your-browser-tips-and-similar-games,How to Play Surviv.io style games Free in Your Browser: Tips and Similar Games,2,27,2026-06-15T10:30:00.000Z,761,4,browser-games,elias,Scheduled
+265,how-to-play-town-of-salem-free-free-in-your-browser-tips-and-similar-games,How to Play Town of Salem (free) Free in Your Browser: Tips and Similar Games,2,27,2026-06-15T11:00:00.000Z,709,4,browser-games,elias,Scheduled
+266,how-to-play-gartic-io-free-in-your-browser-tips-and-similar-games,How to Play Gartic.io Free in Your Browser: Tips and Similar Games,2,27,2026-06-16T11:30:00.000Z,673,3,browser-games,elias,Scheduled
+267,is-forza-horizon-6-free-demos-trials-free-weekends-and-free-alternatives,"Is Forza Horizon 6 Free? Demos, Trials, Free Weekends, and Free Alternatives",2,27,2026-06-17T12:00:00.000Z,920,5,game-guides,elias,Scheduled
+268,is-marvel-s-wolverine-free-demos-trials-free-weekends-and-free-alternatives,"Is Marvel's Wolverine Free? Demos, Trials, Free Weekends, and Free Alternatives",2,27,2026-06-17T12:30:00.000Z,885,4,game-guides,elias,Scheduled
+269,is-palworld-free-demos-trials-free-weekends-and-free-alternatives,"Is Palworld Free? Demos, Trials, Free Weekends, and Free Alternatives",2,27,2026-06-18T13:00:00.000Z,896,4,game-guides,elias,Scheduled
+270,is-tomodachi-life-living-the-dream-free-demos-trials-free-weekends-and-free-alternatives,"Is Tomodachi Life: Living the Dream Free? Demos, Trials, Free Weekends, and Free Alternatives",2,27,2026-06-19T13:30:00.000Z,921,5,game-guides,elias,Scheduled
+271,is-007-first-light-free-demos-trials-free-weekends-and-free-alternatives,"Is 007 First Light Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-20T09:00:00.000Z,896,4,game-guides,elias,Scheduled
+272,is-the-legend-of-zelda-ocarina-of-time-switch-2-free-demos-trials-free-weekends-and-free-alterna,"Is The Legend of Zelda: Ocarina of Time (Switch 2) Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-20T09:30:00.000Z,976,5,game-guides,elias,Scheduled
+273,is-mina-the-hollower-free-demos-trials-free-weekends-and-free-alternatives,"Is Mina the Hollower Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-21T10:00:00.000Z,909,5,game-guides,elias,Scheduled
+274,is-castlevania-belmont-s-curse-free-demos-trials-free-weekends-and-free-alternatives,"Is Castlevania: Belmont's Curse Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-22T10:30:00.000Z,904,5,game-guides,elias,Scheduled
+275,is-elden-ring-free-demos-trials-free-weekends-and-free-alternatives,"Is Elden Ring Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-22T11:00:00.000Z,921,5,game-guides,elias,Scheduled
+276,is-cyberpunk-2077-free-demos-trials-free-weekends-and-free-alternatives,"Is Cyberpunk 2077 Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-23T11:30:00.000Z,934,5,game-guides,elias,Scheduled
+277,is-hogwarts-legacy-free-demos-trials-free-weekends-and-free-alternatives,"Is Hogwarts Legacy Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-24T12:00:00.000Z,938,5,game-guides,elias,Scheduled
+278,is-among-us-free-demos-trials-free-weekends-and-free-alternatives,"Is Among Us Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-24T12:30:00.000Z,853,4,game-guides,elias,Scheduled
+279,is-the-legend-of-zelda-tears-of-the-kingdom-free-demos-trials-free-weekends-and-free-alternative,"Is The Legend of Zelda: Tears of the Kingdom Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-25T13:00:00.000Z,967,5,game-guides,elias,Scheduled
+280,is-animal-crossing-new-horizons-free-demos-trials-free-weekends-and-free-alternatives,"Is Animal Crossing: New Horizons Free? Demos, Trials, Free Weekends, and Free Alternatives",2,28,2026-06-26T13:30:00.000Z,894,4,game-guides,elias,Scheduled
+281,is-pokemon-scarlet-and-violet-free-demos-trials-free-weekends-and-free-alternatives,"Is Pokemon Scarlet and Violet Free? Demos, Trials, Free Weekends, and Free Alternatives",2,29,2026-06-27T09:00:00.000Z,930,5,game-guides,elias,Scheduled
+282,is-it-takes-two-free-demos-trials-free-weekends-and-free-alternatives,"Is It Takes Two Free? Demos, Trials, Free Weekends, and Free Alternatives",2,29,2026-06-27T09:30:00.000Z,895,4,game-guides,elias,Scheduled
+283,is-black-myth-wukong-free-demos-trials-free-weekends-and-free-alternatives,"Is Black Myth: Wukong Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-06-28T10:00:00.000Z,947,5,game-guides,elias,Scheduled
+284,is-baldur-s-gate-3-free-demos-trials-free-weekends-and-free-alternatives,"Is Baldur's Gate 3 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-06-29T10:30:00.000Z,932,5,game-guides,elias,Scheduled
+285,is-the-witcher-3-free-demos-trials-free-weekends-and-free-alternatives,"Is The Witcher 3 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-06-29T11:00:00.000Z,948,5,game-guides,elias,Scheduled
+286,is-red-dead-redemption-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Red Dead Redemption 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-06-30T11:30:00.000Z,920,5,game-guides,elias,Scheduled
+287,is-helldivers-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Helldivers 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-07-01T12:00:00.000Z,874,4,game-guides,elias,Scheduled
+288,is-hades-free-demos-trials-free-weekends-and-free-alternatives,"Is Hades Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-07-01T12:30:00.000Z,843,4,game-guides,elias,Scheduled
+289,is-hades-ii-free-demos-trials-free-weekends-and-free-alternatives,"Is Hades II Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-07-02T13:00:00.000Z,849,4,game-guides,elias,Scheduled
+290,is-hollow-knight-free-demos-trials-free-weekends-and-free-alternatives,"Is Hollow Knight Free? Demos, Trials, Free Weekends, and Free Alternatives",3,29,2026-07-03T13:30:00.000Z,887,4,game-guides,elias,Scheduled
+291,is-hollow-knight-silksong-free-demos-trials-free-weekends-and-free-alternatives,"Is Hollow Knight: Silksong Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-04T09:00:00.000Z,900,5,game-guides,elias,Scheduled
+292,is-stardew-valley-free-demos-trials-free-weekends-and-free-alternatives,"Is Stardew Valley Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-04T09:30:00.000Z,867,4,game-guides,elias,Scheduled
+293,is-terraria-free-demos-trials-free-weekends-and-free-alternatives,"Is Terraria Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-05T10:00:00.000Z,845,4,game-guides,elias,Scheduled
+294,is-lethal-company-free-demos-trials-free-weekends-and-free-alternatives,"Is Lethal Company Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-06T10:30:00.000Z,868,4,game-guides,elias,Scheduled
+295,is-phasmophobia-free-demos-trials-free-weekends-and-free-alternatives,"Is Phasmophobia Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-06T11:00:00.000Z,855,4,game-guides,elias,Scheduled
+296,is-schedule-i-free-demos-trials-free-weekends-and-free-alternatives,"Is Schedule I Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-07T11:30:00.000Z,885,4,game-guides,elias,Scheduled
+297,is-peak-free-demos-trials-free-weekends-and-free-alternatives,"Is PEAK Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-08T12:00:00.000Z,845,4,game-guides,elias,Scheduled
+298,is-r-e-p-o-free-demos-trials-free-weekends-and-free-alternatives,"Is R.E.P.O. Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-08T12:30:00.000Z,851,4,game-guides,elias,Scheduled
+299,is-balatro-free-demos-trials-free-weekends-and-free-alternatives,"Is Balatro Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-09T13:00:00.000Z,894,4,game-guides,elias,Scheduled
+300,is-vampire-survivors-free-demos-trials-free-weekends-and-free-alternatives,"Is Vampire Survivors Free? Demos, Trials, Free Weekends, and Free Alternatives",3,30,2026-07-10T13:30:00.000Z,850,4,game-guides,elias,Scheduled
+301,is-slay-the-spire-free-demos-trials-free-weekends-and-free-alternatives,"Is Slay the Spire Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-11T09:00:00.000Z,930,5,game-guides,elias,Scheduled
+302,is-slay-the-spire-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Slay the Spire 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-11T09:30:00.000Z,932,5,game-guides,elias,Scheduled
+303,is-dave-the-diver-free-demos-trials-free-weekends-and-free-alternatives,"Is Dave the Diver Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-12T10:00:00.000Z,888,4,game-guides,elias,Scheduled
+304,is-undertale-free-demos-trials-free-weekends-and-free-alternatives,"Is Undertale Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-13T10:30:00.000Z,901,5,game-guides,elias,Scheduled
+305,is-celeste-free-demos-trials-free-weekends-and-free-alternatives,"Is Celeste Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-13T11:00:00.000Z,881,4,game-guides,elias,Scheduled
+306,is-cuphead-free-demos-trials-free-weekends-and-free-alternatives,"Is Cuphead Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-14T11:30:00.000Z,867,4,game-guides,elias,Scheduled
+307,is-subnautica-free-demos-trials-free-weekends-and-free-alternatives,"Is Subnautica Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-15T12:00:00.000Z,877,4,game-guides,elias,Scheduled
+308,is-valheim-free-demos-trials-free-weekends-and-free-alternatives,"Is Valheim Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-15T12:30:00.000Z,892,4,game-guides,elias,Scheduled
+309,is-satisfactory-free-demos-trials-free-weekends-and-free-alternatives,"Is Satisfactory Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-16T13:00:00.000Z,848,4,game-guides,elias,Scheduled
+310,is-factorio-free-demos-trials-free-weekends-and-free-alternatives,"Is Factorio Free? Demos, Trials, Free Weekends, and Free Alternatives",3,31,2026-07-17T13:30:00.000Z,847,4,game-guides,elias,Scheduled
+311,is-rimworld-free-demos-trials-free-weekends-and-free-alternatives,"Is RimWorld Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-18T09:00:00.000Z,851,4,game-guides,elias,Scheduled
+312,is-cities-skylines-free-demos-trials-free-weekends-and-free-alternatives,"Is Cities: Skylines Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-18T09:30:00.000Z,867,4,game-guides,elias,Scheduled
+313,is-civilization-vi-free-demos-trials-free-weekends-and-free-alternatives,"Is Civilization VI Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-19T10:00:00.000Z,891,4,game-guides,elias,Scheduled
+314,is-civilization-vii-free-demos-trials-free-weekends-and-free-alternatives,"Is Civilization VII Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-20T10:30:00.000Z,883,4,game-guides,elias,Scheduled
+315,is-age-of-empires-ii-definitive-edition-free-demos-trials-free-weekends-and-free-alternatives,"Is Age of Empires II: Definitive Edition Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-20T11:00:00.000Z,943,5,game-guides,elias,Scheduled
+316,is-age-of-empires-iv-free-demos-trials-free-weekends-and-free-alternatives,"Is Age of Empires IV Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-21T11:30:00.000Z,919,5,game-guides,elias,Scheduled
+317,is-age-of-mythology-retold-free-demos-trials-free-weekends-and-free-alternatives,"Is Age of Mythology: Retold Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-22T12:00:00.000Z,921,5,game-guides,elias,Scheduled
+318,is-starcraft-ii-free-demos-trials-free-weekends-and-free-alternatives,"Is StarCraft II Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-22T12:30:00.000Z,871,4,game-guides,elias,Scheduled
+319,is-total-war-warhammer-iii-free-demos-trials-free-weekends-and-free-alternatives,"Is Total War: Warhammer III Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-23T13:00:00.000Z,932,5,game-guides,elias,Scheduled
+320,is-crusader-kings-iii-free-demos-trials-free-weekends-and-free-alternatives,"Is Crusader Kings III Free? Demos, Trials, Free Weekends, and Free Alternatives",3,32,2026-07-24T13:30:00.000Z,913,5,game-guides,elias,Scheduled
+321,is-hearts-of-iron-iv-free-demos-trials-free-weekends-and-free-alternatives,"Is Hearts of Iron IV Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-25T09:00:00.000Z,922,5,game-guides,elias,Scheduled
+322,is-stellaris-free-demos-trials-free-weekends-and-free-alternatives,"Is Stellaris Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-25T09:30:00.000Z,882,4,game-guides,elias,Scheduled
+323,is-football-manager-2026-free-demos-trials-free-weekends-and-free-alternatives,"Is Football Manager 2026 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-26T10:00:00.000Z,915,5,game-guides,elias,Scheduled
+324,is-madden-nfl-26-free-demos-trials-free-weekends-and-free-alternatives,"Is Madden NFL 26 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-27T10:30:00.000Z,923,5,game-guides,elias,Scheduled
+325,is-nba-2k26-free-demos-trials-free-weekends-and-free-alternatives,"Is NBA 2K26 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-27T11:00:00.000Z,913,5,game-guides,elias,Scheduled
+326,is-forza-horizon-5-free-demos-trials-free-weekends-and-free-alternatives,"Is Forza Horizon 5 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-28T11:30:00.000Z,919,5,game-guides,elias,Scheduled
+327,is-gran-turismo-7-free-demos-trials-free-weekends-and-free-alternatives,"Is Gran Turismo 7 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-29T12:00:00.000Z,922,5,game-guides,elias,Scheduled
+328,is-mario-kart-world-free-demos-trials-free-weekends-and-free-alternatives,"Is Mario Kart World Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-29T12:30:00.000Z,914,5,game-guides,elias,Scheduled
+329,is-super-mario-odyssey-free-demos-trials-free-weekends-and-free-alternatives,"Is Super Mario Odyssey Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-30T13:00:00.000Z,902,5,game-guides,elias,Scheduled
+330,is-the-legend-of-zelda-breath-of-the-wild-free-demos-trials-free-weekends-and-free-alternatives,"Is The Legend of Zelda: Breath of the Wild Free? Demos, Trials, Free Weekends, and Free Alternatives",3,33,2026-07-31T13:30:00.000Z,959,5,game-guides,elias,Scheduled
+331,is-pokemon-legends-z-a-free-demos-trials-free-weekends-and-free-alternatives,"Is Pokemon Legends: Z-A Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-01T09:00:00.000Z,929,5,game-guides,elias,Scheduled
+332,is-super-smash-bros-ultimate-free-demos-trials-free-weekends-and-free-alternatives,"Is Super Smash Bros. Ultimate Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-01T09:30:00.000Z,918,5,game-guides,elias,Scheduled
+333,is-splatoon-3-free-demos-trials-free-weekends-and-free-alternatives,"Is Splatoon 3 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-02T10:00:00.000Z,867,4,game-guides,elias,Scheduled
+334,is-metroid-prime-4-free-demos-trials-free-weekends-and-free-alternatives,"Is Metroid Prime 4 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-03T10:30:00.000Z,897,4,game-guides,elias,Scheduled
+335,is-kirby-air-riders-free-demos-trials-free-weekends-and-free-alternatives,"Is Kirby Air Riders Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-03T11:00:00.000Z,911,5,game-guides,elias,Scheduled
+336,is-donkey-kong-bananza-free-demos-trials-free-weekends-and-free-alternatives,"Is Donkey Kong Bananza Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-04T11:30:00.000Z,909,5,game-guides,elias,Scheduled
+337,is-god-of-war-ragnarok-free-demos-trials-free-weekends-and-free-alternatives,"Is God of War Ragnarok Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-05T12:00:00.000Z,908,5,game-guides,elias,Scheduled
+338,is-marvel-s-spider-man-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Marvel's Spider-Man 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-05T12:30:00.000Z,894,4,game-guides,elias,Scheduled
+339,is-the-last-of-us-part-ii-free-demos-trials-free-weekends-and-free-alternatives,"Is The Last of Us Part II Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-06T13:00:00.000Z,977,5,game-guides,elias,Scheduled
+340,is-horizon-forbidden-west-free-demos-trials-free-weekends-and-free-alternatives,"Is Horizon Forbidden West Free? Demos, Trials, Free Weekends, and Free Alternatives",3,34,2026-08-07T13:30:00.000Z,945,5,game-guides,elias,Scheduled
+341,is-ghost-of-yotei-free-demos-trials-free-weekends-and-free-alternatives,"Is Ghost of Yotei Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-08T09:00:00.000Z,903,5,game-guides,elias,Scheduled
+342,is-death-stranding-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Death Stranding 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-08T09:30:00.000Z,887,4,game-guides,elias,Scheduled
+343,is-demon-s-souls-free-demos-trials-free-weekends-and-free-alternatives,"Is Demon's Souls Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-09T10:00:00.000Z,919,5,game-guides,elias,Scheduled
+344,is-bloodborne-free-demos-trials-free-weekends-and-free-alternatives,"Is Bloodborne Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-10T10:30:00.000Z,898,4,game-guides,elias,Scheduled
+345,is-dark-souls-iii-free-demos-trials-free-weekends-and-free-alternatives,"Is Dark Souls III Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-10T11:00:00.000Z,931,5,game-guides,elias,Scheduled
+346,is-sekiro-shadows-die-twice-free-demos-trials-free-weekends-and-free-alternatives,"Is Sekiro: Shadows Die Twice Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-11T11:30:00.000Z,894,4,game-guides,elias,Scheduled
+347,is-lies-of-p-free-demos-trials-free-weekends-and-free-alternatives,"Is Lies of P Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-12T12:00:00.000Z,931,5,game-guides,elias,Scheduled
+348,is-monster-hunter-wilds-free-demos-trials-free-weekends-and-free-alternatives,"Is Monster Hunter Wilds Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-12T12:30:00.000Z,943,5,game-guides,elias,Scheduled
+349,is-monster-hunter-world-free-demos-trials-free-weekends-and-free-alternatives,"Is Monster Hunter World Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-13T13:00:00.000Z,939,5,game-guides,elias,Scheduled
+350,is-resident-evil-4-remake-free-demos-trials-free-weekends-and-free-alternatives,"Is Resident Evil 4 Remake Free? Demos, Trials, Free Weekends, and Free Alternatives",3,35,2026-08-14T13:30:00.000Z,951,5,game-guides,elias,Scheduled
+351,is-resident-evil-requiem-free-demos-trials-free-weekends-and-free-alternatives,"Is Resident Evil Requiem Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-15T09:00:00.000Z,940,5,game-guides,elias,Scheduled
+352,is-silent-hill-f-free-demos-trials-free-weekends-and-free-alternatives,"Is Silent Hill f Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-15T09:30:00.000Z,936,5,game-guides,elias,Scheduled
+353,is-alan-wake-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Alan Wake 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-16T10:00:00.000Z,933,5,game-guides,elias,Scheduled
+354,is-control-free-demos-trials-free-weekends-and-free-alternatives,"Is Control Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-17T10:30:00.000Z,842,4,game-guides,elias,Scheduled
+355,is-dead-space-remake-free-demos-trials-free-weekends-and-free-alternatives,"Is Dead Space Remake Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-17T11:00:00.000Z,934,5,game-guides,elias,Scheduled
+356,is-doom-the-dark-ages-free-demos-trials-free-weekends-and-free-alternatives,"Is Doom: The Dark Ages Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-18T11:30:00.000Z,990,5,game-guides,elias,Scheduled
+357,is-doom-eternal-free-demos-trials-free-weekends-and-free-alternatives,"Is Doom Eternal Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-19T12:00:00.000Z,972,5,game-guides,elias,Scheduled
+358,is-call-of-duty-black-ops-7-free-demos-trials-free-weekends-and-free-alternatives,"Is Call of Duty: Black Ops 7 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-19T12:30:00.000Z,1018,5,game-guides,elias,Scheduled
+359,is-borderlands-4-free-demos-trials-free-weekends-and-free-alternatives,"Is Borderlands 4 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-20T13:00:00.000Z,877,4,game-guides,elias,Scheduled
+360,is-mafia-the-old-country-free-demos-trials-free-weekends-and-free-alternatives,"Is Mafia: The Old Country Free? Demos, Trials, Free Weekends, and Free Alternatives",3,36,2026-08-21T13:30:00.000Z,927,5,game-guides,elias,Scheduled
+361,is-assassin-s-creed-shadows-free-demos-trials-free-weekends-and-free-alternatives,"Is Assassin's Creed Shadows Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-22T09:00:00.000Z,942,5,game-guides,elias,Scheduled
+362,is-assassin-s-creed-odyssey-free-demos-trials-free-weekends-and-free-alternatives,"Is Assassin's Creed Odyssey Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-22T09:30:00.000Z,940,5,game-guides,elias,Scheduled
+363,is-far-cry-6-free-demos-trials-free-weekends-and-free-alternatives,"Is Far Cry 6 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-23T10:00:00.000Z,982,5,game-guides,elias,Scheduled
+364,is-the-elder-scrolls-v-skyrim-free-demos-trials-free-weekends-and-free-alternatives,"Is The Elder Scrolls V: Skyrim Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-24T10:30:00.000Z,945,5,game-guides,elias,Scheduled
+365,is-fallout-4-free-demos-trials-free-weekends-and-free-alternatives,"Is Fallout 4 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-24T11:00:00.000Z,904,5,game-guides,elias,Scheduled
+366,is-fallout-76-free-demos-trials-free-weekends-and-free-alternatives,"Is Fallout 76 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-25T11:30:00.000Z,915,5,game-guides,elias,Scheduled
+367,is-starfield-free-demos-trials-free-weekends-and-free-alternatives,"Is Starfield Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-26T12:00:00.000Z,894,4,game-guides,elias,Scheduled
+368,is-the-elder-scrolls-iv-oblivion-remastered-free-demos-trials-free-weekends-and-free-alternative,"Is The Elder Scrolls IV: Oblivion Remastered Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-26T12:30:00.000Z,961,5,game-guides,elias,Scheduled
+369,is-mass-effect-legendary-edition-free-demos-trials-free-weekends-and-free-alternatives,"Is Mass Effect Legendary Edition Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-27T13:00:00.000Z,968,5,game-guides,elias,Scheduled
+370,is-dragon-age-the-veilguard-free-demos-trials-free-weekends-and-free-alternatives,"Is Dragon Age: The Veilguard Free? Demos, Trials, Free Weekends, and Free Alternatives",3,37,2026-08-28T13:30:00.000Z,963,5,game-guides,elias,Scheduled
+371,is-kingdom-come-deliverance-ii-free-demos-trials-free-weekends-and-free-alternatives,"Is Kingdom Come: Deliverance II Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-08-29T09:00:00.000Z,954,5,game-guides,elias,Scheduled
+372,is-sea-of-thieves-free-demos-trials-free-weekends-and-free-alternatives,"Is Sea of Thieves Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-08-29T09:30:00.000Z,887,4,game-guides,elias,Scheduled
+373,is-rust-free-demos-trials-free-weekends-and-free-alternatives,"Is Rust Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-08-30T10:00:00.000Z,885,4,game-guides,elias,Scheduled
+374,is-ark-survival-ascended-free-demos-trials-free-weekends-and-free-alternatives,"Is ARK: Survival Ascended Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-08-31T10:30:00.000Z,923,5,game-guides,elias,Scheduled
+375,is-7-days-to-die-free-demos-trials-free-weekends-and-free-alternatives,"Is 7 Days to Die Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-08-31T11:00:00.000Z,943,5,game-guides,elias,Scheduled
+376,is-dayz-free-demos-trials-free-weekends-and-free-alternatives,"Is DayZ Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-09-01T11:30:00.000Z,889,4,game-guides,elias,Scheduled
+377,is-project-zomboid-free-demos-trials-free-weekends-and-free-alternatives,"Is Project Zomboid Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-09-02T12:00:00.000Z,914,5,game-guides,elias,Scheduled
+378,is-the-forest-free-demos-trials-free-weekends-and-free-alternatives,"Is The Forest Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-09-02T12:30:00.000Z,919,5,game-guides,elias,Scheduled
+379,is-sons-of-the-forest-free-demos-trials-free-weekends-and-free-alternatives,"Is Sons of the Forest Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-09-03T13:00:00.000Z,937,5,game-guides,elias,Scheduled
+380,is-raft-free-demos-trials-free-weekends-and-free-alternatives,"Is Raft Free? Demos, Trials, Free Weekends, and Free Alternatives",3,38,2026-09-04T13:30:00.000Z,873,4,game-guides,elias,Scheduled
+381,is-don-t-starve-together-free-demos-trials-free-weekends-and-free-alternatives,"Is Don't Starve Together Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-05T09:00:00.000Z,929,5,game-guides,elias,Scheduled
+382,is-core-keeper-free-demos-trials-free-weekends-and-free-alternatives,"Is Core Keeper Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-05T09:30:00.000Z,896,4,game-guides,elias,Scheduled
+383,is-grounded-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Grounded 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-06T10:00:00.000Z,904,5,game-guides,elias,Scheduled
+384,is-enshrouded-free-demos-trials-free-weekends-and-free-alternatives,"Is Enshrouded Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-07T10:30:00.000Z,884,4,game-guides,elias,Scheduled
+385,is-dead-by-daylight-free-demos-trials-free-weekends-and-free-alternatives,"Is Dead by Daylight Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-07T11:00:00.000Z,895,4,game-guides,elias,Scheduled
+386,is-left-4-dead-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Left 4 Dead 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-08T11:30:00.000Z,906,5,game-guides,elias,Scheduled
+387,is-back-4-blood-free-demos-trials-free-weekends-and-free-alternatives,"Is Back 4 Blood Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-09T12:00:00.000Z,901,5,game-guides,elias,Scheduled
+388,is-deep-rock-galactic-free-demos-trials-free-weekends-and-free-alternatives,"Is Deep Rock Galactic Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-09T12:30:00.000Z,899,4,game-guides,elias,Scheduled
+389,is-risk-of-rain-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Risk of Rain 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-10T13:00:00.000Z,921,5,game-guides,elias,Scheduled
+390,is-overcooked-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Overcooked! 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,39,2026-09-11T13:30:00.000Z,865,4,game-guides,elias,Scheduled
+391,is-human-fall-flat-free-demos-trials-free-weekends-and-free-alternatives,"Is Human Fall Flat Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-12T09:00:00.000Z,921,5,game-guides,elias,Scheduled
+392,is-goat-simulator-3-free-demos-trials-free-weekends-and-free-alternatives,"Is Goat Simulator 3 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-12T09:30:00.000Z,879,4,game-guides,elias,Scheduled
+393,is-portal-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Portal 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-13T10:00:00.000Z,875,4,game-guides,elias,Scheduled
+394,is-half-life-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Half-Life 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-14T10:30:00.000Z,946,5,game-guides,elias,Scheduled
+395,is-half-life-alyx-free-demos-trials-free-weekends-and-free-alternatives,"Is Half-Life: Alyx Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-14T11:00:00.000Z,957,5,game-guides,elias,Scheduled
+396,is-fallout-new-vegas-free-demos-trials-free-weekends-and-free-alternatives,"Is Fallout: New Vegas Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-15T11:30:00.000Z,934,5,game-guides,elias,Scheduled
+397,is-persona-5-royal-free-demos-trials-free-weekends-and-free-alternatives,"Is Persona 5 Royal Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-16T12:00:00.000Z,933,5,game-guides,elias,Scheduled
+398,is-final-fantasy-vii-remake-free-demos-trials-free-weekends-and-free-alternatives,"Is Final Fantasy VII Remake Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-16T12:30:00.000Z,961,5,game-guides,elias,Scheduled
+399,is-final-fantasy-vii-rebirth-free-demos-trials-free-weekends-and-free-alternatives,"Is Final Fantasy VII Rebirth Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-17T13:00:00.000Z,967,5,game-guides,elias,Scheduled
+400,is-final-fantasy-xvi-free-demos-trials-free-weekends-and-free-alternatives,"Is Final Fantasy XVI Free? Demos, Trials, Free Weekends, and Free Alternatives",3,40,2026-09-18T13:30:00.000Z,945,5,game-guides,elias,Scheduled
+401,is-dragon-quest-xi-s-free-demos-trials-free-weekends-and-free-alternatives,"Is Dragon Quest XI S Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-19T09:00:00.000Z,965,5,game-guides,elias,Scheduled
+402,is-kingdom-hearts-iii-free-demos-trials-free-weekends-and-free-alternatives,"Is Kingdom Hearts III Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-19T09:30:00.000Z,948,5,game-guides,elias,Scheduled
+403,is-tekken-8-free-demos-trials-free-weekends-and-free-alternatives,"Is Tekken 8 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-20T10:00:00.000Z,895,4,game-guides,elias,Scheduled
+404,is-street-fighter-6-free-demos-trials-free-weekends-and-free-alternatives,"Is Street Fighter 6 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-21T10:30:00.000Z,913,5,game-guides,elias,Scheduled
+405,is-mortal-kombat-1-free-demos-trials-free-weekends-and-free-alternatives,"Is Mortal Kombat 1 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-21T11:00:00.000Z,912,5,game-guides,elias,Scheduled
+406,is-hunt-showdown-1896-free-demos-trials-free-weekends-and-free-alternatives,"Is Hunt: Showdown 1896 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-22T11:30:00.000Z,978,5,game-guides,elias,Scheduled
+407,is-escape-from-tarkov-free-demos-trials-free-weekends-and-free-alternatives,"Is Escape from Tarkov Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-23T12:00:00.000Z,887,4,game-guides,elias,Scheduled
+408,is-rainbow-six-siege-free-demos-trials-free-weekends-and-free-alternatives,"Is Rainbow Six Siege Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-23T12:30:00.000Z,966,5,game-guides,elias,Scheduled
+409,is-counter-strike-global-offensive-legacy-free-demos-trials-free-weekends-and-free-alternatives,"Is Counter-Strike: Global Offensive (legacy) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-24T13:00:00.000Z,1000,5,game-guides,elias,Scheduled
+410,is-sid-meier-s-civilization-vi-mobile-free-demos-trials-free-weekends-and-free-alternatives,"Is Sid Meier's Civilization VI mobile Free? Demos, Trials, Free Weekends, and Free Alternatives",3,41,2026-09-25T13:30:00.000Z,918,5,game-guides,elias,Scheduled
+411,is-cult-of-the-lamb-free-demos-trials-free-weekends-and-free-alternatives,"Is Cult of the Lamb Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-26T09:00:00.000Z,916,5,game-guides,elias,Scheduled
+412,is-hi-fi-rush-free-demos-trials-free-weekends-and-free-alternatives,"Is Hi-Fi Rush Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-26T09:30:00.000Z,868,4,game-guides,elias,Scheduled
+413,is-sifu-free-demos-trials-free-weekends-and-free-alternatives,"Is Sifu Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-27T10:00:00.000Z,841,4,game-guides,elias,Scheduled
+414,is-ghostrunner-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Ghostrunner 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-28T10:30:00.000Z,872,4,game-guides,elias,Scheduled
+415,is-inscryption-free-demos-trials-free-weekends-and-free-alternatives,"Is Inscryption Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-28T11:00:00.000Z,905,5,game-guides,elias,Scheduled
+416,is-outer-wilds-free-demos-trials-free-weekends-and-free-alternatives,"Is Outer Wilds Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-29T11:30:00.000Z,865,4,game-guides,elias,Scheduled
+417,is-disco-elysium-free-demos-trials-free-weekends-and-free-alternatives,"Is Disco Elysium Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-30T12:00:00.000Z,915,5,game-guides,elias,Scheduled
+418,is-return-of-the-obra-dinn-free-demos-trials-free-weekends-and-free-alternatives,"Is Return of the Obra Dinn Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-09-30T12:30:00.000Z,949,5,game-guides,elias,Scheduled
+419,is-papers-please-free-demos-trials-free-weekends-and-free-alternatives,"Is Papers, Please Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-10-01T13:00:00.000Z,895,4,game-guides,elias,Scheduled
+420,is-untitled-goose-game-free-demos-trials-free-weekends-and-free-alternatives,"Is Untitled Goose Game Free? Demos, Trials, Free Weekends, and Free Alternatives",3,42,2026-10-02T13:30:00.000Z,916,5,game-guides,elias,Scheduled
+421,is-spiritfarer-free-demos-trials-free-weekends-and-free-alternatives,"Is Spiritfarer Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-03T09:00:00.000Z,836,4,game-guides,elias,Scheduled
+422,is-ori-and-the-will-of-the-wisps-free-demos-trials-free-weekends-and-free-alternatives,"Is Ori and the Will of the Wisps Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-03T09:30:00.000Z,968,5,game-guides,elias,Scheduled
+423,is-cyberpunk-2077-phantom-liberty-free-demos-trials-free-weekends-and-free-alternatives,"Is Cyberpunk 2077: Phantom Liberty Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-04T10:00:00.000Z,972,5,game-guides,elias,Scheduled
+424,is-blasphemous-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Blasphemous 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-05T10:30:00.000Z,901,5,game-guides,elias,Scheduled
+425,is-dead-cells-free-demos-trials-free-weekends-and-free-alternatives,"Is Dead Cells Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-05T11:00:00.000Z,865,4,game-guides,elias,Scheduled
+426,is-noita-free-demos-trials-free-weekends-and-free-alternatives,"Is Noita Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-06T11:30:00.000Z,838,4,game-guides,elias,Scheduled
+427,is-slime-rancher-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Slime Rancher 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-07T12:00:00.000Z,914,5,game-guides,elias,Scheduled
+428,is-powerwash-simulator-free-demos-trials-free-weekends-and-free-alternatives,"Is PowerWash Simulator Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-07T12:30:00.000Z,873,4,game-guides,elias,Scheduled
+429,is-euro-truck-simulator-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Euro Truck Simulator 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-08T13:00:00.000Z,930,5,game-guides,elias,Scheduled
+430,is-farming-simulator-25-free-demos-trials-free-weekends-and-free-alternatives,"Is Farming Simulator 25 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,43,2026-10-09T13:30:00.000Z,904,5,game-guides,elias,Scheduled
+431,is-microsoft-flight-simulator-2024-free-demos-trials-free-weekends-and-free-alternatives,"Is Microsoft Flight Simulator 2024 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-10T09:00:00.000Z,928,5,game-guides,elias,Scheduled
+432,is-the-sims-4-free-base-game-free-demos-trials-free-weekends-and-free-alternatives,"Is The Sims 4 (free base game) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-10T09:30:00.000Z,934,5,game-guides,elias,Scheduled
+433,is-planet-zoo-free-demos-trials-free-weekends-and-free-alternatives,"Is Planet Zoo Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-11T10:00:00.000Z,881,4,game-guides,elias,Scheduled
+434,is-planet-coaster-free-demos-trials-free-weekends-and-free-alternatives,"Is Planet Coaster Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-12T10:30:00.000Z,875,4,game-guides,elias,Scheduled
+435,is-two-point-hospital-free-demos-trials-free-weekends-and-free-alternatives,"Is Two Point Hospital Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-12T11:00:00.000Z,908,5,game-guides,elias,Scheduled
+436,is-anno-1800-free-demos-trials-free-weekends-and-free-alternatives,"Is Anno 1800 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-13T11:30:00.000Z,879,4,game-guides,elias,Scheduled
+437,is-frostpunk-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Frostpunk 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-14T12:00:00.000Z,880,4,game-guides,elias,Scheduled
+438,is-manor-lords-free-demos-trials-free-weekends-and-free-alternatives,"Is Manor Lords Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-14T12:30:00.000Z,867,4,game-guides,elias,Scheduled
+439,is-bloons-td-6-free-demos-trials-free-weekends-and-free-alternatives,"Is Bloons TD 6 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-15T13:00:00.000Z,907,5,game-guides,elias,Scheduled
+440,is-plants-vs-zombies-original-free-demos-trials-free-weekends-and-free-alternatives,"Is Plants vs. Zombies (original) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,44,2026-10-16T13:30:00.000Z,932,5,game-guides,elias,Scheduled
+441,is-need-for-speed-unbound-free-demos-trials-free-weekends-and-free-alternatives,"Is Need for Speed Unbound Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-17T09:00:00.000Z,951,5,game-guides,elias,Scheduled
+442,is-assetto-corsa-free-demos-trials-free-weekends-and-free-alternatives,"Is Assetto Corsa Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-17T09:30:00.000Z,890,4,game-guides,elias,Scheduled
+443,is-gran-turismo-sport-legacy-free-demos-trials-free-weekends-and-free-alternatives,"Is Gran Turismo Sport (legacy) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-18T10:00:00.000Z,948,5,game-guides,elias,Scheduled
+444,is-lego-fortnite-odyssey-see-fortnite-free-what-you-get-what-costs-and-how-to-start,"Is Lego Fortnite Odyssey (see Fortnite) Free? What You Get, What Costs, and How to Start",3,45,2026-10-19T10:30:00.000Z,1098,5,game-guides,elias,Scheduled
+445,is-lego-horizon-adventures-free-demos-trials-free-weekends-and-free-alternatives,"Is Lego Horizon Adventures Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-19T11:00:00.000Z,886,4,game-guides,elias,Scheduled
+446,is-lego-star-wars-the-skywalker-saga-free-demos-trials-free-weekends-and-free-alternatives,"Is Lego Star Wars: The Skywalker Saga Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-20T11:30:00.000Z,971,5,game-guides,elias,Scheduled
+447,is-star-wars-outlaws-free-demos-trials-free-weekends-and-free-alternatives,"Is Star Wars Outlaws Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-21T12:00:00.000Z,897,4,game-guides,elias,Scheduled
+448,is-star-wars-jedi-survivor-free-demos-trials-free-weekends-and-free-alternatives,"Is Star Wars Jedi: Survivor Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-21T12:30:00.000Z,927,5,game-guides,elias,Scheduled
+449,is-marvel-s-midnight-suns-free-demos-trials-free-weekends-and-free-alternatives,"Is Marvel's Midnight Suns Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-22T13:00:00.000Z,893,4,game-guides,elias,Scheduled
+450,is-xcom-2-free-demos-trials-free-weekends-and-free-alternatives,"Is XCOM 2 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,45,2026-10-23T13:30:00.000Z,865,4,game-guides,elias,Scheduled
+451,is-fire-emblem-three-houses-free-demos-trials-free-weekends-and-free-alternatives,"Is Fire Emblem: Three Houses Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-24T09:00:00.000Z,915,5,game-guides,elias,Scheduled
+452,is-xenoblade-chronicles-3-free-demos-trials-free-weekends-and-free-alternatives,"Is Xenoblade Chronicles 3 Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-24T09:30:00.000Z,934,5,game-guides,elias,Scheduled
+453,is-octopath-traveler-ii-free-demos-trials-free-weekends-and-free-alternatives,"Is Octopath Traveler II Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-25T10:00:00.000Z,946,5,game-guides,elias,Scheduled
+454,is-persona-3-reload-free-demos-trials-free-weekends-and-free-alternatives,"Is Persona 3 Reload Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-26T10:30:00.000Z,930,5,game-guides,elias,Scheduled
+455,is-metaphor-refantazio-free-demos-trials-free-weekends-and-free-alternatives,"Is Metaphor: ReFantazio Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-26T11:00:00.000Z,902,5,game-guides,elias,Scheduled
+456,is-yakuza-like-a-dragon-free-demos-trials-free-weekends-and-free-alternatives,"Is Yakuza: Like a Dragon Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-27T11:30:00.000Z,970,5,game-guides,elias,Scheduled
+457,is-like-a-dragon-infinite-wealth-free-demos-trials-free-weekends-and-free-alternatives,"Is Like a Dragon: Infinite Wealth Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-28T12:00:00.000Z,986,5,game-guides,elias,Scheduled
+458,is-stray-free-demos-trials-free-weekends-and-free-alternatives,"Is Stray Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-28T12:30:00.000Z,832,4,game-guides,elias,Scheduled
+459,is-little-nightmares-iii-free-demos-trials-free-weekends-and-free-alternatives,"Is Little Nightmares III Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-29T13:00:00.000Z,912,5,game-guides,elias,Scheduled
+460,is-hogwarts-legacy-switch-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Hogwarts Legacy (Switch 2) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,46,2026-10-30T13:30:00.000Z,970,5,game-guides,elias,Scheduled
+461,is-cyberpunk-2077-switch-2-free-demos-trials-free-weekends-and-free-alternatives,"Is Cyberpunk 2077 (Switch 2) Free? Demos, Trials, Free Weekends, and Free Alternatives",3,47,2026-10-31T09:00:00.000Z,971,5,game-guides,elias,Scheduled
+462,is-pokemon-champions-free-demos-trials-free-weekends-and-free-alternatives,"Is Pokemon Champions Free? Demos, Trials, Free Weekends, and Free Alternatives",3,47,2026-10-31T09:30:00.000Z,901,5,game-guides,elias,Scheduled
+463,0-a-d-what-it-is-how-to-get-it-free-and-beginner-tips,"0 A.D.: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-01T10:00:00.000Z,759,4,open-source,elias,Scheduled
+464,openttd-what-it-is-how-to-get-it-free-and-beginner-tips,"OpenTTD: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-02T10:30:00.000Z,763,4,open-source,elias,Scheduled
+465,mindustry-what-it-is-how-to-get-it-free-and-beginner-tips,"Mindustry: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-02T11:00:00.000Z,742,4,open-source,elias,Scheduled
+466,luanti-minetest-what-it-is-how-to-get-it-free-and-beginner-tips,"Luanti (Minetest): What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-03T11:30:00.000Z,757,4,open-source,elias,Scheduled
+467,supertuxkart-what-it-is-how-to-get-it-free-and-beginner-tips,"SuperTuxKart: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-04T12:00:00.000Z,786,4,open-source,elias,Scheduled
+468,the-battle-for-wesnoth-what-it-is-how-to-get-it-free-and-beginner-tips,"The Battle for Wesnoth: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-04T12:30:00.000Z,810,4,open-source,elias,Scheduled
+469,veloren-what-it-is-how-to-get-it-free-and-beginner-tips,"Veloren: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-05T13:00:00.000Z,816,4,open-source,elias,Scheduled
+470,cataclysm-dark-days-ahead-what-it-is-how-to-get-it-free-and-beginner-tips,"Cataclysm: Dark Days Ahead: What It Is, How to Get It Free, and Beginner Tips",3,47,2026-11-06T13:30:00.000Z,842,4,open-source,elias,Scheduled
+471,beyond-all-reason-what-it-is-how-to-get-it-free-and-beginner-tips,"Beyond All Reason: What It Is, How to Get It Free, and Beginner Tips",3,48,2026-11-07T09:00:00.000Z,769,4,open-source,elias,Scheduled
+472,deltarune-chapter-1-free-demo-what-it-is-how-to-get-it-free-and-beginner-tips,"Deltarune Chapter 1 (free demo): What It Is, How to Get It Free, and Beginner Tips",3,48,2026-11-07T09:30:00.000Z,843,4,open-source,elias,Scheduled
+473,steam-next-fest-demos-guide-what-it-is-how-to-get-it-free-and-beginner-tips,"Steam Next Fest demos guide: What It Is, How to Get It Free, and Beginner Tips",3,48,2026-11-08T10:00:00.000Z,803,4,open-source,elias,Scheduled
+474,itch-io-top-free-games-what-it-is-how-to-get-it-free-and-beginner-tips,"itch.io top free games: What It Is, How to Get It Free, and Beginner Tips",3,48,2026-11-09T10:30:00.000Z,788,4,open-source,elias,Scheduled
+475,openra-what-it-is-how-to-get-it-free-and-beginner-tips,"OpenRA: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-09T11:00:00.000Z,751,4,open-source,elias,Scheduled
+476,endless-sky-what-it-is-how-to-get-it-free-and-beginner-tips,"Endless Sky: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-10T11:30:00.000Z,767,4,open-source,elias,Scheduled
+477,freeciv-what-it-is-how-to-get-it-free-and-beginner-tips,"Freeciv: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-11T12:00:00.000Z,769,4,open-source,elias,Scheduled
+478,xonotic-what-it-is-how-to-get-it-free-and-beginner-tips,"Xonotic: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-11T12:30:00.000Z,873,4,open-source,elias,Scheduled
+479,teeworlds-what-it-is-how-to-get-it-free-and-beginner-tips,"Teeworlds: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-12T13:00:00.000Z,748,4,open-source,elias,Scheduled
+480,warzone-2100-what-it-is-how-to-get-it-free-and-beginner-tips,"Warzone 2100: What It Is, How to Get It Free, and Beginner Tips",4,48,2026-11-13T13:30:00.000Z,762,4,open-source,elias,Scheduled
+481,widelands-what-it-is-how-to-get-it-free-and-beginner-tips,"Widelands: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-14T09:00:00.000Z,734,4,open-source,elias,Scheduled
+482,hedgewars-what-it-is-how-to-get-it-free-and-beginner-tips,"Hedgewars: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-14T09:30:00.000Z,719,4,open-source,elias,Scheduled
+483,unciv-what-it-is-how-to-get-it-free-and-beginner-tips,"Unciv: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-15T10:00:00.000Z,773,4,open-source,elias,Scheduled
+484,shattered-pixel-dungeon-what-it-is-how-to-get-it-free-and-beginner-tips,"Shattered Pixel Dungeon: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-16T10:30:00.000Z,759,4,open-source,elias,Scheduled
+485,brogue-ce-what-it-is-how-to-get-it-free-and-beginner-tips,"Brogue CE: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-16T11:00:00.000Z,748,4,open-source,elias,Scheduled
+486,dungeon-crawl-stone-soup-what-it-is-how-to-get-it-free-and-beginner-tips,"Dungeon Crawl Stone Soup: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-17T11:30:00.000Z,770,4,open-source,elias,Scheduled
+487,nethack-what-it-is-how-to-get-it-free-and-beginner-tips,"NetHack: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-18T12:00:00.000Z,739,4,open-source,elias,Scheduled
+488,openmw-what-it-is-how-to-get-it-free-and-beginner-tips,"OpenMW: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-18T12:30:00.000Z,840,4,open-source,elias,Scheduled
+489,openrct2-what-it-is-how-to-get-it-free-and-beginner-tips,"OpenRCT2: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-19T13:00:00.000Z,764,4,open-source,elias,Scheduled
+490,freedoom-what-it-is-how-to-get-it-free-and-beginner-tips,"Freedoom: What It Is, How to Get It Free, and Beginner Tips",4,49,2026-11-20T13:30:00.000Z,868,4,open-source,elias,Scheduled
+491,gzdoom-what-it-is-how-to-get-it-free-and-beginner-tips,"GZDoom: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-21T09:00:00.000Z,884,4,open-source,elias,Scheduled
+492,devilutionx-what-it-is-how-to-get-it-free-and-beginner-tips,"DevilutionX: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-21T09:30:00.000Z,840,4,open-source,elias,Scheduled
+493,pioneer-space-sim-what-it-is-how-to-get-it-free-and-beginner-tips,"Pioneer Space Sim: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-22T10:00:00.000Z,773,4,open-source,elias,Scheduled
+494,naev-what-it-is-how-to-get-it-free-and-beginner-tips,"Naev: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-23T10:30:00.000Z,742,4,open-source,elias,Scheduled
+495,space-station-14-what-it-is-how-to-get-it-free-and-beginner-tips,"Space Station 14: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-23T11:00:00.000Z,763,4,open-source,elias,Scheduled
+496,red-eclipse-what-it-is-how-to-get-it-free-and-beginner-tips,"Red Eclipse: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-24T11:30:00.000Z,871,4,open-source,elias,Scheduled
+497,openarena-what-it-is-how-to-get-it-free-and-beginner-tips,"OpenArena: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-25T12:00:00.000Z,858,4,open-source,elias,Scheduled
+498,urban-terror-what-it-is-how-to-get-it-free-and-beginner-tips,"Urban Terror: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-25T12:30:00.000Z,865,4,open-source,elias,Scheduled
+499,armagetron-advanced-what-it-is-how-to-get-it-free-and-beginner-tips,"Armagetron Advanced: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-26T13:00:00.000Z,742,4,open-source,elias,Scheduled
+500,frozen-bubble-what-it-is-how-to-get-it-free-and-beginner-tips,"Frozen Bubble: What It Is, How to Get It Free, and Beginner Tips",4,50,2026-11-27T13:30:00.000Z,756,4,open-source,elias,Scheduled

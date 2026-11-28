@@ -1,7 +1,8 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { q, ApiError } from "@/lib/api";
+import { q } from "@/lib/api";
+import { allCategories, getCategory, postsForCategory } from "@/lib/content";
 import { Breadcrumb, Reveal, EmptyState } from "@/components/primitives";
 import { GameCard, GuideCard, PostList } from "@/components/cards";
 
@@ -11,29 +12,37 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return allCategories().map((c) => ({ slug: c.slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  try {
-    const { category } = await q.category(slug);
-    return {
-      title: category.name,
-      description: category.description ?? `Games and writing in ${category.name}.`,
-    };
-  } catch {
-    return { title: "Category not found" };
-  }
+  const category = getCategory(slug);
+  if (!category) return { title: "Category not found" };
+  return {
+    title: category.name,
+    description: category.description ?? `Games and writing in ${category.name}.`,
+  };
 }
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
-  let data;
+  const category = getCategory(slug);
+  if (!category) notFound();
+  // Games and guides still come from the content API. If it is unreachable,
+  // the category page renders with posts only — it never 500s.
+  const posts = postsForCategory(slug, 24);
+  let games: Awaited<ReturnType<typeof q.category>>["games"] = [];
+  let guides: Awaited<ReturnType<typeof q.category>>["guides"] = [];
   try {
-    data = await q.category(slug);
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 404) notFound();
-    throw e;
+    const data = await q.category(slug);
+    games = data.games;
+    guides = data.guides;
+  } catch {
+    games = [];
+    guides = [];
   }
-  const { category, posts, games, guides } = data;
 
   return (
     <div className="section" style={{ paddingTop: 140 }}>
