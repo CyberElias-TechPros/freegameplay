@@ -31,6 +31,14 @@ function slugify(input) {
 }
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function aAn(word) { return /^[aeiou]/i.test(word) ? "an" : "a"; }
+function variant(seed, options) {
+  // Deterministic per-post phrasing: same post renders identically every build,
+  // but two posts in the same model read differently.
+  let h = 2166136261 >>> 0;
+  const s = String(seed);
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return options[h % options.length];
+}
 function cleanTopic(t) {
   // Strip markdown links like [itch.io](http://itch.io) → itch.io
   return t.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\s+/g, " ").trim();
@@ -317,7 +325,12 @@ function f2pBody(row, entry, relatedPosts) {
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
 <p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game by ${esc(entry.dev)} for ${esc(entry.p)}. It is free to play from the official source — no purchase required to start.</p>
-<p>This guide answers the question everyone asks first: is ${esc(entry.n)} really free? We explain what you get for free, what costs money, how to start from the official source, and the beginner mistakes to avoid.</p>
+<p>${esc(variant(row.rank + "i2", [
+  `This guide answers the question everyone asks first: is ${entry.n} really free? We explain what you get for free, what costs money, how to start from the official source, and the beginner mistakes to avoid.`,
+  `Here is the honest breakdown — what ${entry.n} costs (nothing to start), what the store sells, how to install it in minutes, and the traps that catch new players.`,
+  `Everything you need before your first session: what is genuinely free, what the store charges for, and the fastest path from zero to playing via the official source.`,
+  `Players ask about ${entry.n} every day. This page is the verified answer: the free route, the paid extras, the official link, and a plan for your first hour.`,
+]))}</p>
 <blockquote><p><strong>Quick answer:</strong> Yes, ${esc(entry.n)} is free to play. ${esc(entry.free)}</p></blockquote>
 ${legacy}
 <h2>What ${esc(entry.n)} is</h2>
@@ -326,18 +339,41 @@ ${legacy}
 <p>${esc(entry.free)}</p>
 <h2>What costs money</h2>
 <p>${esc(entry.paid)}</p>
-<table><thead><tr><th scope="col">Free</th><th scope="col">Paid (optional)</th></tr></thead><tbody><tr><td>The full game to start and play</td><td>Cosmetics, passes and convenience</td></tr><tr><td>Multiplayer with friends</td><td>Battle passes and premium currency</td></tr><tr><td>All core content and modes</td><td>Nothing that wins matches</td></tr></tbody></table>
+${variant(row.rank + "tbl", [
+  `<table><thead><tr><th scope="col">Free</th><th scope="col">Paid (optional)</th></tr></thead><tbody><tr><td>The full game to start and play</td><td>Cosmetics, passes and convenience</td></tr><tr><td>Multiplayer with friends</td><td>Battle passes and premium currency</td></tr><tr><td>All core content and modes</td><td>Nothing that wins matches</td></tr></tbody></table>`,
+  `<table><thead><tr><th scope="col">Costs nothing</th><th scope="col">Costs (optional)</th></tr></thead><tbody><tr><td>Core gameplay, from minute one</td><td>Skins, effects, avatars</td></tr><tr><td>Every competitive mode</td><td>Seasonal passes</td></tr><tr><td>Progression and rewards</td><td>Premium currency bundles</td></tr></tbody></table>`,
+  `<table><thead><tr><th scope="col">Yours for $0</th><th scope="col">Yours if you want it</th></tr></thead><tbody><tr><td>Starting the game and playing it</td><td>Cosmetic extras</td></tr><tr><td>Playing with anyone, anywhere</td><td>Time-savers and convenience</td></tr><tr><td>Seasons, events and rewards</td><td>Nothing with gameplay power</td></tr></tbody></table>`,
+])}
 ${monetizationHtml("f2p", entry.tags, entry.n)}
 <h2>How to start from the official source</h2>
-<ol><li>Go to the ${officialLink(entry)}.</li><li>Create a free account if asked. The account is free.</li><li>Install the official client or open the game in your browser.</li><li>Play the tutorial or opening missions before jumping into ranked or multiplayer.</li><li>Invite friends from inside the game. Multiplayer is free for everyone.</li></ol>
+${variant(row.rank + "start", [
+  `<ol><li>Go to the ${officialLink(entry)}.</li><li>Create a free account if asked. The account is free.</li><li>Install the official client or open the game in your browser.</li><li>Play the tutorial or opening missions before jumping into ranked or multiplayer.</li><li>Invite friends from inside the game. Multiplayer is free for everyone.</li></ol>`,
+  `<ol><li>Open the ${officialLink(entry)} and press play.</li><li>Make the free account it asks for — two minutes, no card.</li><li>Install through the official client (or the store app you already have).</li><li>Clear the opening missions first; judging before them is judging a trailer.</li><li>Send party invites to friends — nobody pays to join you.</li></ol>`,
+  `<ol><li>Head to the ${officialLink(entry)} — that link is the real, official page.</li><li>Sign up free if prompted; skip every step asking for payment.</li><li>Grab the official build and launch it.</li><li>Spend fifteen minutes in the tutorial before the real session.</li><li>Add your friends and play together — free for them too.</li></ol>`,
+])}
 ${OFFICIAL_ROUTE_NOTE}
 <h2>What to expect in your first hour</h2>
-<p>Your first hour in ${esc(entry.n)} is about learning, not winning. Play the tutorial, learn the controls, and try one mode or one area properly. Do not judge the game by its opening minutes — judge it by whether you want to play again tomorrow. If you do, you have found your game.</p>
-<p>Set your settings before you play: sensitivity, graphics, and audio. A few minutes of setup saves hours of frustration. Lower graphics if your device struggles — the game is still fun on lower settings.</p>
+${variant(row.rank + "fh", [
+  `<p>Your first hour in ${esc(entry.n)} is about learning, not winning. Play the tutorial, learn the controls, and try one mode or one area properly. Do not judge the game by its opening minutes — judge it by whether you want to play again tomorrow. If you do, you have found your game.</p>`,
+  `<p>Spend your first hour on one thing: learning the core loop. Ignore rankings, ignore high-level plays, ignore the store. Tutorials exist for a reason — the systems they teach are the ones that make hour fifty fun instead of frustrating.</p>`,
+  `<p>Give ${esc(entry.n)} a real first session: forty-five focused minutes, tutorial first, then one mode you actually want to play. Judge it at the end of that hour — not at minute two, when everything still feels unfamiliar.</p>`,
+])}
+${variant(row.rank + "set", [
+  `<p>Set your settings before you play: sensitivity, graphics, and audio. A few minutes of setup saves hours of frustration. Lower graphics if your device struggles — the game is still fun on lower settings.</p>`,
+  `<p>Two minutes of setup pays off for weeks: adjust sensitivity and graphics, bind your most-used actions to comfortable keys, and turn off tutorial pop-ups once you have seen them. Comfort is a skill multiplier.</p>`,
+])}
 <h2>Who ${esc(entry.n)} is for</h2>
-<p>${esc(entry.n)} is for players who like ${esc(entry.g.toLowerCase())} games and want a free game they can play for a long time. If you enjoy ${esc(entry.g.toLowerCase())} and you want to play free, start here. If you prefer single-player story games with no multiplayer, look at the free alternatives below instead.</p>
+<p>${esc(variant(row.rank + "fw", [
+  `${entry.n} is for players who like ${entry.g.toLowerCase()} games and want a free game they can play for a long time. If you enjoy ${entry.g.toLowerCase()} and you want to play free, start here. If you prefer single-player story games with no multiplayer, look at the free alternatives below instead.`,
+  `Play ${entry.n} if ${entry.g.toLowerCase()} is the genre you would play even if it cost money — because here it costs nothing. Prefer solitary, story-driven adventures? The free alternatives below fit better.`,
+  `${entry.n} rewards ${entry.g.toLowerCase()} fans who show up regularly. It is free, it updates constantly, and it respects your time — unless what you truly want is an authored story, in which case take the alternatives list.`,
+]))}</p>
 <h2>Platforms and performance</h2>
-<p>${esc(entry.n)} runs on ${esc(entry.p)}. Check the official page for system requirements before you install. If your device is below the minimum, try the lowest graphics settings first — most free games run well on older hardware.</p>
+<p>${esc(variant(row.rank + "fp", [
+  `${entry.n} runs on ${entry.p}. Check the official page for system requirements before you install. If your device is below the minimum, try the lowest graphics settings first — most free games run well on older hardware.`,
+  `Officially supported: ${entry.p}. Squeeze older hardware with low settings and resolution scaling before you give up — ${entry.n} is more forgiving than its recommended specs suggest.`,
+  `${entry.n} targets ${entry.p}. The client is lighter than it looks; on dated hardware, drop texture quality first, then effects, and keep the frame rate steady rather than the fidelity high.`,
+]))}</p>
 ${progressionHtml("f2p", entry.n)}
 <h2>Beginner tips</h2>
 <ul>${tipItems}</ul>
@@ -346,7 +382,11 @@ ${progressionHtml("f2p", entry.n)}
 ${altsHtml(entry, relatedPosts)}
 ${faqHtml(faqs)}
 <h2>Verdict</h2>
-<p>${esc(entry.n)} is free to play from the official source, and it is worth trying. Start free, play the tutorial, and decide later whether any optional purchase is worth it. For most players, it never is.</p>
+<p>${esc(variant(row.rank + "v", [
+  `${entry.n} is free to play from the official source, and it is worth trying. Start free, play the tutorial, and decide later whether any optional purchase is worth it. For most players, it never is.`,
+  `${entry.n} earns its place on your hard drive. The free route is genuinely complete; spend nothing until the game has earned your trust. If it does, the store will still be there — but you may never need it.`,
+  `Verdict: play it free. ${entry.n} costs nothing to start on the official source, and the worst case is you uninstall it with zero loss. The best case is your next hundred hours of free gaming.`,
+]))}</p>
 <h2>Final checklist</h2>
 <ol><li>Get it from the official source only.</li><li>Play the tutorial before you judge the game.</li><li>Play free for a week before you consider any purchase.</li><li>Invite friends — multiplayer is free for everyone.</li></ol>
 ${relatedHtml(relatedPosts)}
@@ -360,17 +400,30 @@ function paidBody(row, entry, relatedPosts) {
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
 <p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game by ${esc(entry.dev)} for ${esc(entry.p)}. People search for it with the word free constantly — so let us answer honestly.</p>
-<p>This guide explains whether ${esc(entry.n)} is free, what legitimate free routes exist (demos, trials, free weekends), and the best free alternatives if you do not want to pay.</p>
+<p>${esc(variant(row.rank + "p2", [
+  `This guide explains whether ${entry.n} is free, what legitimate free routes exist (demos, trials, free weekends), and the best free alternatives if you do not want to pay.`,
+  `Before you type your card details anywhere, read this: what ${entry.n} costs, every legitimate way to play it free or cheaper, and which free games deliver the same experience.`,
+  `The honest state of ${entry.n}: no free full version exists, but demos, trials, free weekends and free alternatives do. Here is the complete map, plus what its store and editions actually add.`,
+  `Everything about playing ${entry.n} without overpaying — the official free routes, when it goes on sale, what editions are worth, and the free alternatives that are genuinely good.`,
+]))}</p>
 <blockquote><p><strong>Quick answer:</strong> No, ${esc(entry.n)} is not free. ${esc(entry.free)}</p></blockquote>
 ${legacy}
 <h2>What ${esc(entry.n)} is</h2>
 <p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game developed by ${esc(entry.dev)}. It runs on ${esc(entry.p)}. ${esc(entry.free)}</p>
 <h2>Legitimate free routes</h2>
 <p>${esc(entry.free)}</p>
-<ul><li><strong>Demo or trial:</strong> Check the official store page. If a demo or trial is available, it will be listed there.</li><li><strong>Free weekend:</strong> Publishers often run free weekends. Check the official page for current dates.</li><li><strong>Subscription:</strong> Game Pass, PlayStation Plus and similar services sometimes include the game. Check your subscription library.</li><li><strong>Free sibling game:</strong> Some paid games have a free companion (a free mode, a free mobile version, or a free base game). Check the official page.</li><li><strong>Free base game editions:</strong> A few big paid games have genuinely free base versions (The Sims 4, Star Wars: The Old Republic, Halo Infinite multiplayer). Check whether ${esc(entry.n)} has one.</li></ul>
+${variant(row.rank + "routes", [
+  `<ul><li><strong>Demo or trial:</strong> Check the official store page. If a demo or trial is available, it will be listed there.</li><li><strong>Free weekend:</strong> Publishers often run free weekends. Check the official page for current dates.</li><li><strong>Subscription:</strong> Game Pass, PlayStation Plus and similar services sometimes include the game. Check your subscription library.</li><li><strong>Free sibling game:</strong> Some paid games have a free companion (a free mode, a free mobile version, or a free base game). Check the official page.</li><li><strong>Free base game editions:</strong> A few big paid games have genuinely free base versions (The Sims 4, Star Wars: The Old Republic, Halo Infinite multiplayer). Check whether ${esc(entry.n)} has one.</li></ul>`,
+  `<ul><li><strong>Official trial:</strong> The store page is the source of truth — when a demo or timed trial exists, it is listed there, not on third-party sites.</li><li><strong>Free weekend events:</strong> These run around sales and seasonal promotions; the official page lists current dates.</li><li><strong>Subscription libraries:</strong> Your Game Pass / PS Plus / EA Play library may already include ${esc(entry.n)} — check before buying anything.</li><li><strong>Franchise companions:</strong> Many paid franchises field free siblings — a free mode, mobile edition or base game. Check the official site for ${esc(entry.n)} specifically.</li><li><strong>Publisher giveaways:</strong> Anniversary and launch-window giveaways happen. Follow the publisher's official channel; they announce them there first.</li></ul>`,
+  `<ul><li><strong>Free to try:</strong> Look up ${esc(entry.n)} on the official store — a demo or trial is the fastest honest taste.</li><li><strong>Free for a weekend:</strong> Publishers regularly open their games for free days, usually tied to updates or sales; verify dates on the official page.</li><li><strong>Already in a subscription?</strong> Game Pass, PS Plus and EA Play sometimes carry ${esc(entry.n)} — your existing plan may cover it.</li><li><strong>Free siblings and base games:</strong> The ${esc(entry.n)} family may include a free mode or free base edition — the official page lists everything in the family.</li><li><strong>Patience pays:</strong> A free weekend or deep sale always arrives eventually; set a wishlist reminder and wait it out.</li></ul>`,
+])}
 ${monetizationHtml("paid", entry.tags, entry.n)}
 <h2>How to buy smart</h2>
-<ul><li><strong>Wait for a sale.</strong> Paid games go on sale often. The official store is the place to buy.</li><li><strong>Check editions.</strong> Standard editions are usually enough. Deluxe editions add cosmetics, not gameplay.</li><li><strong>Avoid grey-market keys.</strong> Cheap key sites often sell stolen or region-locked keys. Buy from the official store only.</li><li><strong>Check your subscription first.</strong> You may already have access through Game Pass or PlayStation Plus.</li></ul>
+${variant(row.rank + "buysmart", [
+  `<ul><li><strong>Wait for a sale.</strong> Paid games go on sale often. The official store is the place to buy.</li><li><strong>Check editions.</strong> Standard editions are usually enough. Deluxe editions add cosmetics, not gameplay.</li><li><strong>Avoid grey-market keys.</strong> Cheap key sites often sell stolen or region-locked keys. Buy from the official store only.</li><li><strong>Check your subscription first.</strong> You may already have access through Game Pass or PlayStation Plus.</li></ul>`,
+  `<ul><li><strong>Wishlist it now.</strong> Steam, PlayStation Store and Xbox all email you when the game goes on sale — most paid games hit 30–60% off within a year.</li><li><strong>Standard is enough.</strong> Deluxe and ultimate editions add cosmetic DLC and soundtrack extras; the standard edition is the full game.</li><li><strong>Official store only.</strong> Key resellers risk revoked licenses and no refunds; the official store guarantees both safety and support.</li><li><strong>Check what you already own.</strong> Your subscription library may already include it — five seconds of checking beats a $70 mistake.</li></ul>`,
+  `<ul><li><strong>Track the price, not the hype.</strong> Launch weeks are the worst time to buy; sales recur every season. Set a sale alert on the official store.</li><li><strong>Edition math:</strong> add up only what you will actually use — deluxe cosmetics depreciate fast; the game itself is forever.</li><li><strong>Never key resellers.</strong> They look cheaper and cost more — revoked keys, zero recourse, zero support.</li><li><strong>Subscription check first.</strong> Game Pass and PS Plus members frequently already own access — verify before spending.</li></ul>`,
+])}
 <h2>What to expect if you buy it</h2>
 <p>If you buy ${esc(entry.n)}, expect a full ${esc(entry.g.toLowerCase())} game with no paywalls inside. What you pay for is the game itself. There is no subscription and no required purchase after that.</p>
 ${progressionHtml("paid", entry.n)}
@@ -384,7 +437,11 @@ ${altsHtml(entry, relatedPosts)}
 <ul>${modelMistakesItems("paid")}<li><strong>Grey-market keys.</strong> Cheap keys are often stolen or revoked. The official store is the only safe route.</li></ul>
 ${faqHtml(faqs)}
 <h2>Verdict</h2>
-<p>${esc(entry.n)} is a paid game, and it is worth the price if you love the genre. But try the free routes first — a demo, a trial, a free weekend, or a free alternative. If you still want it, buy from the official store during a sale.</p>
+<p>${esc(variant(row.rank + "pv", [
+  `${entry.n} is a paid game, and it is worth the price if you love the genre. But try the free routes first — a demo, a trial, a free weekend, or a free alternative. If you still want it, buy from the official store during a sale.`,
+  `${entry.n} is honest about what it sells: the game, once. Try the free routes first, wait for a sale if you can, and buy from the official store knowing exactly what you are getting.`,
+  `Bottom line: ${entry.n} is not free and never pretends to be. Play the alternatives free, and if nothing scratches the itch, buy it — during a sale, from the official store, in the edition you actually want.`,
+]))}</p>
 ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }
@@ -398,18 +455,38 @@ function browserBody(row, entry, relatedPosts) {
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
 <p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game you can play free in your browser. No download, no install, no account — just open the official page and play.</p>
-<p>This guide explains how to play ${esc(entry.n)} free, how it works, the tips that matter, and similar free browser games.</p>
+<p>${esc(variant(row.rank + "b2", [
+  `This guide explains how to play ${entry.n} free, how it works, the tips that matter, and similar free browser games.`,
+  `How to get ${entry.n} running in under a minute, what the game actually plays like, which tips carry you, and where to go for more instant free games.`,
+  `No download, no install, no account — here is the official way to play ${entry.n}, what to expect once you are in, and the best similar games to open next.`,
+]))}</p>
 <blockquote><p><strong>Quick answer:</strong> Yes, ${esc(entry.n)} is free in your browser. ${esc(entry.free)}</p></blockquote>
 ${legacy}
 <h2>What ${esc(entry.n)} is</h2>
-<p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game. ${esc(entry.free)}</p>
+<p>${esc(variant(row.rank + "bi", [
+  `${entry.n} is ${aAn(entry.g)} ${entry.g.toLowerCase()} game you can run free in any modern browser. ${entry.free}`,
+  `${entry.n}: ${aAn(entry.g)} ${entry.g.toLowerCase()} title that lives entirely on the web. ${entry.free}`,
+  `Short version — ${entry.n} is ${aAn(entry.g)} ${entry.g.toLowerCase()} game, and the browser is the whole install. ${entry.free}`,
+]))}</p>
 <h2>How to play free in your browser</h2>
-<ol><li>Go to the ${officialLink(entry)}.</li><li>Wait for the game to load. No download is needed.</li><li>Read the on-screen instructions and play.</li><li>Bookmark the official page so you always land on the real game.</li></ol>
+${variant(row.rank + "howto", [
+  `<ol><li>Go to the ${officialLink(entry)}.</li><li>Wait for the game to load. No download is needed.</li><li>Read the on-screen instructions and play.</li><li>Bookmark the official page so you always land on the real game.</li></ol>`,
+  `<ol><li>Open the ${officialLink(entry)} in any modern browser.</li><li>Give it a few seconds to load — the whole game streams straight into the tab.</li><li>Follow the on-screen prompts for your first round.</li><li>Hit Ctrl+D to bookmark it; the official domain is the only safe one.</li></ol>`,
+  `<ol><li>Click through to the ${officialLink(entry)}.</li><li>No installer, no account — the page is the game.</li><li>Play one round read-only: watch the prompts, then play for real.</li><li>Save the page as a favorite; clones and fakes copy the name, never the domain.</li></ol>`,
+])}
 ${OFFICIAL_ROUTE_NOTE}
 <h2>What to expect</h2>
-<p>${esc(entry.n)} is a short-session game. Play it for a few minutes, a few times a day, and it is perfect. There is no campaign to finish and no grind to endure — just play, enjoy, and come back tomorrow.</p>
+<p>${esc(variant(row.rank + "be", [
+  `${entry.n} is a short-session game. Play it for a few minutes, a few times a day, and it is perfect. There is no campaign to finish and no grind to endure — just play, enjoy, and come back tomorrow.`,
+  `Expect rounds you can finish in the time it takes a kettle to boil. ${entry.n} rewards quick, regular sessions — the design assumes you are fitting it between things, not clearing your evening for it.`,
+  `${entry.n} is built for repeat visits rather than marathons. A few sharp minutes, a personal best if you are in form, and an easy close whenever the tab needs to disappear.`,
+]))}</p>
 <h2>Who it is for</h2>
-<p>${esc(entry.n)} is for anyone who wants a free game right now with no download. If you have a few minutes and a browser, you can play it. If you want a deep, long game, look at the similar games below instead.</p>
+<p>${esc(variant(row.rank + "bw", [
+  `${entry.n} is for anyone who wants a free game right now with no download. If you have a few minutes and a browser, you can play it. If you want a deep, long game, look at the similar games below instead.`,
+  `${entry.n} suits lunch-break gamers, waiting-room gamers, and agents of procrastination everywhere. It does not suit completionists chasing a hundred-hour epic — the similar games below do that better.`,
+  `Bring ${entry.n} out whenever you have a gap to fill and a browser open. For depth and permanence, grab a free-to-play or open-source game instead — the similar games section is honest about that.`,
+]))}</p>
 ${monetizationHtml("browser", entry.tags, entry.n)}
 ${progressionHtml("browser", entry.n)}
 <h2>Tips</h2>
@@ -420,7 +497,11 @@ ${progressionHtml("browser", entry.n)}
 <ul>${altItems}</ul>
 ${faqHtml(faqs)}
 <h2>Verdict</h2>
-<p>${esc(entry.n)} is free in your browser from the official source. Open it, play it, and bookmark it. If you want more, try the similar games above — they are all free too.</p>
+<p>${esc(variant(row.rank + "bv", [
+  `${entry.n} is free in your browser from the official source. Open it, play it, and bookmark it. If you want more, try the similar games above — they are all free too.`,
+  `${entry.n} costs nothing, installs nothing and respects your time. It is the perfect two-minute escape, and the similar games listed above keep the tab alive for weeks.`,
+  `Bottom line: open ${entry.n}, play a few rounds, bookmark the official page. When you want a new one, the similar games above are all official and all free.`,
+]))}</p>
 ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }
@@ -434,20 +515,44 @@ function ossBody(row, entry, relatedPosts) {
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
 <p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game by ${esc(entry.dev)} for ${esc(entry.p)}. It is free and open source — free forever from its official source.</p>
-<p>This guide explains what ${esc(entry.n)} is, why it is free, how to get it from the official source, and the beginner tips that matter.</p>
+<p>${esc(variant(row.rank + "o2", [
+  `This guide explains what ${entry.n} is, why it is free, how to get it from the official source, and the beginner tips that matter.`,
+  `What ${entry.n} actually is, why communities build and share it for free, how to install it in minutes, and how to get the most out of it — legally, from the official source.`,
+  `${entry.n} is free because its community chose to share it. Here is how to get the real thing, what to expect, and how to join the players keeping it alive.`,
+]))}</p>
 <blockquote><p><strong>Quick answer:</strong> Yes, ${esc(entry.n)} is free. ${esc(entry.free)}</p></blockquote>
 ${legacy}
 <h2>What ${esc(entry.n)} is</h2>
-<p>${esc(entry.n)} is ${aAn(entry.g)} ${esc(entry.g.toLowerCase())} game developed by ${esc(entry.dev)}. It runs on ${esc(entry.p)}. ${esc(entry.free)}</p>
+<p>${esc(variant(row.rank + "oi", [
+  `${entry.n} is ${aAn(entry.g)} ${entry.g.toLowerCase()} game developed by ${entry.dev}. It runs on ${entry.p}. ${entry.free}`,
+  `${entry.n} — ${aAn(entry.g)} ${entry.g.toLowerCase()} project from ${entry.dev}, maintained in the open for ${entry.p}. ${entry.free}`,
+  `Built by ${entry.dev} for ${entry.p}, ${entry.n} is ${aAn(entry.g)} ${entry.g.toLowerCase()} game whose source is as public as its builds. ${entry.free}`,
+]))}</p>
 <h2>Why it is free</h2>
-<p>Open-source games are made by communities who share their work. The code is public, anyone can inspect it, improve it and share it. That is why it costs nothing and why it stays free forever. You are not getting a trial or a demo — you are getting the full game.</p>
+<p>${esc(variant(row.rank + "ow", [
+  `Open-source games are made by communities who share their work. The code is public, anyone can inspect it, improve it and share it. That is why it costs nothing and why it stays free forever. You are not getting a trial or a demo — you are getting the full game.`,
+  `${entry.n} is free because its license guarantees it: the source is public, so nobody can credibly charge for the builds. The full game — not a demo, not a trial edition — is yours to download, run and keep.`,
+  `Communities build ${entry.n} because they care about the genre, and they share it because open source is the sharing mechanism itself. No publisher can close it, paywall it or discontinue it — it belongs to everyone, including you.`,
+]))}</p>
 <h2>How to get it from the official source</h2>
-<ol><li>Go to the ${officialLink(entry)}.</li><li>Download the build for your system (PC, Mac or Linux).</li><li>Install and play. No account, no payment, no activation.</li><li>Read the quickstart or getting-started page on the official site.</li></ol>
+${variant(row.rank + "install", [
+  `<ol><li>Go to the ${officialLink(entry)}.</li><li>Download the build for your system (PC, Mac or Linux).</li><li>Install and play. No account, no payment, no activation.</li><li>Read the quickstart or getting-started page on the official site.</li></ol>`,
+  `<ol><li>Visit the ${officialLink(entry)} — the project's own site.</li><li>Grab the stable build for PC, Mac or Linux (skip “latest” unless you like living on the edge).</li><li>Install and launch; there is no license to buy and no account to make.</li><li>Ten minutes with the official getting-started guide repays itself immediately.</li></ol>`,
+  `<ol><li>Open the ${officialLink(entry)} and pick your platform's build.</li><li>Verify the signature or checksum if the project publishes one (the good ones do).</li><li>Install anywhere — the full game, no activation servers involved.</li><li>Read the wiki's first-steps page before tweaking anything; vanilla first, mods later.</li></ol>`,
+])}
 ${OFFICIAL_ROUTE_NOTE}
 <h2>What to expect</h2>
-<p>${esc(entry.n)} is a full game, not a demo. Expect a complete ${esc(entry.g.toLowerCase())} experience with no paywalls, no ads and no account. The first session is about learning the controls and the core loop. Give it an hour before you judge it.</p>
+<p>${esc(variant(row.rank + "oe", [
+  `${entry.n} is a full game, not a demo. Expect a complete ${entry.g.toLowerCase()} experience with no paywalls, no ads and no account. The first session is about learning the controls and the core loop. Give it an hour before you judge it.`,
+  `The first session in ${entry.n} is calibration, not conquest — controls, pacing and rhythm first. Nothing is withheld, nothing nags you to buy, nothing expires. One hour is enough to know if it fits.`,
+  `${entry.n} opens with the complete game: every system, every mode, nothing behind a checkout. Learn one loop properly before judging the whole — open-source projects reward exactly that patience.`,
+]))}</p>
 <h2>Who it is for</h2>
-<p>${esc(entry.n)} is for players who like ${esc(entry.g.toLowerCase())} games and want a free game they own outright. If you like the idea of a game that is free forever, with no company able to take it away, start here.</p>
+<p>${esc(variant(row.rank + "ow2", [
+  `${entry.n} is for players who like ${entry.g.toLowerCase()} games and want a free game they own outright. If you like the idea of a game that is free forever, with no company able to take it away, start here.`,
+  `If ${entry.g.toLowerCase()} is your genre and permanence is your personality, ${entry.n} is your game. Downloads do not expire, licenses do not revoke, and the community does not shutter.`,
+  `${entry.n} fits players who value sovereignty: a game that is yours, offline-capable, community-owned, and beyond any store's policy changes. That is the whole pitch.`,
+]))}</p>
 ${monetizationHtml("oss", entry.tags, entry.n)}
 ${progressionHtml("oss", entry.n)}
 <h2>Beginner tips</h2>
@@ -458,7 +563,11 @@ ${progressionHtml("oss", entry.n)}
 <ul>${altItems}</ul>
 ${faqHtml(faqs)}
 <h2>Verdict</h2>
-<p>${esc(entry.n)} is free and open source from its official source. Get it there, play it, and consider contributing — code, art, translations and bug reports all help.</p>
+<p>${esc(variant(row.rank + "ov", [
+  `${entry.n} is free and open source from its official source. Get it there, play it, and consider contributing — code, art, translations and bug reports all help.`,
+  `${entry.n} is the kind of project the open web makes possible: free forever, inspectable, improvable by anyone. Play it, love it, and if you can, give something back — even a bug report.`,
+  `Bottom line: ${entry.n} costs nothing and never will, because its community keeps it alive. Download from the official source and it is yours, permanently.`,
+]))}</p>
 ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }
@@ -466,13 +575,39 @@ ${SAFETY_FOOTER}`;
 function roundupBody(row, picks, relatedPosts) {
   const topic = cleanTopic(row.topic);
   const pickHtml = picks.map((p, i) => {
-    const bestFor = p.tags.includes("multiplayer") ? "Best for: playing with friends" : p.tags.includes("offline") ? "Best for: offline play" : p.tags.includes("browser") ? "Best for: instant play, no download" : p.tags.includes("mobile") || p.tags.includes("android") || p.tags.includes("ios") ? "Best for: mobile play" : p.tags.includes("pc") ? "Best for: PC play" : "Best for: trying something new";
-    const watch = p.m === "paid" ? "Watch out: this one is paid, but it has a free route — check the official page for a demo, trial or free weekend." : p.tags.includes("mobile") ? "Watch out: mobile games push store pop-ups. Play free and ignore them." : "Watch out: play free first. Optional purchases are never required.";
-    return `<h3>${i + 1}. ${esc(p.n)}</h3><p>${esc(p.free)}</p><p>${bestFor}. Get it from the ${officialLink(p)}.</p><p>${watch}</p>`;
+    const bestForBase = p.tags.includes("multiplayer") ? "playing with friends" : p.tags.includes("offline") ? "offline play" : p.tags.includes("browser") ? "instant play, no download" : p.tags.includes("mobile") || p.tags.includes("android") || p.tags.includes("ios") ? "mobile play" : p.tags.includes("pc") ? "PC play" : "trying something new";
+    const bestFor = variant(topic + i + "bf", [
+      `Best for: ${bestForBase}`,
+      `Ideal if you want ${bestForBase}`,
+      `Suits players after ${bestForBase}`,
+    ]);
+    const watch = p.m === "paid" ? variant(topic + i + "w", [
+      "Watch out: this one is paid, but it has a free route — check the official page for a demo, trial or free weekend.",
+      "Keep in mind: the full game costs money, but a free route exists. Look for the demo, trial or free weekend on the official page.",
+      "One catch: this is a paid game with a legitimate free trial or weekend — verify it on the official page before assuming.",
+    ]) : p.tags.includes("mobile") ? variant(topic + i + "w", [
+      "Watch out: mobile games push store pop-ups. Play free and ignore them.",
+      "Keep in mind: expect store offers on mobile — the game is fully playable free if you swipe past them.",
+      "One catch: the mobile store is pushy. Set a zero budget and play on; everything essential stays free.",
+    ]) : variant(topic + i + "w", [
+      "Watch out: play free first. Optional purchases are never required.",
+      'Keep in mind: optional purchases exist, but nothing essential is behind them. Start free.',
+      "One catch: the store will tempt you — the free game is the real game here.",
+    ]);
+    const lead = variant(topic + i + "lead", ["Why it made the list: ", "Why it is here: ", "Why this pick: ", "The case for it: "]);
+    return `<h3>${i + 1}. ${esc(p.n)}</h3><p>${lead}${esc(p.free)}</p><p>${bestFor}. Get it from the ${officialLink(p)}.</p><p>${watch}</p>`;
   }).join("");
   return `
-<p>${esc(topic)} — every pick below is free from its official source. No fake download sites, no paywalls, no fluff. Just free games you can play today.</p>
-<p>We chose these games because they are genuinely free (not trials in disguise), they work well, and they have a clear official route. Each pick explains why it is free and links to its official source.</p>
+<p>${esc(variant(topic + "intro", [
+  `${topic} — every pick below is free from its official source. No fake download sites, no paywalls, no fluff. Just free games you can play today.`,
+  `${topic}: a curated shortlist where every single entry is free from its official source — verified links, no fake download sites, no bait.`,
+  `${topic} — picked and verified by hand: free from official sources only, with a one-line reason for each and a link that is actually official.`,
+]))}</p>
+<p>${variant(topic + "pick", [
+  "We chose these games because they are genuinely free (not trials in disguise), they work well, and they have a clear official route. Each pick explains why it is free and links to its official source.",
+  "Every game below passed three tests: it costs nothing to genuinely play, it runs well on ordinary hardware, and its official source is one click away. Here is why each one is free and where to start.",
+  "No re-licensed shareware, no abandoned clones: these are free games people actually play, linked only from official sources. Each entry tells you who it suits and why it costs nothing.",
+])}</p>
 <p>Use this list as a shortlist, not a homework assignment. Pick the one that sounds most fun, play it free, and come back for the next. Every game here is free, so there is no risk in trying.</p>
 <blockquote><p><strong>How we picked:</strong> Only games with a legitimate free route. Only official sources. Only games we would recommend to a friend.</p></blockquote>
 <h2>How we chose these picks</h2>
@@ -488,7 +623,11 @@ ${pickHtml}
 <h3>Which should I start with?</h3><p>Start with the first pick that matches your device and mood. If you are unsure, pick a browser game — it is the fastest way to play something free right now.</p>
 ${genericFaqsFor(row.rank, 4).filter(([q]) => !/really free/i.test(q) && !/download anything/i.test(q)).map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}
 <h2>Verdict</h2>
-<p>${esc(topic)} — pick one, play it free from its official source, and enjoy. Every game above is free. Start with the one that sounds most fun.</p>
+<p>${esc(variant(topic + "rv", [
+  `${topic} — pick one, play it free from its official source, and enjoy. Every game above is free. Start with the one that sounds most fun.`,
+  `${topic}, sorted: pick the first entry that fits your device, install it from the official link, and give it a real session. All free, all legit.`,
+  `Final word on ${topic.toLowerCase()}: nothing on this page costs money to start. Choose the game whose description made you nod, and play it tonight.`,
+]))}</p>
 ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }
@@ -496,8 +635,19 @@ ${SAFETY_FOOTER}`;
 function alternativesBody(row, picks, relatedPosts) {
   const topic = cleanTopic(row.topic);
   const pickHtml = picks.map((p, i) => {
-    const share = p.tags.includes("multiplayer") ? "Shares multiplayer and social play" : p.tags.includes("open-world") ? "Shares exploration and freedom" : p.tags.includes("survival") ? "Shares survival and crafting" : p.tags.includes("fps") ? "Shares fast, skill-based combat" : p.tags.includes("rpg") ? "Shares progression and story" : "Shares the core experience";
-    return `<h3>${i + 1}. ${esc(p.n)}</h3><p>${esc(p.free)}</p><p>${share}. What is different: a different style, a different pace, or a different platform — but the same reason to play. Get it from the ${officialLink(p)}.</p>`;
+    const shareBase = p.tags.includes("multiplayer") ? "multiplayer and social play" : p.tags.includes("open-world") ? "exploration and freedom" : p.tags.includes("survival") ? "survival and crafting" : p.tags.includes("fps") ? "fast, skill-based combat" : p.tags.includes("rpg") ? "progression and story" : "the core experience you came for";
+    const share = variant(topic + i + "sh", [
+      `Shares ${shareBase}`,
+      `It gets the ${shareBase} right`,
+      `Same DNA: ${shareBase}`,
+    ]);
+    const diff = variant(topic + i + "df", [
+      "What is different: a different style, a different pace, or a different platform — but the same reason to play.",
+      "What changes: the feel, the pace or the platform — what it gets right about the genre stays.",
+      "The difference is surface — style, rhythm or platform. The reason to play is the same.",
+    ]);
+    const lead = variant(topic + i + "al", ["Why it works: ", "Why this one: ", "The case for it: "]);
+    return `<h3>${i + 1}. ${esc(p.n)}</h3><p>${lead}${esc(p.free)}</p><p>${share}. ${diff} Get it from the ${officialLink(p)}.</p>`;
   }).join("");
   return `
 <p>${esc(topic)} — free games that capture what you love, each free from its official source. No fake download sites, no paywalls.</p>
@@ -514,7 +664,11 @@ ${pickHtml}
 <h3>What if I still want the original?</h3><p>Check the official store page for a demo, trial, free weekend or sale. Paid games go on sale often.</p>
 ${genericFaqsFor(row.rank + 3, 4).filter(([q]) => !/download anything/i.test(q)).map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("")}
 <h2>Verdict</h2>
-<p>${esc(topic)} — pick one, play it free from its official source, and enjoy. The experience you want is available for free.</p>
+<p>${esc(variant(topic + "av", [
+  `${topic} — pick one, play it free from its official source, and enjoy. The experience you want is available for free.`,
+  `${topic}, resolved: the closest match to what you love is free and one click away. Try the first pick tonight — no card, no catch.`,
+  `Bottom line: the experience you love does not require a purchase. Start with the first pick that fits your device and play it free.`,
+]))}</p>
 ${relatedHtml(relatedPosts)}
 ${SAFETY_FOOTER}`;
 }

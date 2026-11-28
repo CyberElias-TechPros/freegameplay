@@ -617,24 +617,54 @@ export function progressionFor(model) {
 }
 
 // ── Monetization reality checks (model + tag-aware) ──
+function pick(seed, options) {
+  let h = 2166136261 >>> 0;
+  const s = String(seed);
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return options[h % options.length];
+}
 export function monetizationCheck(model, tags, name) {
   const tagText = (tags ?? []).join(" ");
   if (model === "f2p") {
     if (tagText.includes("mobile") || tagText.includes("android") || tagText.includes("ios")) {
-      return `${name} monetizes on mobile with a store full of temptations. The free route is real — you can play everything essential for $0 — but the mobile store is designed to make you feel pressure to spend. Set a budget (zero is a valid budget) or play on PC/console where temptations are gentler.`;
+      return pick(name, [
+        `${name} monetizes on mobile with a store full of temptations. The free route is real — you can play everything essential for $0 — but the mobile store is designed to make you feel pressure to spend. Set a budget (zero is a valid budget) or play on PC or console where temptations are gentler.`,
+        `On mobile, ${name} wears its storefront proudly: packs, passes and limited-time offers. The core game is free forever — but the mobile store is the most aggressive version of it. A strict zero budget, or the PC release, is the peaceful route.`,
+        `${name} on a phone sells hardest and costs nothing. Every essential is free; the pressure to spend is a design choice, not a requirement. Decide your budget on day one — and remember zero is a complete answer.`,
+      ]);
     }
     if (tagText.includes("mmorpg")) {
-      return `${name} is a live-service MMO. The store sells cosmetics, mounts and conveniences. Nothing required to progress is sold — but the world is designed so paying players feel great in it. That is the trade: a rich world, free, with temptation built in.`;
+      return pick(name, [
+        `${name} is a live-service MMO. The store sells cosmetics, mounts and conveniences. Nothing required to progress is sold — but the world is designed so paying players feel great in it. That is the trade: a rich world, free, with temptation built in.`,
+        `${name} runs a convenience store next to an endless world. Mounts, dyes, queue priority: paid. Levels, raids, stories: free. Live-service MMOs survive on optional spending — your wallet is invited, never required.`,
+        `As an MMO, ${name} monetizes the lifestyle, not the ledger. No paid power gates the content — but the store is permanently stocked with the things that make an avatar yours. Temptation is the product; power never is.`,
+      ]);
     }
-    return `${name} sells cosmetics, passes and convenience. Nothing that decides matches or locks content is sold. If you ever feel forced to pay, you are not playing the game — you are shopping in it. Step away, or treat every purchase as optional, because it is.`;
+    return pick(name, [
+      `${name} sells cosmetics, passes and convenience. Nothing that decides matches or locks content is sold. If you ever feel forced to pay, you are not playing the game — you are shopping in it. Step away, or treat every purchase as optional, because it is.`,
+      `The ${name} store is a suggestion box, not a gate. Skins, emotes, passes: cosmetic and optional. Match outcomes and content access are never for sale. Play for free indefinitely — the store loses nothing by waiting for you.`,
+      `${name} makes its money on expression, not advantage. Paying changes how you look, never how you win. If the store ever blurs that line, that is the moment to close it — and with ${name}, it does not.`,
+    ]);
   }
   if (model === "paid") {
-    return `${name} costs money — that is the model. The good news: no subscription, no battle pass, no currency, no store. You pay once and own the whole thing (minus any expansions). That is the fairest deal in gaming, and the free alternatives below are how you decide whether ${name} is the one for you.`;
+    return pick(name, [
+      `${name} costs money — that is the model. The good news: no subscription, no battle pass, no currency, no store. You pay once and own the whole thing (minus any expansions). That is the fairest deal in gaming, and the free alternatives below are how you decide whether ${name} is the one for you.`,
+      `${name} practices the oldest honest deal in games: money in, game out. No seasons, no passes, no economy inside — expansions are the only extra purchases, and they are obviously optional. Whether ${name} is worth that one price is what the free routes below help you test.`,
+      `Buying ${name} is a single decision, not a subscription to a decision engine. One price, full game, end of transaction. The smart move is to test your appetite with the free routes first — and only if ${name} earns it, buy once.`,
+    ]);
   }
   if (model === "browser") {
-    return `${name} is free because of ads, sponsorships or donations. Ads are how the game survives — if you enjoy it, consider the premium/ad-free option or a donation. It keeps the servers on and the game free for everyone else.`;
+    return pick(name, [
+      `${name} is free because of ads, sponsorships or donations. Ads are how the game survives — if you enjoy it, consider the premium/ad-free option or a donation. It keeps the servers on and the game free for everyone else.`,
+      `${name} exists thanks to the quietest economy on the internet: ads between rounds and voluntary support. There is no paywall inside the game — only the option to fund the servers keeping it up for everyone.`,
+      `Free browser games are not magic — they are ad-supported or donation-supported. ${name} costs you nothing because someone else's ad budget or a generous player covers the bandwidth. A bookmark is the least you can give back.`,
+    ]);
   }
-  return `${name} is open source and community-funded. No company can take it away, no subscription exists, and no ads will interrupt you. Donations and contributions are the only economy here — entirely optional, deeply appreciated.`;
+  return pick(name, [
+    `${name} is open source and community-funded. No company can take it away, no subscription exists, and no ads will interrupt you. Donations and contributions are the only economy here — entirely optional, deeply appreciated.`,
+    `${name} has no owner, no store, no license server. The code belongs to everyone — that is why it costs nothing and why it will outlive any publisher. If it adds value to your life, the project accepts donations and contributions, never payments.`,
+    `Open source is ${name}'s business model and its magic trick at once. Communities maintain it, mirrors host it, and nobody can switch it off or put it behind a paywall. Support it with a bug report or a donation — never with a purchase.`,
+  ]);
 }
 
 // ── Expanded mistakes banks ──
