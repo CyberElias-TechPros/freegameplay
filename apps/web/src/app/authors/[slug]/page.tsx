@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { q, siteUrl, ApiError } from "@/lib/api";
+import { siteUrl } from "@/lib/api";
+import { getAuthor, listAuthors } from "@/lib/content";
 import { Breadcrumb, Reveal, SectionHead, EmptyState } from "@/components/primitives";
 import { PostList } from "@/components/cards";
 import { JsonLd } from "@/components/meta";
@@ -11,10 +12,15 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return listAuthors().map((a) => ({ slug: a.slug }));
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  try {
-    const { author } = await q.author(slug);
+  const data = getAuthor(slug);
+  if (data) {
+    const { author } = data;
     const url = `${siteUrl()}/authors/${author.slug}`;
     return {
       title: author.name,
@@ -22,20 +28,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       alternates: { canonical: url },
       openGraph: { title: author.name, description: author.bio ?? undefined, type: "profile" },
     };
-  } catch {
-    return { title: "Author not found" };
   }
+  return { title: "Author not found" };
 }
 
 export default async function AuthorPage({ params }: Props) {
   const { slug } = await params;
-  let data;
-  try {
-    data = await q.author(slug);
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 404) notFound();
-    throw e;
-  }
+  const data = getAuthor(slug);
+  if (!data) notFound();
   const { author, posts } = data;
   const url = `${siteUrl()}/authors/${author.slug}`;
 

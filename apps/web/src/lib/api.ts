@@ -13,10 +13,9 @@ import type {
   GamesListPayload,
   Guide,
   HomePayload,
+  Post,
   LeaderboardPayload,
   Page,
-  Post,
-  PostsListPayload,
   SearchHit,
   SearchPayload,
   SubmitScorePayload,
@@ -62,9 +61,6 @@ export const q = {
   games: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
     get<GamesListPayload>(`/api/content/games${query(params)}`, revalidate),
   game: (slug: string) => get<DetailPayload<Game>>(`/api/content/games/${encodeURIComponent(slug)}`, 300),
-  posts: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
-    get<PostsListPayload>(`/api/content/posts${query(params)}`, revalidate),
-  post: (slug: string) => get<DetailPayload<Post>>(`/api/content/posts/${encodeURIComponent(slug)}`, 300),
   guides: (params: Record<string, string | undefined> = {}, revalidate = 60) =>
     get<{ items: Guide[]; total: number; page: number; pageSize: number; pages: number }>(
       `/api/content/guides${query(params)}`,

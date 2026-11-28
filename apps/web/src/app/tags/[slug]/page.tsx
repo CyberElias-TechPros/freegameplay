@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { q, siteUrl, ApiError } from "@/lib/api";
+import { siteUrl } from "@/lib/api";
+import { getTag, listTags, postsForTag } from "@/lib/content";
 import { Breadcrumb, Reveal, SectionHead, EmptyState } from "@/components/primitives";
 import { PostList } from "@/components/cards";
 
@@ -10,31 +11,27 @@ interface Props {
   params: Promise<{ slug: string }>;
 }
 
+export function generateStaticParams() {
+  return listTags().map((t) => ({ slug: t.slug }));
+}
+
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
-  try {
-    const { tag } = await q.tag(slug);
-    return {
-      title: `#${tag.name}`,
-      description: `Every post tagged ${tag.name} on FreeGameplay.`,
-      alternates: { canonical: `${siteUrl()}/tags/${tag.slug}` },
-      openGraph: { title: `#${tag.name} · FreeGameplay` },
-    };
-  } catch {
-    return { title: "Tag not found" };
-  }
+  const tag = getTag(slug);
+  if (!tag) return { title: "Tag not found" };
+  return {
+    title: `#${tag.name}`,
+    description: `Every post tagged ${tag.name} on FreeGameplay.`,
+    alternates: { canonical: `${siteUrl()}/tags/${tag.slug}` },
+    openGraph: { title: `#${tag.name} · FreeGameplay` },
+  };
 }
 
 export default async function TagPage({ params }: Props) {
   const { slug } = await params;
-  let data;
-  try {
-    data = await q.tag(slug);
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 404) notFound();
-    throw e;
-  }
-  const { tag, posts } = data;
+  const tag = getTag(slug);
+  if (!tag) notFound();
+  const posts = postsForTag(slug);
 
   return (
     <div className="section" style={{ paddingTop: 140 }}>

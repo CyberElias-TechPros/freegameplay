@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { apiBase } from "@/lib/api";
+import { searchPosts } from "@/lib/content";
 import { Reveal, SectionHead, EmptyState } from "@/components/primitives";
 import { AdUnit } from "@/components/ads";
 import type { SearchHit } from "@fg/shared";
@@ -28,14 +29,21 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const params = await searchParams;
   const query = (params.q ?? "").trim();
 
+  // Posts are frontend-local and always available; games/guides come from the
+  // content API. Either side may fail independently — search still works.
   let payload: { q: string; hits: SearchHit[]; tookMs: number } | null = null;
   if (query.length >= 2) {
+    const started = Date.now();
+    const localHits = searchPosts(query, 8);
+    let apiHits: SearchHit[] = [];
     try {
-      const res = await fetch(`${apiBase()}/api/search?q=${encodeURIComponent(query)}`, { next: { revalidate: 30 } });
-      if (res.ok) payload = await res.json();
+      const res = await fetch(`${apiBase()}/api/search?q=${encodeURIComponent(query)}&type=games,guides`, { next: { revalidate: 30 } });
+      if (res.ok) apiHits = ((await res.json()) as { hits: SearchHit[] }).hits;
     } catch {
-      payload = null;
+      apiHits = [];
     }
+    const hits = [...localHits, ...apiHits].sort((a, b) => b.score - a.score).slice(0, 24);
+    payload = { q: query, hits, tookMs: Date.now() - started };
   }
 
   const grouped = payload
@@ -59,7 +67,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
       {query.length < 2 ? (
         <EmptyState code="AWAITING_QUERY" title="What are you looking for?" note="Try “arcade”, “snake”, “breakout” or “guide”." />
       ) : !payload ? (
-        <EmptyState code="NO_SIGNAL" title="Search is unavailable" note="The content API did not respond — start it and check API_BASE." />
+        <EmptyState code="NO_SIGNAL" title="Search is unavailable" note="Please try again in a moment." />
       ) : payload.hits.length === 0 ? (
         <EmptyState code="NO_HITS" title={`No hits for “${query}”`} note="Try a shorter or broader term — search matches titles, excerpts and tags." />
       ) : (
@@ -77,7 +85,7 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
                     </span>
                     <div className="index-main">
                       <h3>
-                        <Link href={`/${TYPE_HREF[type]}/{h.slug}`}>{h.title}</Link>
+                        <Link href={`${TYPE_HREF[type]}/${h.slug}`}>{h.title}</Link>
                       </h3>
                       {h.excerpt ? <p>{h.excerpt}</p> : null}
                     </div>

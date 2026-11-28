@@ -11,6 +11,56 @@ const TYPE_LABEL: Record<string, string> = {
   guides: "Guides",
 };
 
+// The 500-post library ships as a slim static index (public/search-index.json).
+// Loaded lazily the first time the palette opens — never bundled, never blocking.
+interface IndexEntry { slug: string; title: string; excerpt: string | null; tags: string[] }
+let indexPromise: Promise<IndexEntry[]> | null = null;
+function loadIndex(): Promise<IndexEntry[]> {
+  if (!indexPromise) {
+    indexPromise = fetch("/search-index.json")
+      .then((r) => (r.ok ? (r.json() as Promise<IndexEntry[]>) : []))
+      .catch(() => []);
+  }
+  return indexPromise;
+}
+
+function scoreEntry(entry: IndexEntry, tokens: string[]): number {
+  const title = entry.title.toLowerCase();
+  const excerpt = (entry.excerpt ?? "").toLowerCase();
+  const tags = entry.tags.join(" ").toLowerCase();
+  let score = 0;
+  for (const t of tokens) {
+    if (title.includes(t)) score += title.startsWith(t) ? 6 : 4;
+    if (excerpt.includes(t)) score += 2;
+    if (tags.includes(t)) score += 2;
+  }
+  return score;
+}
+
+function localHits(entries: IndexEntry[], rawQuery: string, limit: number): SearchHit[] {
+  const tokens = rawQuery.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.filter((t) => t.length >= 2) ?? [];
+  if (tokens.length === 0) return [];
+  const hits: SearchHit[] = [];
+  for (const entry of entries) {
+    const score = scoreEntry(entry, tokens);
+    if (score > 0) {
+      hits.push({
+        type: "posts",
+        id: 0, // local posts have no server id; palette keys use slug below
+        slug: entry.slug,
+        title: entry.title,
+        excerpt: entry.excerpt,
+        coverUrl: null,
+        url: `/blog/${entry.slug}`,
+        score,
+        publishedAt: null,
+      });
+    }
+  }
+  hits.sort((a, b) => b.score - a.score);
+  return hits.slice(0, limit);
+}
+
 export function SearchPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -41,6 +91,7 @@ export function SearchPalette() {
 
   useEffect(() => {
     if (!open) return;
+    void loadIndex(); // warm the cache for instant results
     const previous = document.activeElement as HTMLElement | null;
     setQuery(""); setPayload(null); setSelected(0);
     const timer = setTimeout(() => inputRef.current?.focus(), 30);
@@ -68,9 +119,16 @@ export function SearchPalette() {
     }
     setLoading(true);
     try {
-      const res = await clientSearch(value, undefined, controller.signal);
+      const [entries, apiRes] = await Promise.all([
+        loadIndex(),
+        clientSearch(value, "games,guides", controller.signal).catch(() => ({ q: value, hits: [] as SearchHit[], tookMs: 0 })),
+      ]);
       if (controller.signal.aborted) return;
-      setPayload(res);
+      const posts = localHits(entries, value, 8);
+      const hits = [...posts, ...(apiRes?.hits ?? [])]
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 24);
+      setPayload({ q: value, hits, tookMs: apiRes?.tookMs ?? 0 });
       setSelected(0);
     } catch {
       if (!controller.signal.aborted) setPayload(null);
@@ -160,7 +218,7 @@ export function SearchPalette() {
                       flatIndex++;
                       const idx = flatIndex;
                       return (
-                        <button key={hit.id} className={`palette-hit${idx === selected ? " selected" : ""}`} onClick={() => go(hit)} onMouseEnter={() => setSelected(idx)}>
+                        <button key={`${hit.type}-${hit.slug}`} className={`palette-hit${idx === selected ? " selected" : ""}`} onClick={() => go(hit)} onMouseEnter={() => setSelected(idx)}>
                           {hit.coverUrl ? (
                             <img src={resolveMedia(hit.coverUrl) ?? undefined} alt="" />
                           ) : (

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { q } from "@/lib/api";
+import { listAuthors } from "@/lib/content";
 import { Reveal, SectionHead, EmptyState } from "@/components/primitives";
 
 export const revalidate = 300;
@@ -12,22 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default async function AuthorsPage() {
-  let authors;
-  try {
-    authors = (await q.authors()).items;
-  } catch {
-    return (
-      <div className="section" style={{ paddingTop: 160 }}>
-        <div className="container">
-          <EmptyState
-            code="NO_SIGNAL"
-            title="We couldn’t load this page"
-            note="Please refresh or try again shortly. Your saved local scores are not affected."
-          />
-        </div>
-      </div>
-    );
-  }
+  const authors = listAuthors();
 
   return (
     <div className="section" style={{ paddingTop: 140 }}>
