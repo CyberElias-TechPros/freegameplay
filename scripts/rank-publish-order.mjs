@@ -93,6 +93,50 @@ for (const ph of PHASES) {
   }
 }
 
+// ── Phase-split import envelopes (Option B from docs/content-500-publish-order.md) ──
+// Envelope shape intentionally identical to posts.json — the importer cannot
+// tell the difference. Posts keep their original publishedAt (all in the past,
+// so importing a phase activates it immediately) and are ordered by
+// publish-first position. Reassign publishedAt yourself if you want them
+// to drip out on the 10/week cadence instead.
+const original = JSON.parse(fs.readFileSync(path.join(ROOT, "data/content-500/posts.json"), "utf8"));
+const envelopePosts = original.records.posts;
+const postBySlug = new Map(envelopePosts.map((p) => [p.slug, p]));
+const phasesDir = path.join(ROOT, "data/content-500/phases");
+fs.mkdirSync(phasesDir, { recursive: true });
+const phaseManifest = [];
+for (const ph of PHASES) {
+  const members = scored.filter((s) => s.phase === ph.phase);
+  const phasePosts = members
+    .map((s) => postBySlug.get(s.slug))
+    .filter(Boolean);
+  if (phasePosts.length !== members.length) {
+    console.error(`phase ${ph.phase}: ${members.length - phasePosts.length} post(s) failed slug lookup`);
+    process.exit(1);
+  }
+  const envelope = {
+    sourceLabel: "content-plan-500",
+    kind: "seed",
+    records: {
+      categories: original.records.categories,
+      tags: original.records.tags,
+      authors: original.records.authors,
+      posts: phasePosts,
+    },
+  };
+  fs.writeFileSync(path.join(phasesDir, `phase-${ph.phase}.json`), JSON.stringify(envelope) + "\n");
+  phaseManifest.push({
+    phase: ph.phase,
+    weeks: ph.weeks,
+    label: ph.label,
+    count: phasePosts.length,
+    overallFrom: members[0]?.overall,
+    overallTo: members[members.length - 1]?.overall,
+    sourceIds: phasePosts.map((p) => p.sourceId),
+  });
+}
+fs.writeFileSync(path.join(phasesDir, "manifest.json"), JSON.stringify({ generated: new Date().toISOString().slice(0, 10), phases: phaseManifest }, null, 2) + "\n");
+
 const OUT_JSON = path.join(ROOT, "data/content-500/publish-first.json");
 const OUT_CSV = path.join(ROOT, "data/content-500/publish-first.csv");
 fs.writeFileSync(OUT_JSON, JSON.stringify({ generated: "2026-11-28", phases: PHASES, posts: scored }, null, 2) + "\n");

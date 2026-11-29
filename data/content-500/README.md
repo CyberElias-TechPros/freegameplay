@@ -12,6 +12,7 @@ Complete library generated from the 500-topic content plan.
 | `posts.json` | Import-ready envelope for `POST /api/admin/import`. `publishedAt` scheduled across the year (see below). |
 | `plan.json` | Structured plan: rank, topic, tier, week, slug, title, SEO, excerpt, tags, words. |
 | `publish-first.json` / `.csv` | Publish-readiness ranking of all 500 posts with four rollout phases (see `docs/content-500-publish-order.md`). Regenerate with `node scripts/rank-publish-order.mjs`. |
+| `phases/` | Ready-made import envelopes `phase-1..4.json` (+ `manifest.json`) — one per rollout wave. Same shape as `posts.json`; import in order. See `docs/content-500-publish-order.md`. |
 | `manifest.csv` | One row per post: rank, slug, title, tier, week, `published_at`, words, reading time, category, author. |
 | `preview.html` | Browsable index of all 500 drafts (review only). |
 | `README.md` | This file. |
