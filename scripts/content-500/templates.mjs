@@ -284,10 +284,10 @@ export const FAQ_BANKS = {
   ],
 };
 
-export function faqsFor(model, rank) {
+export function faqsFor(model, rank, n = 8) {
   const bank = FAQ_BANKS[model] ?? FAQ_BANKS.f2p;
-  const start = rank % bank.length;
-  return [...bank.slice(start), ...bank.slice(0, start)];
+  const start = (rank * 5 + 2) % bank.length;
+  return [...bank.slice(start), ...bank.slice(0, start)].slice(0, Math.min(n, bank.length));
 }
 
 // ── Roundup themes: topic keywords → DB tags + explicit overrides ──
@@ -552,3 +552,200 @@ export const SPECIAL_CONTENT = {
 export const SAFETY_FOOTER = "<p><em>FreeGameplay only links to official sources. If a site offers a paid game for free, it is a scam. Always get games from the official site or store.</em></p>";
 
 export const OFFICIAL_ROUTE_NOTE = "<p><strong>Official route:</strong> Get this game only from the official source linked above. Never use unofficial download sites.</p>";
+
+// ── Expanded FAQ banks (v2) — pick 8 per post, rotated by rank ──
+FAQ_BANKS.f2p.push(
+  ["How do I avoid pay-to-win traps?", "Play for a week without spending and watch what the store sells. If it sells only cosmetics, passes and convenience, you are fine. If it sells power, treat the game as a live-service store and decide whether the grind is fun for you."],
+  ["Can free players reach the top?", "In fair free-to-play games, yes. The store should never sell anything that ranks you higher than an equally skilled free player. Check the competitive scene for free players — if they exist there, the game is fair."],
+  ["Is my progress safe?", "Yes, on official clients. Never use modified clients or third-party account services. If the publisher bans modified clients (almost all do), you lose everything."],
+  ["What happens if I stop playing?", "Your account stays. Most free games are live services; content rotates with seasons. You can step away and return — the game will be waiting, free, whenever you come back."],
+  ["Are free-to-play games legal?", "Yes. Free-to-play games are the legal, official distribution model for some of the biggest games ever made. Downloading them from official sources is always legal."],
+  ["Do free games have ads?", "Rarely in the client itself. Some mobile games show ads; most PC and console free-to-play games do not. If ads interrupt gameplay often, the game is built to sell you things — judge it by that."],
+);
+FAQ_BANKS.paid.push(
+  ["Where should I buy it?", "From the official store: the publisher's site, Steam, the PlayStation Store, Xbox, Nintendo or the platform storefront you already use. Never from key resellers — the keys are often stolen or region-locked."],
+  ["Will it go on sale?", "Almost certainly. Paid games cycle through sales regularly — big franchises go 30-70% off several times a year. Wishlist it and wait."],
+  ["Can I get a refund?", "On Steam and most consoles, yes, inside the refund window (Steam: under 2 hours played / 14 days, others vary). Check the store policy before buying. Refunds are part of the official route."],
+  ["Is Game Pass a good route?", "If the game is in your subscription library, it is the best deal: it costs what you already pay. Check your subscription before buying separately."],
+  ["What about deluxe or ultimate editions?", "They add cosmetics, soundtracks and early access — not gameplay power. The standard edition is almost always enough. Only buy up if a deluxe contains something you truly want."],
+  ["Is it worth full price?", "If you love the genre, yes. Try the free routes first: a demo, a trial, a free weekend. If none exist, wishlist it and wait for a sale instead of impulse-buying at full price."],
+);
+FAQ_BANKS.browser.push(
+  ["Does it work on mobile?", "Many browser games work on phones and tablets through the same URL. Try the official page on your phone — if the controls do not fit, the desktop version is the best experience."],
+  ["Will it run on an old computer?", "Yes. Browser games are built for wide compatibility. If your browser is updated, almost any browser game will run."],
+  ["Is it safe to play?", "The official game is safe. Only play on the official domain. Clone sites copy the visual identity of real games and serve malware — the URL is the tell, not the graphics."],
+  ["Can I save my progress?", "Some browser games save to your account or browser storage; others reset each visit. Check the official page for save options. Incognito mode usually wipes progress."],
+  ["Are browser games really free?", "Yes. The official version is free. Some show ads between sessions to support the developers — that is how the game stays free."],
+  ["What is the best ad-free route?", "Many browser games offer premium, ad-free or offline editions. Check the official site for a premium option. It is usually a one-time, optional purchase."],
+);
+FAQ_BANKS.oss.push(
+  ["Can I modify the game?", "Yes — that is the point of open source. The code is public. You can mod it, fork it, translate it, and even redistribute it under the project's license. Check the license for the exact terms."],
+  ["How do I update it?", "Through the official site or the project's release page (often GitHub). Download the new build over the old. Save files are usually portable — back them up first."],
+  ["Is support available?", "Yes, from the community. Official wikis, forums, Discord servers and issue trackers are where the answers live. Maintainers and veteran players answer quickly."],
+  ["Will it work offline?", "Usually yes. Open-source games rarely phone home or require a connection. That is one of their biggest advantages over live-service titles."],
+  ["Can I play it on Linux or Steam Deck?", "Very often, yes. Many open-source games run natively on Linux and Steam Deck. Check the official site for supported platforms."],
+  ["Why would developers give games away?", "Passion, reputation and a love of the craft. Communities keep projects alive by contributing code, art, translations and donations. If you enjoy the game, consider donating or contributing."],
+);
+
+
+// ── Progression path banks (model-specific) ──
+export const PROGRESSION_BANKS = {
+  f2p: [
+    ["Week one", "Finish the tutorial or opening quests. Learn the core loop, pick one mode to main, and set your graphics/sensitivity before you judge the game."],
+    ["Month one", "Reach the intermediate ranks or the first few regions/chapters. You will start seeing why players stay — deeper systems, better rewards, real community."],
+    ["Long-term", "Join a guild/clan/frequency if you enjoy it. Follow the seasonal roadmap, set a collection or rank goal, and ignore the store until you have nothing else you want to do."],
+  ],
+  paid: [
+    ["Hour one", "Play the opening slowly. Paid games front-load their tutorial; systems unlock over the first few hours. Rushing past them is the #1 regret."],
+    ["First day", "Push through the first act/chapter and let the systems open up. Note what you enjoy — that tells you whether the full price was fair."],
+    ["First weeks", "If the game has an endgame (NG+, post-game, challenge modes), start it once you understand the mechanics. That is where the value is."],
+  ],
+  browser: [
+    ["First session", "Play three rounds and ignore everything except the controls. Browser games are short-loop by design."],
+    ["A week in", "Try one variant, one new mode or one daily challenge. The replayability is in the variety, not the campaign."],
+    ["Long-term", "Bookmark it. The best browser games stay open in a tab for months — a two-minute reset between real work."],
+  ],
+  oss: [
+    ["First hour", "Read the getting-started page, install the official build, and finish the tutorial or first scenario. Do not mod anything yet."],
+    ["First sessions", "Play vanilla first. Learn the loop, then look at community mods — the best mods make a good game great."],
+    ["Long-term", "Contribute. Bug reports, translations, art, or code — open-source games live on contributions. Even one good bug report helps."],
+  ],
+};
+
+export function progressionFor(model) {
+  return PROGRESSION_BANKS[model] ?? PROGRESSION_BANKS.f2p;
+}
+
+// ── Monetization reality checks (model + tag-aware) ──
+function pick(seed, options) {
+  let h = 2166136261 >>> 0;
+  const s = String(seed);
+  for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = (h * 16777619) >>> 0; }
+  return options[h % options.length];
+}
+export function monetizationCheck(model, tags, name) {
+  const tagText = (tags ?? []).join(" ");
+  if (model === "f2p") {
+    if (tagText.includes("mobile") || tagText.includes("android") || tagText.includes("ios")) {
+      return pick(name, [
+        `${name} monetizes on mobile with a store full of temptations. The free route is real — you can play everything essential for $0 — but the mobile store is designed to make you feel pressure to spend. Set a budget (zero is a valid budget) or play on PC or console where temptations are gentler.`,
+        `On mobile, ${name} wears its storefront proudly: packs, passes and limited-time offers. The core game is free forever — but the mobile store is the most aggressive version of it. A strict zero budget, or the PC release, is the peaceful route.`,
+        `${name} on a phone sells hardest and costs nothing. Every essential is free; the pressure to spend is a design choice, not a requirement. Decide your budget on day one — and remember zero is a complete answer.`,
+      ]);
+    }
+    if (tagText.includes("mmorpg")) {
+      return pick(name, [
+        `${name} is a live-service MMO. The store sells cosmetics, mounts and conveniences. Nothing required to progress is sold — but the world is designed so paying players feel great in it. That is the trade: a rich world, free, with temptation built in.`,
+        `${name} runs a convenience store next to an endless world. Mounts, dyes, queue priority: paid. Levels, raids, stories: free. Live-service MMOs survive on optional spending — your wallet is invited, never required.`,
+        `As an MMO, ${name} monetizes the lifestyle, not the ledger. No paid power gates the content — but the store is permanently stocked with the things that make an avatar yours. Temptation is the product; power never is.`,
+      ]);
+    }
+    return pick(name, [
+      `${name} sells cosmetics, passes and convenience. Nothing that decides matches or locks content is sold. If you ever feel forced to pay, you are not playing the game — you are shopping in it. Step away, or treat every purchase as optional, because it is.`,
+      `The ${name} store is a suggestion box, not a gate. Skins, emotes, passes: cosmetic and optional. Match outcomes and content access are never for sale. Play for free indefinitely — the store loses nothing by waiting for you.`,
+      `${name} makes its money on expression, not advantage. Paying changes how you look, never how you win. If the store ever blurs that line, that is the moment to close it — and with ${name}, it does not.`,
+    ]);
+  }
+  if (model === "paid") {
+    return pick(name, [
+      `${name} costs money — that is the model. The good news: no subscription, no battle pass, no currency, no store. You pay once and own the whole thing (minus any expansions). That is the fairest deal in gaming, and the free alternatives below are how you decide whether ${name} is the one for you.`,
+      `${name} practices the oldest honest deal in games: money in, game out. No seasons, no passes, no economy inside — expansions are the only extra purchases, and they are obviously optional. Whether ${name} is worth that one price is what the free routes below help you test.`,
+      `Buying ${name} is a single decision, not a subscription to a decision engine. One price, full game, end of transaction. The smart move is to test your appetite with the free routes first — and only if ${name} earns it, buy once.`,
+    ]);
+  }
+  if (model === "browser") {
+    return pick(name, [
+      `${name} is free because of ads, sponsorships or donations. Ads are how the game survives — if you enjoy it, consider the premium/ad-free option or a donation. It keeps the servers on and the game free for everyone else.`,
+      `${name} exists thanks to the quietest economy on the internet: ads between rounds and voluntary support. There is no paywall inside the game — only the option to fund the servers keeping it up for everyone.`,
+      `Free browser games are not magic — they are ad-supported or donation-supported. ${name} costs you nothing because someone else's ad budget or a generous player covers the bandwidth. A bookmark is the least you can give back.`,
+    ]);
+  }
+  return pick(name, [
+    `${name} is open source and community-funded. No company can take it away, no subscription exists, and no ads will interrupt you. Donations and contributions are the only economy here — entirely optional, deeply appreciated.`,
+    `${name} has no owner, no store, no license server. The code belongs to everyone — that is why it costs nothing and why it will outlive any publisher. If it adds value to your life, the project accepts donations and contributions, never payments.`,
+    `Open source is ${name}'s business model and its magic trick at once. Communities maintain it, mirrors host it, and nobody can switch it off or put it behind a paywall. Support it with a bug report or a donation — never with a purchase.`,
+  ]);
+}
+
+// ── Expanded mistakes banks ──
+export const MODEL_MISTAKES = {
+  f2p: [
+    ["Spending on day one", "The store is designed to tempt you in the first sessions. Wait a week. You will know exactly what is worth it — and most players decide nothing is."],
+    ["Chasing everything", "Live-service games release content constantly. Pick your mode and your event, skip the rest, and you will have more fun with fewer FOMO binges."],
+  ],
+  paid: [
+    ["Buying the deluxe edition first", "Deluxe means early access and cosmetics — not more game. The standard edition gives you the full experience; upgrade later only if you love it."],
+    ["Review-bombing the free price you never paid", "Every game at launch has rough edges. Give it two patches or wait for the definitive edition — your patience is worth 30-50% off."],
+  ],
+  browser: [
+    ["Chasing clones and sites with similar names", "Clones steal real games' assets and serve malware. The official domain is the only safe one — check the URL before you play."],
+    ["Expecting a campaign", "Browser games are short-loop. If you want a 40-hour story, this is not that — try the alternatives below."],
+  ],
+  oss: [
+    ["Skipping the release notes and changelogs", "Open-source games patch frequently. Skim what changed before an update — sometimes a setting or a path moves."],
+    ["Judging the game by its oldest forum threads", "Open-source games age quickly. Old Reddit threads about bugs are often months stale. Try the current build yourself."],
+  ],
+};
+
+export function modelMistakesFor(model) {
+  return MODEL_MISTAKES[model] ?? MODEL_MISTAKES.f2p;
+}
+
+// ── Generic guide/explainer FAQs (rotated by rank) ──
+export const GENERIC_FAQS = [
+  ["Is this really free and legal?", "Yes. Everything in this guide is an official, legal route: free games, trials, free weekends, giveaways and open-source software. We never link to unofficial download sites or piracy tools."],
+  ["How often do free games rotate?", "Weekly and monthly giveaways rotate on fixed schedules: the Epic Games Store rotates free games every Thursday, Prime Gaming rotates monthly, and Steam runs free weekends around major sales. Set a reminder and claim your picks."],
+  ["Do I need every free game?", "No. Claim broadly if a giveaway is due to expire, because claiming is free; but install only what you will actually play. Your library is not a trophy shelf."],
+  ["Are free games safe?", "From official sources only, yes. The dangers — malware, stolen accounts, fake download sites — all live on unofficial sites. If a page is not the publisher or a major store, it is not safe."],
+  ["Can I keep giveaway games forever?", "Most stores give you the license permanently once claimed (Epic is the famous example, with GOG and Steam similar). Subscription perks (Prime Gaming) keep games while you keep the subscription — check the terms."],
+  ["Why do companies give games away?", "Storefronts buy players: a free game brings you into their store and community. Publishers move stock, build hype and re-engage lapsed players. You win by claiming from official sources."],
+  ["What is the best way to never miss a giveaway?", "Follow official store newsletters, check the store on the day it rotates (Epic: Thursday), and bookmark giveaway trackers. Our Free This Week hub lists the current offers."],
+  ["Can free games be resold later?", "Never. Reselling claimed games is against store terms and often illegal. Claim games for your own library and your own playtime."],
+  ["Do I need a fast internet connection?", "For giveaways, yes, but one-time only — downloads are often big. For browser games, almost any connection works. For streaming, 10+ Mbps is recommended."],
+  ["Where should I start?", "Start with one game from this guide, play it free tonight, and bookmark our roundups. The best free game is the one you actually play."],
+];
+
+export function genericFaqsFor(rank, n = 8) {
+  const start = (rank * 4 + 1) % GENERIC_FAQS.length;
+  return [...GENERIC_FAQS.slice(start), ...GENERIC_FAQS.slice(0, start)].slice(0, Math.min(n, GENERIC_FAQS.length));
+}
+
+// ── Hand-authored deep-dive sections for the nine evergreen explainer/series posts ──
+export const SPECIAL_EXTRA = {
+  3: [
+    ["Reading the Thursday rotation like a pro", "<p>Epic's weekly giveaway is announced on Thursdays and the game is claimable for seven days. The store shows both the current free game and next week's teaser. Experienced claimers build a two-minute weekly ritual: open the store, claim the current game, note next week's title, and check the coming banner for a hide-and-reveal where the game is a mystery until midnight. There is no such thing as too many free games — claim even the ones you will never install. Claimed games are permanently tied to your account and survive store revamps, launcher changes and replatforming.</p>"],
+    ["Common mistakes Epic free-game claimers make", "<ul><li><strong>Waiting to decide.</strong> The free window is short. Claim it now; uninstall never has a timer.</li><li><strong>Using a second account to claim twice.</strong> That violates store terms and risks both accounts. Claim once on your own account.</li><li><strong>Ignoring the launcher-free route.</strong> You can claim in a browser — no launcher install required just to own the game.</li><li><strong>Assuming a giveaway game is low quality.</strong> Full-price games from major publishers appear every month. The price tag disappears; the game does not.</li></ul>"],
+  ],
+  8: [
+    ["The seven routes, ranked by effort", "<p><strong>Zero effort:</strong> browser games — click and play. <strong>One minute:</strong> claiming a weekly giveaway. <strong>Five minutes:</strong> installing a free-to-play game from an official store. <strong>One evening:</strong> setting up an open-source game, especially on Linux. <strong>A weekend:</strong> a free trial to decide whether a paid game deserves your money. <strong>A subscription:</strong> Prime Gaming and Game Pass, if you already pay for Amazon or Xbox. <strong>A sale watch:</strong> wishlisting demos and free weekends for the paid games you actually want.</p>"],
+    ["How to build a free-first library", "<p>Pick one route per session and stick to it for a week. Week one: claim every giveaway that expires. Week two: install one free-to-play game and stick with it. Week three: try one open-source project you have never heard of. Week four: look up whether your favourite paid game had a demo. Four weeks later you will own a real library, spend nothing, and have clear opinions. That is the whole method.</p>"],
+  ],
+  9: [
+    ["The anatomy of a scam page, step by step", "<p>Fake free-game pages follow a script. They show a big download counter (\u201c1,234,567 downloads this week!\u201d), a countdown timer, glowing reviews with no profile links, and a download button larger than the actual game window. Some ask you to \u201cverify you are human\u201d with a survey that harvests email, phone number and credit-card details. Others push a \u201cfree installer\u201d that is actually adware bundling a hijacked browser. The page may even name the real game — the artwork is stolen from the official store, which is the point.</p>"],
+    ["A permanent safety checklist", "<ol><li><strong>Domain first.</strong> The only safe domains are publisher domains and major stores. Everything else fails the test.</li><li><strong>Search the exact game plus publisher</strong> — never plus the word free. You will land on the official page or a review, not a trap.</li><li><strong>Check the URL for homoglyphs</strong> (rn replaced by m, zero replaced by o) — a classic clone trick.</li><li><strong>Never install browser extensions</strong> a game page asks for. Real games install nothing through the browser.</li><li><strong>If you entered credentials</strong>, change that password immediately and enable two-factor authentication everywhere.</li></ol>"],
+  ],
+  83: [
+    ["How Steam structures free weekends", "<p>Steam free weekends are publisher-funded promotions, usually running Thursday to Monday around a sale. The game becomes fully playable for the weekend; saves usually persist, which means you can return to the paid game later and keep your progress. Publishers use them to re-introduce older titles, launch sibling editions, and pull new players into live games before a content drop. The free weekend page on Steam lists every active offer — check it on Thursday and again on Friday, because the list updates.</p>"],
+    ["Turning weekends into a discount pipeline", "<p>When a game you tried during a free weekend is on sale inside the weekend window, buy it then. Steam discounts stack with the goodwill you just built, and you keep your save. If you missed the weekend, wishlist the game; Steam emails you the moment it goes on sale. Wishlisting three games you actually want beats impulse-buying ten. Freeweekends also pair well with family sharing: one owner in a household can share the library with family members, and free weekends let everyone try it first.</p>"],
+  ],
+  84: [
+    ["How Prime Gaming claims actually work", "<p>Prime Gaming bundles rotate monthly and tie to your Amazon account. Games and loot are claimed on gaming.amazon.com, then linked to the store you play on — Riot, Blizzard, Rockstar, Epic, GOG and others each have a linking flow. Most monthly game claims are yours to keep as long as you keep your Prime subscription; the loot (skins, currency, packs) is usually yours permanently once redeemed. The linking step is where people get stuck: link your game accounts to Prime once, and each month's claim becomes one click.</p>"],
+    ["Getting real value from Prime loot", "<p>Rank the freebies by permanence. Monthly game claims: play them or wishlist them — they are the headline value. In-game currency and skins: claim only for games you actively play; they clog inventories otherwise. Prime Day and Black Friday double-dips often stack game claims with Twitch drops — enable Twitch linking so watching a partner stream during a drop window adds extra loot automatically. And read the fine print each month: one month's claim might be a subscription you did not want; skip those and keep the games.</p>"],
+  ],
+  85: [
+    ["GOG free games beyond the homepage", "<p>Beyond the front-page giveaways, GOG runs seasonal events (winter, summer), occasional mystery boxes, and the long-running <em>GOG Mystery Gift</em> program for newsletter subscribers. GOG also revives delisted games via community votes, and its \u201cgive away a game you own\u201d mechanic occasionally circulates free copies legitimately. GOG free games are DRM-free, which means the installer works offline forever, even if GOG shut down — no other major store can promise that. That ownership model is the reason GOG giveaways punch above their weight.</p>"],
+    ["A claiming strategy for GOG", "<p>Make the GOG giveaway check part of an existing habit — Sunday evening library maintenance, for instance. Claim immediately when you see a free game: the claim window is days, not weeks, and missing it means paying full price. Install the good ones within a month; GOG installers never expire, so there is no rush, but your future self will thank you for a tidy library. And keep the offline installers for claimed games — backing them up is free and permanent.</p>"],
+  ],
+  87: [
+    ["The five questions that expose pay-to-win", "<ol><li><strong>What does the store sell?</strong> Cosmetics-only is fair; power is not.</li><li><strong>Can free players earn the same items?</strong> Slower-but-possible is fair; never-possible is not.</li><li><strong>Do paying players win more in ranked?</strong> If high ranks are full of paying accounts, the game decides matches for you.</li><li><strong>Are strong units behind gacha pulls?</strong> Random paid power is pay-to-win by definition.</li><li><strong>What do the top players spend?</strong> Watch tournament players' accounts — if they never spend, the ceiling is fair.</li></ol>"],
+    ["Paying for speed is not the same as paying to win", "<p>Many fair games sell acceleration: faster queue times, XP boosts, extra slots, earlier access to cosmetics for your grind. These tempt you but never decide the outcome of a match or the viability of a character's build. The mental model that keeps you safe: <em>convenience and expression are fair game for stores; outcomes are not.</em> If the purchase changes what you look like, you are fine. If it changes what happens in the win screen, walk away.</p>"],
+  ],
+  88: [
+    ["Subscriptions vs one-time purchases in games", "<p>A third model sits beside free-to-play and freemium: subscriptions. World of Warcraft, Final Fantasy XIV and many MMOs charge a monthly fee. That is neither free-to-play nor freemium — it is a subscription, and it is honest about what it is. The trap to avoid is hybrid models: a game that is \u201cfree\u201d but gates the endgame behind a subscription, or a \u201cfree\u201d game whose battle pass is effectively mandatory to play competitively. Read what the asterisk says before you commit your time.</p>"],
+    ["A field guide to store language", "<ul><li><strong>\u201cFree-to-play\u201d</strong> — full game free; store sells optional extras.</li><li><strong>\u201cFreemium\u201d</strong> — free tier with a premium upgrade.</li><li><strong>\u201cFree trial\u201d</strong> — time-limited or level-limited access to a paid game, e.g. FFXIV's free trial up to level 70.</li><li><strong>\u201cFree base game\u201d</strong> — core game free; expansions paid, e.g. The Sims 4.</li><li><strong>\u201cEarly access\u201d</strong> — paid now, unfinished. Not free, and not a bargain on goodwill alone.</li></ul>"],
+  ],
+  89: [
+    ["Measuring your connection before you judge the games", "<p>Cloud gaming rises or falls on latency. Run a speed test to your service's nearest datacenter (GeForce Now shows your ping after a few minutes of play; Xbox Cloud and Boosteroid show it in settings). Under 20 ms is excellent, 20–45 ms is playable with wired ethernet, 45–80 ms is playable only for turn-based and single-player, and above 80 ms the stream will feel like it is fighting you. Wi-Fi 5 GHz with a clear line to the router, or ethernet, is the difference between \u201cmagic\u201d and \u201cfrustrating\u201d.</p>"],
+    ["A realistic weekly cloud routine", "<p>Use cloud for three jobs: <strong>trying before buying</strong> — stream the demo or trial, then buy only if it sticks; <strong>couch co-op on the TV</strong> — a cheap Android TV box turns your living room into a console with no installs; <strong>travel laptops</strong> — a 2016 laptop with no GPU streams AAA games beautifully at 10+ Mbps. Avoid cloud for competitive ranked play, and avoid month-long subscriptions until you have measured your latency for a week. The free tier exists precisely so you never have to guess.</p>"],
+  ],
+};
