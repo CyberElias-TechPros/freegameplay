@@ -301,12 +301,32 @@ function modelMistakesItems(model) {
 function link(url, text) { return `<a href="${esc(url)}">${esc(text)}</a>`; }
 function officialLink(entry) { return link(entry.u, `official ${entry.n} page`); }
 
+// Pick up to `count` distinct FreeGameplay entries to recommend next.
+// Never returns `entry` itself; backfills from same genre, then same model,
+// then same lead tag, so a thin `alts` list in the DB never ships as
+// "the same game listed four times".
+function similarGames(entry, count) {
+  const out = [];
+  const seen = new Set([entry.n]);
+  const push = (g) => {
+    if (g && !seen.has(g.n)) { seen.add(g.n); out.push(g); }
+  };
+  for (const n of entry.alts ?? []) push(GAME_BY_NAME.get(n));
+  if (out.length < count) for (const g of GAME_DB) { if (out.length >= count) break; if (g.g === entry.g) push(g); }
+  if (out.length < count) for (const g of GAME_DB) { if (out.length >= count) break; if (g.m === entry.m) push(g); }
+  if (out.length < count && entry.tags?.length) {
+    const tag = entry.tags[0];
+    for (const g of GAME_DB) { if (out.length >= count) break; if (g.tags?.includes(tag)) push(g); }
+  }
+  return out.slice(0, count);
+}
+
 function faqHtml(faqs) {
   return "<h2>Frequently asked questions</h2>" + faqs.map(([q, a]) => `<h3>${esc(q)}</h3><p>${esc(a)}</p>`).join("");
 }
 
 function altsHtml(entry, relatedPosts) {
-  const alts = (entry.alts ?? []).map((n) => GAME_BY_NAME.get(n)).filter(Boolean).slice(0, 4);
+  const alts = similarGames(entry, 4);
   if (!alts.length) return "";
   const items = alts.map((a) => `<li><strong>${esc(a.n)}</strong> — ${esc(a.free)} Get it from the ${officialLink(a)}.</li>`).join("");
   return `<h2>Free alternatives</h2><p>If ${esc(entry.n)} is not for you, these free games give you a similar experience:</p><ul>${items}</ul>`;
@@ -450,7 +470,7 @@ function browserBody(row, entry, relatedPosts) {
   const tips = tipsFor(entry.g, row.rank);
   const faqs = faqsFor("browser", row.rank);
   const tipItems = tips.map(([t, d]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}</li>`).join("");
-  const alts = (entry.alts ?? []).map((n) => GAME_BY_NAME.get(n)).filter(Boolean).slice(0, 5);
+  const alts = similarGames(entry, 5);
   const altItems = alts.map((a) => `<li><strong>${esc(a.n)}</strong> — ${esc(a.free)} Play it free at the ${officialLink(a)}.</li>`).join("");
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
@@ -510,7 +530,7 @@ function ossBody(row, entry, relatedPosts) {
   const tips = tipsFor(entry.g, row.rank);
   const faqs = faqsFor("oss", row.rank);
   const tipItems = tips.map(([t, d]) => `<li><strong>${esc(t)}.</strong> ${esc(d)}</li>`).join("");
-  const alts = (entry.alts ?? []).map((n) => GAME_BY_NAME.get(n)).filter(Boolean).slice(0, 4);
+  const alts = similarGames(entry, 4);
   const altItems = alts.map((a) => `<li><strong>${esc(a.n)}</strong> — ${esc(a.free)} Get it from the ${officialLink(a)}.</li>`).join("");
   const legacy = entry.note ? `<p><strong>Status note:</strong> ${esc(entry.note)}</p>` : "";
   return `
