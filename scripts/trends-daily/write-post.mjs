@@ -1,7 +1,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 // write-post.mjs — turn a trending topic into a validated FreeGameplay post.
 //
-// Calls an LLM (Anthropic by default, OpenAI if LLM_PROVIDER=openai) and asks
+// Calls Arena by default (explicit Anthropic/OpenAI selection also supported), requesting
 // for STRICT JSON matching the repo's post envelope. The prompt hard-constrains
 // links to store-search URLs + a provided allowlist of internal slugs, so the
 // output almost always passes validatePost(). If no API key is set, it throws
@@ -12,6 +12,24 @@
 
 const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
+const ARENA_URL = "https://api.arena.ai/v1/chat/completions";
+
+// Router-only policy: no direct-model fallback. Router pricing varies; these
+// request and token limits are not an account-level dollar guarantee.
+export const ALLOWED_ARENA_MODELS = new Set(["coding-router-preview"]);
+export const MAX_OUTPUT_TOKENS = 3500;
+export const MAX_PROMPT_BYTES = 24000;
+export const MAX_ARENA_REQUESTS = 3;
+let arenaRequests = 0;
+
+export function assertRouterArenaRequest(model, prompt, system = systemPrompt()) {
+  if (!ALLOWED_ARENA_MODELS.has(model)) {
+    throw new Error(`Budget policy blocks Arena model: ${model}. Only Arena Router is allowed; no direct-model fallback.`);
+  }
+  if (Buffer.byteLength(prompt + system, "utf8") > MAX_PROMPT_BYTES) {
+    throw new Error("Budget policy: prompt exceeds 24000 bytes; request not sent");
+  }
+}
 
 export class NoKeyError extends Error {}
 
@@ -65,7 +83,7 @@ function systemPrompt() {
     "6. Internal links: use 2–3 of the provided INTERNAL SLUGS as 'Keep reading' links,",
     "   formatted <a href=\"/blog/<slug>\">Visible Title</a>. Only use slugs from the list.",
     "7. No banned wording anywhere: crack, repack, torrent, keygen, 'free download'.",
-    "8. Length: at least 700 words of real, specific, useful prose (not filler, not lists).",
+    "8. Length: 700–850 useful words. Do not pad the article or exceed 850 words.",
     "9. Answer the actual reader question in the opening paragraph. Choose headings for this",
     "   specific topic: a roundup needs comparisons, a setup guide needs ordered steps,",
     "   and a free-vs-paid guide needs the limits and costs. Do not force every topic into",
@@ -124,27 +142,31 @@ async function callAnthropic(prompt, model, apiKey) {
     },
     body: JSON.stringify({
       model,
-      max_tokens: 8000,
+      max_tokens: MAX_OUTPUT_TOKENS,
       system: systemPrompt(),
       messages: [{ role: "user", content: prompt }],
     }),
   });
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`Anthropic ${res.status}: ${body.slice(0, 300)}`);
+    throw new Error(`Anthropic request failed (HTTP ${res.status})`);
   }
   const data = await res.json();
   return data.content?.[0]?.text ?? "";
 }
 
-async function callOpenAI(prompt, model, apiKey) {
-  const res = await fetch(OPENAI_URL, {
+async function callOpenAI(prompt, model, apiKey, provider = "openai") {
+  if (provider === "arena") {
+    assertRouterArenaRequest(model, prompt);
+    if (arenaRequests >= MAX_ARENA_REQUESTS) throw new Error("Budget policy: maximum 3 Arena requests per process reached");
+    arenaRequests++;
+  }
+  const res = await fetch(provider === "arena" ? ARENA_URL : OPENAI_URL, {
     method: "POST",
     signal: AbortSignal.timeout(120000),
     headers: { "content-type": "application/json", authorization: `Bearer ${apiKey}` },
     body: JSON.stringify({
       model,
-      max_tokens: 8000,
+      max_tokens: MAX_OUTPUT_TOKENS,
       messages: [
         { role: "system", content: systemPrompt() },
         { role: "user", content: prompt },
@@ -152,21 +174,23 @@ async function callOpenAI(prompt, model, apiKey) {
     }),
   });
   if (!res.ok) {
-    const body = await res.text();
-    throw new Error(`OpenAI ${res.status}: ${body.slice(0, 300)}`);
+    throw new Error(`${provider === "arena" ? "Arena" : "OpenAI"} request failed (HTTP ${res.status})`);
   }
   const data = await res.json();
   return data.choices?.[0]?.message?.content ?? "";
 }
 
 export async function generatePost(topic, ctx, feedback, previousDraft) {
-  const provider = (process.env.LLM_PROVIDER || (process.env.ANTHROPIC_API_KEY ? "anthropic" : "openai")).toLowerCase();
-  if (!["anthropic", "openai"].includes(provider)) throw new Error("Unsupported LLM_PROVIDER");
-  const apiKey = provider === "anthropic" ? process.env.ANTHROPIC_API_KEY : process.env.OPENAI_API_KEY;
-  if (!apiKey) throw new NoKeyError("no LLM API key configured");
+  const provider = (process.env.LLM_PROVIDER || "arena").toLowerCase();
+  if (!["arena", "anthropic", "openai"].includes(provider)) throw new Error("Unsupported LLM_PROVIDER");
+  const keyName = { arena: "ARENA_API_KEY", anthropic: "ANTHROPIC_API_KEY", openai: "OPENAI_API_KEY" }[provider];
+  const apiKey = process.env[keyName];
+  if (!apiKey) throw new NoKeyError(`Missing ${keyName} for ${provider}; no provider fallback is performed`);
 
   const model =
-    provider === "openai"
+    provider === "arena"
+      ? process.env.ARENA_MODEL || "coding-router-preview"
+      : provider === "openai"
       ? process.env.OPENAI_MODEL || "gpt-4o-mini"
       : process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";
 
@@ -178,8 +202,8 @@ export async function generatePost(topic, ctx, feedback, previousDraft) {
     "Do not invent facts to fill gaps. Preserve only allowed links and return the same JSON schema.\n" +
     JSON.stringify(previousDraft) : "");
   const raw =
-    provider === "openai"
-      ? await callOpenAI(prompt, model, apiKey)
+    provider !== "anthropic"
+      ? await callOpenAI(prompt, model, apiKey, provider)
       : await callAnthropic(prompt, model, apiKey);
 
   const parsed = extractJson(raw);
