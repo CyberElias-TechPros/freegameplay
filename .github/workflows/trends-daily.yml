@@ -1,0 +1,62 @@
+name: Trends Daily Blog
+
+on:
+  schedule:
+    # Daily at 05:23 UTC. NOTE: GitHub runs scheduled workflows from the
+    # repository's DEFAULT branch, so this cadence activates once this file is
+    # merged to `main`. Until then, use the "Run workflow" button below to test.
+    - cron: "23 5 * * *"
+  workflow_dispatch:
+    inputs:
+      geo:
+        description: "Google Trends geo (country code)"
+        required: false
+        default: "US"
+      force_topic:
+        description: "Force a specific topic instead of using trends (optional)"
+        required: false
+        default: ""
+
+concurrency:
+  group: trends-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # The pipeline scripts are zero-dependency Node ESM — no npm install needed.
+      - name: Run trends → blog pipeline
+        env:
+          GEO: ${{ github.event.inputs.geo || 'US' }}
+          HL: "en-US"
+          FORCE_TOPIC: ${{ github.event.inputs.force_topic || '' }}
+          LLM_PROVIDER: ${{ vars.LLM_PROVIDER || 'anthropic' }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-4-5' }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+        run: node scripts/trends-daily/run.mjs
+
+      - name: Commit generated post + artifacts
+        run: |
+          git config user.name "trends-bot"
+          git config user.email "trends-bot@users.noreply.github.com"
+          git add data/trends-daily apps/web/src/generated/posts.json
+          if git diff --cached --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git commit -m "chore(trends): daily Google Trends blog post $(date -u +%F)"
+          git push

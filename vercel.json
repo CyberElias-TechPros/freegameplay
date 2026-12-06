@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nextjs",
+  "installCommand": "npm ci",
+  "buildCommand": "npm run build --workspace @fg/web",
+  "outputDirectory": "apps/web/.next",
+  "env": {
+    "NEXT_PUBLIC_SITE_URL": "https://freegameplay.site",
+    "API_BASE": "https://freegameplay-api.your-subdomain.workers.dev"
+  }
+}

@@ -25,7 +25,10 @@
     "smoke": "node scripts/smoke.mjs",
     "build:mobile": "npm run build --workspace @fg/mobile",
     "android:sync": "npm run android:sync --workspace @fg/mobile",
-    "test:browser": "playwright test --config playwright.config.mts"
+    "test:browser": "playwright test --config playwright.config.mts",
+    "trends:fetch": "node scripts/trends-daily/fetch-trends.mjs",
+    "trends:daily": "node scripts/trends-daily/run.mjs",
+    "trends:merge": "node scripts/trends-daily/merge.mjs"
   },
   "engines": {
     "node": ">=22.13.0"
