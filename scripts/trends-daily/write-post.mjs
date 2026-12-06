@@ -14,17 +14,17 @@ const ANTHROPIC_URL = "https://api.anthropic.com/v1/messages";
 const OPENAI_URL = "https://api.openai.com/v1/chat/completions";
 const ARENA_URL = "https://api.arena.ai/v1/chat/completions";
 
-// Budget policy based on the user's supplied Arena catalog. Prices are not
-// queried live: this allowlist is a model restriction, not a dollar guarantee.
-export const CHEAP_ARENA_MODELS = new Set(["muse-ember-1.0"]);
+// Router-only policy: no direct-model fallback. Router pricing varies; these
+// request and token limits are not an account-level dollar guarantee.
+export const ALLOWED_ARENA_MODELS = new Set(["coding-router-preview"]);
 export const MAX_OUTPUT_TOKENS = 3500;
 export const MAX_PROMPT_BYTES = 24000;
 export const MAX_ARENA_REQUESTS = 3;
 let arenaRequests = 0;
 
-export function assertCheapArenaRequest(model, prompt, system = systemPrompt()) {
-  if (!CHEAP_ARENA_MODELS.has(model)) {
-    throw new Error(`Budget policy blocks Arena model: ${model}. No router or expensive fallback allowed.`);
+export function assertRouterArenaRequest(model, prompt, system = systemPrompt()) {
+  if (!ALLOWED_ARENA_MODELS.has(model)) {
+    throw new Error(`Budget policy blocks Arena model: ${model}. Only Arena Router is allowed; no direct-model fallback.`);
   }
   if (Buffer.byteLength(prompt + system, "utf8") > MAX_PROMPT_BYTES) {
     throw new Error("Budget policy: prompt exceeds 24000 bytes; request not sent");
@@ -156,7 +156,7 @@ async function callAnthropic(prompt, model, apiKey) {
 
 async function callOpenAI(prompt, model, apiKey, provider = "openai") {
   if (provider === "arena") {
-    assertCheapArenaRequest(model, prompt);
+    assertRouterArenaRequest(model, prompt);
     if (arenaRequests >= MAX_ARENA_REQUESTS) throw new Error("Budget policy: maximum 3 Arena requests per process reached");
     arenaRequests++;
   }
@@ -189,7 +189,7 @@ export async function generatePost(topic, ctx, feedback, previousDraft) {
 
   const model =
     provider === "arena"
-      ? process.env.ARENA_MODEL || "muse-ember-1.0"
+      ? process.env.ARENA_MODEL || "coding-router-preview"
       : provider === "openai"
       ? process.env.OPENAI_MODEL || "gpt-4o-mini"
       : process.env.ANTHROPIC_MODEL || "claude-sonnet-4-5";

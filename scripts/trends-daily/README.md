@@ -96,7 +96,7 @@ Confirmed documentation: https://platform.arena.ai/docs/api
 - Endpoint: `POST https://api.arena.ai/v1/chat/completions`
 - Authentication: `Authorization: Bearer $ARENA_API_KEY`
 - Default `LLM_PROVIDER`: `arena`
-- Default `ARENA_MODEL`: `muse-ember-1.0` (pinned in the scheduled workflow)
+- Default `ARENA_MODEL`: `coding-router-preview` (pinned in the scheduled workflow)
 - The same Arena provider/model performs drafting, editing, and corrections.
 
 Create a dedicated automation key at https://platform.arena.ai/dashboard/keys
@@ -107,25 +107,32 @@ alone does not make it available to GitHub Actions.
 
 ### Credit-protection policy
 
-The default is **Muse Ember** (`muse-ember-1.0`), listed in the user-provided
-catalog at $0.10 / million input tokens and $0.50 / million output tokens.
-Those are catalog figures, not live-verified pricing or a billing guarantee.
+The pipeline uses **Arena Router only** (`coding-router-preview`) so it can use
+router-eligible promotional credit. Router pricing is variable: there is no
+fixed per-token price assumed here and no guarantee that it selects the cheapest
+underlying model. Arena chooses the serving model, not this pipeline.
 
-- The scheduled workflow pins Arena and Muse Ember; repository variables cannot
-  silently switch the scheduled job to a more expensive model/provider.
-- The Arena client rejects every other model, including the variable-price router.
+- The scheduled workflow pins Arena and its router; repository variables cannot
+  silently switch the scheduled job to a direct model/provider.
+- The Arena client rejects every model ID except `coding-router-preview`.
 - At most **3 Arena requests per process**: draft, editorial pass, one correction.
-  Failed requests count too. No network retry loop or paid-provider fallback.
+  Failed requests count too. No network retry loop or direct-model fallback.
 - Each request permits at most **3,500 output tokens** and **24,000 UTF-8 bytes**
   of combined system/user prompt. Oversized requests stop before HTTP.
 - Only 12 internal-link candidates are sent; target article length is 700–850 words.
 - At most one published post per UTC day; already-published days and covered
   daily topics are skipped before model calls.
 
-The router-only balance cannot fund this direct model. It needs paid/promotional
-**all-models** funds. Insufficient balance or unavailable-model errors stop the
-job; they do not trigger a router fallback. Model changes require intentional
-code/workflow edits, not only a repository variable change.
+Arena documents that router-eligible promotional funds are used first. This
+integration does not enforce which balance Arena charges after those funds run
+out, or query the balance before requests. Set account spending controls if
+available; there is no promise to stop precisely at promotional-credit exhaustion.
+An insufficient-balance, unavailable-model, or routing error stops the job rather
+than switching models. Model changes require intentional code/workflow edits.
+
+The router is tuned for coding tools; Arena warns that non-coding requests can
+give unexpected results. Article generation still goes through automatic editing
+and validation, which do not guarantee editorial quality or factual accuracy.
 
 These are per-process request/token limits, **not an account-level dollar cap**.
 Repeated failed/manual workflow runs can still incur additional charges. Configure

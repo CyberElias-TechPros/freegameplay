@@ -49,7 +49,7 @@ jobs:
           FORCE_TOPIC: ${{ github.event.inputs.force_topic || '' }}
           LLM_PROVIDER: "arena"
           ARENA_API_KEY: ${{ secrets.ARENA_API_KEY }}
-          ARENA_MODEL: "muse-ember-1.0"
+          ARENA_MODEL: "coding-router-preview"
         run: node scripts/trends-daily/run.mjs
 
       - name: Save diagnostics (including rejected posts)

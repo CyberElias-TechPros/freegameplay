@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { findAiTells, findViolations, cleanHtml, getContext, validatePost } from './lib.mjs';
 import { parseRss } from './fetch-trends.mjs';
-import { generatePost, NoKeyError, assertCheapArenaRequest, MAX_OUTPUT_TOKENS } from './write-post.mjs';
+import { generatePost, NoKeyError, assertRouterArenaRequest, MAX_OUTPUT_TOKENS } from './write-post.mjs';
 
 const ctx = getContext();
 const slug = [...ctx.existingSlugs][0];
@@ -100,10 +100,10 @@ test('Arena is the default for draft and edit requests, without provider fallbac
     for (const {url, opts} of requests) {
       assert.equal(url, 'https://api.arena.ai/v1/chat/completions');
       assert.equal(opts.headers.authorization, 'Bearer test-arena-only');
-      assert.equal(JSON.parse(opts.body).model, 'muse-ember-1.0');
+      assert.equal(JSON.parse(opts.body).model, 'coding-router-preview');
     }
     assert.match(JSON.parse(requests[1].opts.body).messages[1].content, /AUTOMATIC EDITING PASS/);
-    process.env.ARENA_MODEL = 'coding-router-preview';
+    process.env.ARENA_MODEL = 'muse-ember-1.0';
     await assert.rejects(generatePost({title:'Setup'}, ctx), /Budget policy blocks/);
     assert.equal(requests.length, 2);
     delete process.env.ARENA_MODEL;
@@ -120,11 +120,11 @@ test('Arena is the default for draft and edit requests, without provider fallbac
   }
 });
 
-test('budget policy rejects routers, unknown models, and oversized prompts before HTTP', () => {
-  assert.doesNotThrow(() => assertCheapArenaRequest('muse-ember-1.0', 'Short prompt'));
-  for (const model of ['coding-router-preview', 'unknown-expensive-model']) {
-    assert.throws(() => assertCheapArenaRequest(model, 'Short prompt'), /Budget policy blocks/);
+test('router-only policy rejects direct models and oversized prompts before HTTP', () => {
+  assert.doesNotThrow(() => assertRouterArenaRequest('coding-router-preview', 'Short prompt'));
+  for (const model of ['muse-ember-1.0', 'unknown-expensive-model']) {
+    assert.throws(() => assertRouterArenaRequest(model, 'Short prompt'), /Budget policy blocks/);
   }
-  assert.throws(() => assertCheapArenaRequest('muse-ember-1.0', 'x'.repeat(24001)), /prompt exceeds/);
+  assert.throws(() => assertRouterArenaRequest('coding-router-preview', 'x'.repeat(24001)), /prompt exceeds/);
   assert.equal(MAX_OUTPUT_TOKENS, 3500);
 });

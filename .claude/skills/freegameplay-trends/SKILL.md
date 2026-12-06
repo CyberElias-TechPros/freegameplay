@@ -47,7 +47,7 @@ Environment (all optional except an API key for publishing):
 | `HL` | `en-US` | Trends UI language |
 | `LLM_PROVIDER` | `arena` | `arena`, `anthropic`, or `openai` |
 | `ARENA_API_KEY` (or the explicitly selected provider's key) | — | Required to publish; without it the run emits a Markdown draft only |
-| `ARENA_MODEL` / `ANTHROPIC_MODEL` / `OPENAI_MODEL` | `muse-ember-1.0` / `claude-sonnet-4-5` / `gpt-4o-mini` | Model id |
+| `ARENA_MODEL` / `ANTHROPIC_MODEL` / `OPENAI_MODEL` | `coding-router-preview` / `claude-sonnet-4-5` / `gpt-4o-mini` | Model id |
 | `FORCE_TOPIC` | — | Skip trends and write about this exact topic |
 | `FALLBACK_SEEDS` | — | If set, use an evergreen seed topic when no gaming trend is found |
 
@@ -95,9 +95,11 @@ are uploaded as workflow artifacts; no manual approval is required the next day.
 See `scripts/trends-daily/README.md` for activation prerequisites and limitations.
 
 Arena endpoint: `https://api.arena.ai/v1/chat/completions`, bearer authentication.
-Budget mode pins `muse-ember-1.0`: the Arena client rejects all other models,
-including the router. Each process allows at most three Arena calls, each capped
-at 3,500 output tokens and 24,000 prompt bytes. No paid-provider/model fallback.
-Requires all-models funds; router-only credit cannot pay for this direct model.
-These limits are not an account-level dollar cap. Never read or print the API key.
-See `scripts/trends-daily/README.md` for the full budget policy.
+Router-only mode pins `coding-router-preview`: the Arena client rejects all
+direct models. Each process allows at most three Arena calls, each capped at
+3,500 output tokens and 24,000 prompt bytes. No direct-model/provider fallback.
+Router-eligible promotional funds are used first by Arena, but the pipeline does
+not control the charged balance after credit exhaustion. Router pricing varies;
+these limits are not an account-level dollar cap or a cheapest-model guarantee.
+Arena warns that the coding router may behave unexpectedly for non-coding tasks.
+Never read or print the API key. See `scripts/trends-daily/README.md` for details.
