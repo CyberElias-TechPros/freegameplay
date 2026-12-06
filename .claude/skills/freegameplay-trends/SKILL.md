@@ -17,7 +17,7 @@ blog post and commits it so the site rebuilds and publishes automatically.
 
 1. Fetches Google Trends "trending searches" for a geo (no API key, public RSS).
 2. Picks the most gaming-relevant trending topic.
-3. Drafts an SEO post with an LLM (Anthropic when its key is present, otherwise OpenAI).
+3. Drafts an SEO post with an LLM (Arena by default; other providers require explicit selection).
 4. Validates the draft against the repo's OWN rules (see "Safety model" below).
 5. On success, writes `data/trends-daily/post-YYYY-MM-DD.json` and merges it into
    `apps/web/src/generated/posts.json` → the Next.js build prerenders it → Vercel
@@ -45,9 +45,9 @@ Environment (all optional except an API key for publishing):
 |---|---|---|
 | `GEO` | `US` | Google Trends country code |
 | `HL` | `en-US` | Trends UI language |
-| `LLM_PROVIDER` | auto-select by available key | `anthropic` or `openai` |
-| `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | — | Required to publish; without it the run emits a Markdown draft only |
-| `ANTHROPIC_MODEL` / `OPENAI_MODEL` | `claude-sonnet-4-5` / `gpt-4o-mini` | Model id |
+| `LLM_PROVIDER` | `arena` | `arena`, `anthropic`, or `openai` |
+| `ARENA_API_KEY` (or the explicitly selected provider's key) | — | Required to publish; without it the run emits a Markdown draft only |
+| `ARENA_MODEL` / `ANTHROPIC_MODEL` / `OPENAI_MODEL` | `muse-ember-1.0` / `claude-sonnet-4-5` / `gpt-4o-mini` | Model id |
 | `FORCE_TOPIC` | — | Skip trends and write about this exact topic |
 | `FALLBACK_SEEDS` | — | If set, use an evergreen seed topic when no gaming trend is found |
 
@@ -69,15 +69,14 @@ and `data/content-500/README.md`:
 
 `.github/workflows/trends-daily.yml` runs `run.mjs` on a daily cron (and via
 "Run workflow"). It commits the new post + artifacts and pushes, which triggers
-the Vercel deploy. Add your key as a repo **secret** `ANTHROPIC_API_KEY`
-(or `OPENAI_API_KEY`). Scheduled runs execute from the default branch, so the
+the Vercel deploy. Add your Arena key as repo **secret** `ARENA_API_KEY`. Scheduled runs execute from the default branch, so the
 cadence activates after this skill is merged to `main`.
 
 ## Files
 
 - `scripts/trends-daily/lib.mjs` — slugify, HTML sanitize/validate, banned-word + link checks
 - `scripts/trends-daily/fetch-trends.mjs` — Google Trends RSS fetch (+ seed fallback)
-- `scripts/trends-daily/write-post.mjs` — LLM draft (Anthropic/OpenAI), strict-JSON prompt
+- `scripts/trends-daily/write-post.mjs` — LLM draft (Arena default; explicit Anthropic/OpenAI), strict-JSON prompt
 - `scripts/trends-daily/merge.mjs` — combine base 500 + daily posts → generated json
 - `scripts/trends-daily/run.mjs` — orchestrator
 - `data/trends-daily/` — per-day raw trends, post envelopes, drafts, rejects
@@ -94,3 +93,11 @@ Reruns preserve today's published article and previously covered daily topics
 are skipped. Scheduled runs require a valid provider key. Rejection diagnostics
 are uploaded as workflow artifacts; no manual approval is required the next day.
 See `scripts/trends-daily/README.md` for activation prerequisites and limitations.
+
+Arena endpoint: `https://api.arena.ai/v1/chat/completions`, bearer authentication.
+Budget mode pins `muse-ember-1.0`: the Arena client rejects all other models,
+including the router. Each process allows at most three Arena calls, each capped
+at 3,500 output tokens and 24,000 prompt bytes. No paid-provider/model fallback.
+Requires all-models funds; router-only credit cannot pay for this direct model.
+These limits are not an account-level dollar cap. Never read or print the API key.
+See `scripts/trends-daily/README.md` for the full budget policy.

@@ -47,11 +47,9 @@ jobs:
           HL: "en-US"
           REQUIRE_LLM_KEY: "true"
           FORCE_TOPIC: ${{ github.event.inputs.force_topic || '' }}
-          LLM_PROVIDER: ${{ vars.LLM_PROVIDER }}
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
-          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL || 'claude-sonnet-4-5' }}
-          OPENAI_MODEL: ${{ vars.OPENAI_MODEL || 'gpt-4o-mini' }}
+          LLM_PROVIDER: "arena"
+          ARENA_API_KEY: ${{ secrets.ARENA_API_KEY }}
+          ARENA_MODEL: "muse-ember-1.0"
         run: node scripts/trends-daily/run.mjs
 
       - name: Save diagnostics (including rejected posts)

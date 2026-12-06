@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { findAiTells, findViolations, cleanHtml, getContext, validatePost } from './lib.mjs';
 import { parseRss } from './fetch-trends.mjs';
-import { generatePost, NoKeyError } from './write-post.mjs';
+import { generatePost, NoKeyError, assertCheapArenaRequest, MAX_OUTPUT_TOKENS } from './write-post.mjs';
 
 const ctx = getContext();
 const slug = [...ctx.existingSlugs][0];
@@ -77,4 +77,54 @@ test('provider-specific keys and automatic editing instructions (mocked HTTP)', 
     for (const key of Object.keys(process.env)) if (!(key in saved)) delete process.env[key];
     Object.assign(process.env, saved);
   }
+});
+
+test('Arena is the default for draft and edit requests, without provider fallback', async () => {
+  const names = ['LLM_PROVIDER', 'ARENA_API_KEY', 'ARENA_MODEL', 'OPENAI_API_KEY', 'ANTHROPIC_API_KEY'];
+  const saved = Object.fromEntries(names.map((name) => [name, process.env[name]]));
+  const originalFetch = globalThis.fetch;
+  const requests = [];
+  try {
+    for (const name of names) delete process.env[name];
+    process.env.OPENAI_API_KEY = 'test-other-provider';
+    await assert.rejects(generatePost({title:'Setup'}, {slugs:[], tags:[]}), /Missing ARENA_API_KEY/);
+    process.env.ARENA_API_KEY = 'test-arena-only';
+    globalThis.fetch = async (url, opts) => {
+      requests.push({url, opts});
+      return {ok:true, json:async () => ({choices:[{message:{content:JSON.stringify({title:'Setup', contentHtml:'<p>Start here.</p>', tags:['pc','puzzle']})}}]})};
+    };
+    const ctx = {slugs:[], tags:['pc','puzzle']};
+    const draft = await generatePost({title:'Setup'}, ctx);
+    await generatePost({title:'Setup'}, ctx, [], draft);
+    assert.equal(requests.length, 2);
+    for (const {url, opts} of requests) {
+      assert.equal(url, 'https://api.arena.ai/v1/chat/completions');
+      assert.equal(opts.headers.authorization, 'Bearer test-arena-only');
+      assert.equal(JSON.parse(opts.body).model, 'muse-ember-1.0');
+    }
+    assert.match(JSON.parse(requests[1].opts.body).messages[1].content, /AUTOMATIC EDITING PASS/);
+    process.env.ARENA_MODEL = 'coding-router-preview';
+    await assert.rejects(generatePost({title:'Setup'}, ctx), /Budget policy blocks/);
+    assert.equal(requests.length, 2);
+    delete process.env.ARENA_MODEL;
+    assert.equal(JSON.parse(requests[0].opts.body).max_tokens, MAX_OUTPUT_TOKENS);
+    globalThis.fetch = async () => ({ok:false, status:429});
+    await assert.rejects(generatePost({title:'Setup'}, ctx), /Arena request failed \(HTTP 429\)/);
+    await assert.rejects(generatePost({title:'Setup'}, ctx), /maximum 3 Arena requests/);
+  } finally {
+    globalThis.fetch = originalFetch;
+    for (const name of names) {
+      if (saved[name] === undefined) delete process.env[name];
+      else process.env[name] = saved[name];
+    }
+  }
+});
+
+test('budget policy rejects routers, unknown models, and oversized prompts before HTTP', () => {
+  assert.doesNotThrow(() => assertCheapArenaRequest('muse-ember-1.0', 'Short prompt'));
+  for (const model of ['coding-router-preview', 'unknown-expensive-model']) {
+    assert.throws(() => assertCheapArenaRequest(model, 'Short prompt'), /Budget policy blocks/);
+  }
+  assert.throws(() => assertCheapArenaRequest('muse-ember-1.0', 'x'.repeat(24001)), /prompt exceeds/);
+  assert.equal(MAX_OUTPUT_TOKENS, 3500);
 });

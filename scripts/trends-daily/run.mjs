@@ -102,7 +102,7 @@ function linkCandidateSlugs(allSlugs) {
   for (const s of allSlugs) {
     const low = s.toLowerCase();
     if (kw.some((k) => low.includes(k))) out.push(s);
-    if (out.length >= 30) break;
+    if (out.length >= 12) break;
   }
   return out;
 }
@@ -167,7 +167,7 @@ async function main() {
       const md = [
         `# DRAFT — ${topic.title}`,
         "",
-        "> Not published. Set ANTHROPIC_API_KEY (or OPENAI_API_KEY) to enable auto-publishing.",
+        "> Not published. Set ARENA_API_KEY for the default Arena provider to enable auto-publishing.",
         "",
         `Topic: ${topic.title}`,
         `Geo: ${GEO}  Fallback feed: ${fallback}`,
@@ -178,7 +178,7 @@ async function main() {
         "Tags available: " + promptCtx.tags.join(", "),
       ].join("\n");
       writeFileSync(resolve(DAILY_DIR, `draft-${date}.md`), md + "\n");
-      console.log("[run] STATUS=DRAFT — no API key; wrote draft markdown instead");
+      console.log("[run] STATUS=DRAFT — selected provider key missing; wrote draft markdown instead");
       return;
     }
     throw e;
