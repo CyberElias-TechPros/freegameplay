@@ -17,7 +17,7 @@ blog post and commits it so the site rebuilds and publishes automatically.
 
 1. Fetches Google Trends "trending searches" for a geo (no API key, public RSS).
 2. Picks the most gaming-relevant trending topic.
-3. Drafts an SEO post with an LLM (Anthropic default, OpenAI fallback).
+3. Drafts an SEO post with an LLM (Anthropic when its key is present, otherwise OpenAI).
 4. Validates the draft against the repo's OWN rules (see "Safety model" below).
 5. On success, writes `data/trends-daily/post-YYYY-MM-DD.json` and merges it into
    `apps/web/src/generated/posts.json` → the Next.js build prerenders it → Vercel
@@ -45,7 +45,7 @@ Environment (all optional except an API key for publishing):
 |---|---|---|
 | `GEO` | `US` | Google Trends country code |
 | `HL` | `en-US` | Trends UI language |
-| `LLM_PROVIDER` | `anthropic` | `anthropic` or `openai` |
+| `LLM_PROVIDER` | auto-select by available key | `anthropic` or `openai` |
 | `ANTHROPIC_API_KEY` / `OPENAI_API_KEY` | — | Required to publish; without it the run emits a Markdown draft only |
 | `ANTHROPIC_MODEL` / `OPENAI_MODEL` | `claude-sonnet-4-5` / `gpt-4o-mini` | Model id |
 | `FORCE_TOPIC` | — | Skip trends and write about this exact topic |
@@ -61,7 +61,7 @@ and `data/content-500/README.md`:
   hosts the 500-post library already links to. No invented deep links.
 - Internal `/blog/<slug>` links must resolve to a real existing post.
 - Banned wording (crack / repack / torrent / keygen / "free download") is rejected.
-- Posts must be ≥ ~650 words and structured answer-first ("is it free?").
+- Posts must be ≥ 670 words and structured answer-first ("is it free?").
 - If validation fails after one self-correction retry, the post is NOT published;
   it is written to `data/trends-daily/rejected-<date>.md` and the run exits non-zero.
 
@@ -81,3 +81,16 @@ cadence activates after this skill is merged to `main`.
 - `scripts/trends-daily/merge.mjs` — combine base 500 + daily posts → generated json
 - `scripts/trends-daily/run.mjs` — orchestrator
 - `data/trends-daily/` — per-day raw trends, post envelopes, drafts, rejects
+
+## Reader-first publishing policy
+
+No human approval gate: draft → automatic reader-focused edit → validation →
+one correction attempt → publish, or skip/reject safely. The editor works on the
+actual draft, removes filler and unsupported claims, and chooses headings that
+fit the topic. Never invent firsthand playtesting or personal experience.
+Style lint flags repeated stock phrasing; it cannot identify authorship or verify
+facts. News headlines are untrusted topic data, not verified evidence.
+Reruns preserve today's published article and previously covered daily topics
+are skipped. Scheduled runs require a valid provider key. Rejection diagnostics
+are uploaded as workflow artifacts; no manual approval is required the next day.
+See `scripts/trends-daily/README.md` for activation prerequisites and limitations.

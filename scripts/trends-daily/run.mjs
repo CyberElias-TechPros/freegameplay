@@ -110,23 +110,40 @@ function linkCandidateSlugs(allSlugs) {
 function uniqueSlug(title, taken) {
   let slug = slugify(title);
   if (!taken.has(slug)) return slug;
-  const cand = `${slug}-${date}`;
+  const cand = `${slug.slice(0, 85).replace(/-+$/, "")}-${date}`;
   return cand;
 }
 
 async function main() {
   mkdirSync(DAILY_DIR, { recursive: true });
+  if (existsSync(resolve(DAILY_DIR, `post-${date}.json`))) {
+    mergeInto();
+    console.log("[run] STATUS=SKIP — already published today");
+    return;
+  }
   const ctx = getContext();
 
   // 1. Fetch
-  const { trends, fallback } = await fetchTrends(GEO, HL);
+  const { trends, fallback } = process.env.FORCE_TOPIC
+    ? { trends: [], fallback: false }
+    : await fetchTrends(GEO, HL);
   writeFileSync(
     resolve(DAILY_DIR, `raw-${date}.json`),
     JSON.stringify({ date, geo: GEO, hl: HL, fallback, trends }, null, 2) + "\n",
   );
 
   // 2. Select topic
-  const topic = pickTopic(trends);
+  const previousTopics = new Set();
+  for (const f of readdirSync(DAILY_DIR).filter((f) => /^post-.*\.json$/.test(f))) {
+    const prior = JSON.parse(readFileSync(resolve(DAILY_DIR, f), "utf8"));
+    if (prior.topic) previousTopics.add(prior.topic.toLowerCase().trim());
+  }
+  const topic = pickTopic(trends.filter((t) => !previousTopics.has(t.title.toLowerCase().trim())));
+  if (topic && previousTopics.has(topic.title.toLowerCase().trim())) {
+    console.log("[run] STATUS=SKIP — topic already covered; avoiding a duplicate article");
+    return;
+  }
+  if (topic && fallback) topic.seed = true;
   if (!topic) {
     console.log("[run] STATUS=SKIP — no gaming-relevant trend today and FALLBACK_SEEDS not set");
     return;
@@ -136,15 +153,17 @@ async function main() {
   // 3. Build prompt context
   const promptCtx = {
     slugs: linkCandidateSlugs([...ctx.existingSlugs]),
-    tags: ctx.tags,
+    tags: ctx.tags.filter((t) => !t.startsWith("tier-")),
   };
 
   // 4. Draft (with one self-correction retry)
   let draft;
   try {
     draft = await generatePost(topic, promptCtx);
+    draft = await generatePost(topic, promptCtx, [], draft);
   } catch (e) {
     if (e instanceof NoKeyError) {
+      if (process.env.REQUIRE_LLM_KEY === "true") throw e;
       const md = [
         `# DRAFT — ${topic.title}`,
         "",
@@ -187,7 +206,7 @@ async function main() {
   if (errors.length) {
     // one self-correction attempt
     console.warn(`[run] validation failed (${errors.length}); retrying with feedback`);
-    const retry = await generatePost(topic, promptCtx, errors);
+    const retry = await generatePost(topic, promptCtx, errors, draft);
     const slug2 = uniqueSlug(retry.title, taken);
     const post2 = { ...post, slug: slug2, ...retry, tags: retry.tags.filter((t) => ctx.tags.includes(t)).slice(0, 4) };
     const errors2 = validatePost(post2, { extraSlugs: taken });
@@ -209,7 +228,7 @@ async function main() {
     date,
     geo: GEO,
     topic: topic.title,
-    source: "google-trends",
+    source: fallback || topic.seed ? "evergreen-seed" : "google-trends",
     records: { posts: [post] },
   };
   writeFileSync(resolve(DAILY_DIR, `post-${date}.json`), JSON.stringify(envelope, null, 2) + "\n");

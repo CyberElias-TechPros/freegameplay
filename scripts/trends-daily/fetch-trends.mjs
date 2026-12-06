@@ -35,7 +35,7 @@ const SEEDS = [
   "free fighting games to learn combos",
 ];
 
-function parseRss(xml) {
+export function parseRss(xml) {
   const items = [];
   const itemRe = /<item>([\s\S]*?)<\/item>/g;
   let m;
@@ -60,7 +60,7 @@ function parseRss(xml) {
 }
 
 export async function fetchTrends(geo = GEO, hl = HL) {
-  const url = `https://trends.google.com/trends/trendingsearches/daily/rss?geo=${geo}&hl=${hl}`;
+  const url = `https://trends.google.com/trending/rss?geo=${encodeURIComponent(geo)}&hl=${encodeURIComponent(hl)}`;
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 15000);
   try {
@@ -92,7 +92,7 @@ async function main() {
   console.log(`[fetch-trends] wrote ${file}`);
 }
 
-main().catch((e) => {
+if (process.argv[1] && import.meta.url === new URL(`file://${resolve(process.argv[1])}`).href) main().catch((e) => {
   console.error(e);
   process.exit(1);
 });

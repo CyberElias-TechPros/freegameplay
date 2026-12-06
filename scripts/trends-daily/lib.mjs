@@ -66,7 +66,58 @@ export const BANNED_WORDS = [
   /\bfree download\b/i,
 ];
 
-const MIN_WORDS = 650; // repo floor is 670; we leave a small margin
+// Style lint: flag clusters of stock phrases for automatic editing. This is
+// NOT an AI-authorship detector, a factuality check, or a quality guarantee.
+// Ordinary punctuation (including em-dashes) is not penalised.
+export const AI_TELLS = [
+  /\bin today's (digital|fast-paced|modern|ever-evolving|rapidly changing|competitive)\b/i,
+  /\bit's worth noting\b/i,
+  /\bmoreover\b/i,
+  /\bfurthermore\b/i,
+  /\badditionally,\b/i,
+  /\bdive in\b/i,
+  /\bseamless(ly)?\b/i,
+  /\bgame-?changer\b/i,
+  /\bnavigate the\b/i,
+  /\bwhen it comes to\b/i,
+  /\ba wealth of\b/i,
+  /\bin conclusion\b/i,
+  /\bto sum up\b/i,
+  /\bwhether you're a\b/i,
+  /\bperfect for those\b/i,
+  /\bit's important to (note|remember)\b/i,
+  /\bat the end of the day\b/i,
+  /\bdelve\b/i,
+  /\brobust\b/i,
+  /\bcutting-?edge\b/i,
+  /\bleverage\b/i,
+  /\bsupercharge\b/i,
+  /\bultimate guide\b/i,
+  /\bremember that\b/i,
+  /\bit's also worth\b/i,
+  /\bnot only\b[^.]*\bbut also\b/i,
+  /\bin the world of\b/i,
+  /\bas a (seasoned|passionate|dedicated) (gamer|player)\b/i,
+  /\blet's (explore|dive|take a look)\b/i,
+  /\byour gaming journey\b/i,
+  /\bstay (tuned|ahead|in the loop)\b/i,
+  /\bin this (article|post|guide),?\b/i,
+  /\bempower(s|ing)? you\b/i,
+  /\belevate(s|d)?\b/i,
+  /\bunlock(s|ing)? (your|the|new)\b/i,
+];
+
+// Returns the list of matched AI-tell labels (empty = clean).
+export function findAiTells(html) {
+  const text = (html || "").replace(/<[^>]+>/g, " ");
+  const hits = [];
+  for (const re of AI_TELLS) if (re.test(text)) hits.push(re.source.replace(/\\b/g, "").replace(/^\/|\/$/g, ""));
+  // de-dupe while keeping order
+  return [...new Set(hits)];
+}
+
+const MIN_WORDS = 670;
+const MAX_AI_TELLS = 2; // More than two distinct style clichés → rewrite (not an authorship detector).
 
 // ── slugify (port of packages/shared/src/slugs.ts) ──────────────────────────
 export function slugify(input) {
@@ -131,14 +182,14 @@ function parseAttrs(str) {
   ATTR_RE.lastIndex = 0;
   while ((m = ATTR_RE.exec(str))) {
     const name = m[1].toLowerCase();
-    const val = m[4] ?? m[5] ?? m[6] ?? "";
+    const val = m[3] ?? m[4] ?? m[5] ?? "";
     out.push({ name, value: val });
   }
   return out;
 }
 
 // Returns a list of human-readable violations (empty = clean).
-export function findViolations(html) {
+export function findViolations(html, extraSlugs = new Set()) {
   const v = [];
   const ctx = loadContext();
   const allowedHosts = new Set([...ctx.knownHosts, ...STORE_HOSTS]);
@@ -160,15 +211,23 @@ export function findViolations(html) {
     for (const a of attrs) {
       if (!allowed.includes(a.name)) v.push(`disallowed attr ${a.name} on <${name}>`);
     }
-    if (name === "a") {
-      const href = attrs.find((a) => a.name === "href")?.value || "";
-      if (href && !ALLOWED_SCHEMES.has(new URL(href, "https://x").protocol.replace(":", ""))) {
-        v.push(`disallowed link scheme in <a href="${href}">`);
+    if (name === "a" || name === "img") {
+      const value = attrs.find((a) => a.name === (name === "a" ? "href" : "src"))?.value || "";
+      if (value) {
+        try {
+          if (name === "a" && /^\/blog\/[a-z0-9-]+\/?$/.test(value)) {
+            const slug = value.replace(/^\/blog\//, "").replace(/\/$/, "");
+            if (!ctx.existingSlugs.has(slug) && !extraSlugs.has(slug)) v.push(`internal link to unknown slug: ${value}`);
+          } else {
+            if (!value.startsWith("https://")) throw new Error("https required");
+            const url = new URL(value);
+            if (url.username || url.password || (url.port && url.port !== "443")) throw new Error("credentials/port forbidden");
+            if (!allowedHosts.has(normalizeHost(url.hostname))) v.push(`external link to untrusted host: ${url.hostname}`);
+          }
+        } catch {
+          v.push(`invalid or disallowed URL: ${value}`);
+        }
       }
-    }
-    if (name === "img") {
-      const src = attrs.find((a) => a.name === "src")?.value || "";
-      if (src && !src.startsWith("https://")) v.push(`non-https <img src="${src}">`);
     }
     if (isSelfClose && !VOID_TAGS.has(name)) {
       // benign: we normalise self-closing on non-void below
@@ -178,20 +237,6 @@ export function findViolations(html) {
   // Banned wording (strip tags first so we only check visible text)
   const text = html.replace(/<[^>]+>/g, " ");
   for (const re of BANNED_WORDS) if (re.test(text)) v.push(`banned wording matched: ${re}`);
-
-  // External link hosts
-  for (const lm of text.match(/href="(https:\/\/[^"]+)"/g) || []) {
-    const url = lm.replace(/href="/, "").replace(/"$/, "");
-    let host;
-    try { host = normalizeHost(new URL(url).host); } catch { v.push(`bad URL ${url}`); continue; }
-    if (!allowedHosts.has(host)) v.push(`external link to untrusted host: ${host}`);
-  }
-
-  // Internal /blog/ links must resolve to a known slug
-  for (const lm of text.match(/href="(\/blog\/[^"]+)"/g) || []) {
-    const slug = lm.replace(/href="\/blog\//, "").replace(/"$/, "").replace(/\/$/, "");
-    if (!ctx.existingSlugs.has(slug)) v.push(`internal link to unknown slug: /blog/${slug}`);
-  }
 
   return v;
 }
@@ -239,15 +284,25 @@ export function validatePost(post, { extraSlugs = new Set() } = {}) {
     errors.push("tags must be an array");
   }
 
+  for (const field of ["title", "excerpt", "seoTitle", "seoDescription"]) {
+    for (const re of BANNED_WORDS) if (re.test(post[field] || "")) errors.push(`${field}: banned wording`);
+  }
+  if (!Array.isArray(post.tags) || post.tags.length < 2 || post.tags.length > 4) errors.push("choose 2–4 public tags");
+  if (post.tags?.some((t) => t.startsWith("tier-"))) errors.push("internal tier tags are not public tags");
+  if (post.excerpt?.length > 200) errors.push("excerpt too long (>200)");
   if (post.title && post.title.length > 120) errors.push("title too long (>120)");
-  if (post.seoTitle && post.seoTitle.length > 120) errors.push("seoTitle too long (>120)");
-  if (post.seoDescription && post.seoDescription.length > 320) errors.push("seoDescription too long (>320)");
+  if (post.seoTitle && post.seoTitle.length > 60) errors.push("seoTitle too long (>60)");
+  if (post.seoDescription && post.seoDescription.length > 160) errors.push("seoDescription too long (>160)");
 
   if (post.contentHtml) {
     const wc = wordCount(post.contentHtml);
     if (wc < MIN_WORDS) errors.push(`too short: ${wc} words (min ${MIN_WORDS})`);
-    const violations = findViolations(post.contentHtml);
+    const violations = findViolations(post.contentHtml, extraSlugs);
     for (const x of violations) errors.push(`content: ${x}`);
+    const tells = findAiTells(post.contentHtml);
+    if (tells.length > MAX_AI_TELLS) {
+      errors.push(`too many stock phrases (${tells.length} style flags): ${tells.join(", ")}`);
+    }
   }
 
   if (post.publishedAt && Number.isNaN(Date.parse(post.publishedAt))) errors.push(`bad publishedAt: ${post.publishedAt}`);
